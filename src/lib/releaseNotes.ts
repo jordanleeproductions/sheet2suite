@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.25.20',
+    product: 'suite',
+    title: 'Official Brand Logos & Crisp Vector Icons',
+    date: 'Nov 28, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Introduced theme-adaptive vector logos and brand icons across the Sheet2Suite Hub, Activation Portal, Help Center, sign-in dialog, and browser tabs.',
+      'Automatically adapts wordmark contrast between light and dark themes for crisp readability on every screen.',
+    ],
+    details: 'Rolled out the official Sheet2Suite and Sheet2Vow vector brand identity across the platform.',
+  },
+  {
     version: 'v1.25.19',
     product: 'suite',
     title: 'Brand Identity Vector Assets',
     date: 'Nov 28, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'internal',
@@ -513,11 +528,26 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.19.16',
+    product: 'vow',
+    title: 'Official Sheet2Vow Brand Logo & App Icon',
+    date: 'Nov 28, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Updated the desktop sidebar, mobile navigation header, mobile menu drawer, and browser tab icon with the official Sheet2Vow vector logo and icon.',
+      'Automatically matches light, dark, and botanical themes with crisp high-resolution vector scaling.',
+    ],
+    details: 'Brings the official Sheet2Vow logo and icon to every navigation bar and browser tab.',
+  },
+  {
     version: 'v1.19.15',
     product: 'vow',
     title: 'Multi-Workspace Switcher & Second-License Activation Flow',
     date: 'Nov 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'enhancement',
     audience: 'internal',

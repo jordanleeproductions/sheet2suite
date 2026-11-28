@@ -23,6 +23,7 @@ import {
   Search,
 } from 'lucide-react';
 import AppVersionBadge from '@/components/AppVersionBadge';
+import BrandLogo from '@/components/BrandLogo';
 import { loadPlanningToolsOrder } from '@/lib/dashboardLayout';
 
 export interface VowSidebarProps {
@@ -169,56 +170,26 @@ export default function VowSidebar({
           }}
         >
           {!isSidebarCollapsed ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 }}>
-              {/* Minimal Document Mark */}
-              <div
-                style={{
-                  width: '28px',
-                  height: '28px',
-                  backgroundColor: logoBg,
-                  color: logoColor,
-                  border: logoBorder,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: '2px',
-                  flexShrink: 0,
-                }}
-              >
-                <FileSpreadsheet size={16} strokeWidth={2.2} />
-              </div>
-              <span
-                style={{
-                  fontFamily: 'var(--font-editorial-serif, serif)',
-                  fontWeight: 700,
-                  fontSize: '1.28rem',
-                  lineHeight: '1.05',
-                  color: textPrimary,
-                  letterSpacing: '-0.025em',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                }}
-              >
-                Sheet2Vow
-              </span>
+            <div style={{ display: 'flex', alignItems: 'center', minWidth: 0, overflow: 'hidden' }}>
+              <BrandLogo
+                brand="vow"
+                mode="lockup"
+                surface={isDarkSidebar ? 'dark' : 'light'}
+                height={22}
+                iconSize={26}
+                gap={7}
+              />
             </div>
           ) : (
             <div
               title="Sheet2Vow"
               style={{
-                width: '28px',
-                height: '28px',
-                backgroundColor: logoBg,
-                color: logoColor,
-                border: logoBorder,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: '2px',
               }}
             >
-              <FileSpreadsheet size={16} strokeWidth={2.2} />
+              <BrandLogo brand="vow" mode="icon" height={28} />
             </div>
           )}
         </div>

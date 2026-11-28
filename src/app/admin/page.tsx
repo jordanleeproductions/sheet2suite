@@ -39,6 +39,7 @@ import { isValidAppOrigin } from '@/lib/auth/allowedOrigins';
 import { Sheet2SuiteLicense } from '@/lib/sheets/types';
 import SlideOverDrawer from '@/components/vow/SlideOverDrawer';
 import { OfficialGoogleButton } from '@/components/OfficialGoogleButton';
+import BrandLogo from '@/components/BrandLogo';
 import { DrawerSection, DrawerField, DrawerRow } from '@/components/vow/MonarchForm';
 import AdminDashboardTab from '@/components/admin/AdminDashboardTab';
 import AdminTrackerTab from '@/components/admin/AdminTrackerTab';
@@ -739,6 +740,10 @@ export default function AdminDatabasePage() {
             <Lock size={26} />
           </div>
 
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.1rem' }}>
+            <BrandLogo brand="suite" mode="lockup" height={24} iconSize={28} gap={7} />
+          </div>
+
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '4px 10px', borderRadius: '20px', backgroundColor: 'var(--color-bg-subtle)', border: '1px solid var(--color-border)', color: 'var(--color-primary)', fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, letterSpacing: '0.06em', marginBottom: '0.85rem' }}>
             RESTRICTED ADMIN ZONE
           </div>
@@ -1066,15 +1071,14 @@ export default function AdminDatabasePage() {
               width: '44px',
               height: '44px',
               borderRadius: '12px',
-              backgroundColor: 'rgba(99, 102, 241, 0.1)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
+              backgroundColor: 'var(--color-surface, #ffffff)',
+              border: '1px solid var(--color-border)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#4F46E5',
               flexShrink: 0,
             }}>
-              <Database size={24} />
+              <BrandLogo brand="suite" mode="icon" height={32} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.15rem' }}>

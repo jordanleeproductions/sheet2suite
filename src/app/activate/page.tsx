@@ -11,6 +11,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import OfficialGoogleButton from '@/components/OfficialGoogleButton';
+import BrandLogo from '@/components/BrandLogo';
 import InfoDisclosure from '@/components/InfoDisclosure';
 import StepOrderVerification from '@/components/activate/StepOrderVerification';
 import { ProductSetupPluginRenderer } from '@/lib/core/activation/pluginRegistry';
@@ -368,10 +369,16 @@ export default function ActivationPage() {
 
         {/* Header Branding */}
         <div className="activation-brand-header">
-          <div style={styles.logoBadge}>
-            <Sparkles size={20} style={{ color: 'var(--color-highlight)' }} />
-            <span style={styles.logoText}>{activeProduct.name.toUpperCase()}</span>
-          </div>
+          {activeProduct.name.toLowerCase().includes('vow') ? (
+            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
+              <BrandLogo brand="vow" mode="lockup" height={28} iconSize={32} gap={8} />
+            </div>
+          ) : (
+            <div style={styles.logoBadge}>
+              <BrandLogo brand="suite" mode="icon" height={20} />
+              <span style={styles.logoText}>{activeProduct.name.toUpperCase()}</span>
+            </div>
+          )}
           <h1 className="activation-main-title">{activeProduct.tagline}</h1>
           <p className="activation-sub-title">
             {step === 0 && 'Etsy Order & License Verification'}

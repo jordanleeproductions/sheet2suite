@@ -23,6 +23,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import AppVersionBadge from '@/components/AppVersionBadge';
+import BrandLogo from '@/components/BrandLogo';
 import { ModuleConfig } from '@/components/DashboardMetrics';
 import { loadPlanningToolsOrder } from '@/lib/dashboardLayout';
 
@@ -624,24 +625,19 @@ export default function VowMobileNav({
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0 }}>
-                {/* Sheet2Vow Brand Document Icon */}
+                {/* Sheet2Vow Brand Icon */}
                 <div
                   title="Sheet2Vow"
                   style={{
                     width: '36px',
                     height: '36px',
-                    borderRadius: '10px',
-                    backgroundColor: isBotanical ? '#2D6A4F' : 'var(--color-primary, #0F172A)',
-                    color: '#FFFFFF',
-                    border: isBotanical ? '1px solid rgba(255, 255, 255, 0.2)' : 'none',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.12)',
                   }}
                 >
-                  <FileSpreadsheet size={19} strokeWidth={2.2} />
+                  <BrandLogo brand="vow" mode="icon" height={34} />
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <h3

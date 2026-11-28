@@ -58,6 +58,10 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "Sheet2Suite - Digital Canvas Applications for Google Sheets Purists",
   description: "Transform Google Sheets into high-performance web applications for wedding planning, home inventory, gardening logs, and personal finance.",
+  icons: {
+    icon: "/brand/sheet2suite-icon.svg",
+    shortcut: "/brand/sheet2suite-icon.svg",
+  },
 };
 
 export default function RootLayout({

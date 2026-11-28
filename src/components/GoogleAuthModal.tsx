@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { LogIn, Sparkles, HardDrive, ShieldCheck, ArrowRight, X, UserCheck } from 'lucide-react';
 import PreAuthTrustCard from './PreAuthTrustCard';
 import OfficialGoogleButton from './OfficialGoogleButton';
+import BrandLogo from './BrandLogo';
 
 export interface GoogleAuthModalProps {
   isOpen: boolean;
@@ -124,8 +125,8 @@ export default function GoogleAuthModal({
             justifyContent: 'space-between',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <LogIn size={22} style={{ color: 'var(--color-primary)' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <BrandLogo brand="suite" mode="icon" height={34} />
             <div>
               <h2 style={{ fontFamily: 'var(--font-header)', fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-text)', margin: 0 }}>
                 Sign In to Sheet2Suite

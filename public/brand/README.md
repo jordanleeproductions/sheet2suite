@@ -1,28 +1,23 @@
-# Sheet2Suite & Sheet2Vow Brand Assets Drop Folder
+# Sheet2Suite & Sheet2Vow Brand Assets
 
-Save your exported Canva assets here using the standard naming conventions below.
+Vector (`.svg`) brand assets live in this directory and are rendered throughout the application via `src/components/BrandLogo.tsx`.
 
-## Recommended File Names
+## Active Vector Assets (SVG)
 
 ### 1. Sheet2Suite (Parent Platform)
-- `sheet2suite-logo.png` — Horizontal wordmark logo (Dark text, `1600 × 400 px`, transparent background). Used for light navbar headers and invoices.
-- `sheet2suite-logo-white.png` — Horizontal wordmark logo (White text, `1600 × 400 px`, transparent background). Used for dark headers and mobile drawers.
-- `sheet2suite-icon.png` — Master square icon (`1024 × 1024 px`, transparent background).
-- `sheet2suite-icon-solid.png` — Master square icon on solid background (`1024 × 1024 px`). Used for PWA and Apple touch icons.
+- `sheet2suite-icon.svg` — Master square brand icon (`1:1`, `75 × 75` viewBox). Used for browser favicons, collapsed sidebar icon, mobile drawer badges, sign-in modals, and hub lockups.
+- `sheet2suite-logo.svg` — Horizontal wordmark (`6:1`, `1350 × 225` viewBox, black `SHEET2` + `#c99e32` gold `SUITE`). Used on light backgrounds.
+- `sheet2suite-white.svg` — Horizontal wordmark (`6:1`, `1350 × 225` viewBox, white `SHEET2` + `#c99e32` gold `SUITE`). Used on dark backgrounds.
 
 ### 2. Sheet2Vow (Wedding Planning Suite)
-- `sheet2vow-logo.png` — Horizontal wordmark logo (Dark text, `1600 × 400 px`, transparent background). Used for app sidebar header.
-- `sheet2vow-logo-white.png` — Horizontal wordmark logo (White text, `1600 × 400 px`, transparent background). Used for dark sidebar mode.
-- `sheet2vow-icon.png` — Master square icon (`1024 × 1024 px`, transparent background). Used for collapsed sidebar icon.
-- `sheet2vow-icon-solid.png` — Master square icon on solid background (`1024 × 1024 px`).
-
-### 3. Social / Open Graph Preview Cards
-- `sheet2suite-og.png` — Open Graph preview banner (`1200 × 630 px`).
-- `sheet2vow-og.png` — Open Graph preview banner (`1200 × 630 px`).
+- `sheet2vow-logo.svg` — Horizontal wordmark (`16:3`, `1200 × 225` viewBox, black `SHEET2` + `#c99e32` gold `VOW`). Used on light backgrounds and print headers.
+- `sheet2vow-white.svg` — Horizontal wordmark (`16:3`, `1200 × 225` viewBox, white `SHEET2` + `#c99e32` gold `VOW`). Used on dark sidebars (`editorial` and `botanical-romance`) and dark-mode headers.
 
 ---
 
-## Canva Export Settings Checklist:
-1. **File Type:** `PNG`
-2. **Transparent background:** Checked (`ON`) ✅ (except for solid app icons)
-3. **Size:** `1x` (since master canvas is already high-density)
+## Optional Raster Assets (PNG — For Crawlers & iOS Only)
+
+Social link unfurlers (Open Graph / Twitter) and iOS Home Screen icons do not support SVG. When adding raster exports, use these standard filenames:
+- `sheet2suite-og.png` — Open Graph preview banner (`1200 × 630 px`).
+- `sheet2vow-og.png` — Open Graph preview banner (`1200 × 630 px`).
+- `apple-touch-icon.png` — Solid-background square app icon (`180 × 180 px`).

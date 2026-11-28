@@ -24,6 +24,7 @@ import {
   Search
 } from 'lucide-react';
 import { PageSearchInput } from '@/components/PageSearchInput';
+import BrandLogo from '@/components/BrandLogo';
 import {
   SUPPORT_ARTICLES,
   SUPPORT_CATEGORIES,
@@ -194,6 +195,7 @@ export default function SupportPage() {
       <div style={styles.navBar}>
         <Link href="/" style={styles.backLink}>
           <ArrowLeft size={16} />
+          <BrandLogo brand="suite" mode="icon" height={20} />
           <span>Back to Sheet2Suite Hub</span>
         </Link>
         <div style={styles.navBadge}>

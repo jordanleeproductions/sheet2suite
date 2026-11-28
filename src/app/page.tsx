@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { useSheet2Theme } from '@/lib/core/theme/ThemeProvider';
 import { getEtsyPurchaseUrl, getDemoWorkspaceUrl } from '@/lib/config/storefrontLinks';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function Sheet2SuiteParentHub() {
   const { styleTheme, theme } = useSheet2Theme();
@@ -93,9 +94,12 @@ export default function Sheet2SuiteParentHub() {
       {/* Top Suite Bar */}
       <header className="hub-header">
         <div className="hub-brand-group">
-          <FileSpreadsheet size={34} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
+          <BrandLogo brand="suite" mode="icon" height={40} />
           <div style={{ minWidth: 0 }}>
-            <h1 style={styles.brandTitle}>Sheet2Suite</h1>
+            <h1 style={{ margin: 0, lineHeight: 1, display: 'flex', alignItems: 'center' }}>
+              <BrandLogo brand="suite" mode="wordmark" height={28} />
+              <span className="sr-only">Sheet2Suite</span>
+            </h1>
             <p className="hub-brand-subtitle">The Digital Canvas Suite for Google Sheets Purists</p>
           </div>
         </div>
@@ -234,7 +238,16 @@ export default function Sheet2SuiteParentHub() {
                   </span>
                 </div>
 
-                <h4 style={styles.cardTitle}>{p.name}</h4>
+                <h4 style={styles.cardTitle}>
+                  {p.id === 'vow' ? (
+                    <>
+                      <BrandLogo brand="vow" mode="wordmark" height={22} style={{ marginBottom: '0.15rem' }} />
+                      <span className="sr-only">{p.name}</span>
+                    </>
+                  ) : (
+                    p.name
+                  )}
+                </h4>
                 <span style={styles.cardTagline}>{p.tagline}</span>
                 <p style={styles.cardDesc}>{p.desc}</p>
 

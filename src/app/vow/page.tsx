@@ -22,6 +22,7 @@ import ToastNotification, { ToastMessage } from '@/components/ToastNotification'
 import AmbientSyncIndicator, { SyncStatus } from '@/components/vow/AmbientSyncIndicator';
 import SafetyShieldSyncBadge from '@/components/SafetyShieldSyncBadge';
 import AppVersionBadge from '@/components/AppVersionBadge';
+import BrandLogo from '@/components/BrandLogo';
 import AppUpdateToast from '@/components/AppUpdateToast';
 import VowDisconnectModal from '@/components/vow/VowDisconnectModal';
 import UnauthenticatedLanding from '@/components/vow/UnauthenticatedLanding';
@@ -2101,52 +2102,36 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
             </nav>
           ) : (
             <>
-              {!isMobile && !isDesktopSidebarActive && (
-                <div
-                  style={{
-                    width: '26px',
-                    height: '26px',
-                    backgroundColor: 'var(--color-primary, #0F172A)',
-                    color: 'var(--color-on-primary, #FFFFFF)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderRadius: '2px',
-                    flexShrink: 0,
-                  }}
-                >
-                  <FileSpreadsheet size={15} strokeWidth={2.2} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 }}>
+                <BrandLogo
+                  brand="vow"
+                  mode="icon"
+                  height={isMobile ? 26 : 30}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0 }}>
+                  <h1 style={{ margin: 0, lineHeight: 1, display: 'flex', alignItems: 'center' }}>
+                    <BrandLogo
+                      brand="vow"
+                      mode="wordmark"
+                      height={isMobile ? 21 : 24}
+                    />
+                    <span className="sr-only">Sheet2Vow</span>
+                  </h1>
+                  {!isMobile && !isDesktopSidebarActive && (
+                    <p
+                      style={{
+                        fontFamily: 'var(--font-technical-mono, monospace)',
+                        fontSize: '0.62rem',
+                        color: 'var(--color-muted, #64748B)',
+                        margin: 0,
+                        marginTop: '2px',
+                        letterSpacing: '0.04em',
+                      }}
+                    >
+                      Clean digital canvas for spreadsheet purists.
+                    </p>
+                  )}
                 </div>
-              )}
-
-              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <h1
-                  style={{
-                    fontFamily: 'var(--font-editorial-serif, serif)',
-                    fontSize: isMobile ? '1.35rem' : '1.45rem',
-                    margin: 0,
-                    lineHeight: '1.1',
-                    fontWeight: 700,
-                    color: 'var(--color-primary, #0F172A)',
-                    letterSpacing: isMobile ? '-0.025em' : '-0.02em',
-                  }}
-                >
-                  Sheet2Vow
-                </h1>
-                {!isMobile && !isDesktopSidebarActive && (
-                  <p
-                    style={{
-                      fontFamily: 'var(--font-technical-mono, monospace)',
-                      fontSize: '0.62rem',
-                      color: 'var(--color-muted, #64748B)',
-                      margin: 0,
-                      marginTop: '1px',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    Clean digital canvas for spreadsheet purists.
-                  </p>
-                )}
               </div>
             </>
           )}

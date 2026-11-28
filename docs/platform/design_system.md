@@ -88,3 +88,13 @@ Routine spreadsheet synchronization is decoupled from floating popups to prevent
 - **Scope Separation:** Routine auto-saves are handled by `AmbientSyncIndicator`. Floating toasts are strictly reserved for high-value milestone actions (e.g. export generated, link copied, session restored, network errors).
 - **Aesthetic Refinement:** Frosted glass surface (`backdrop-filter: blur(16px)`), subtle 1px border, rounded squircle icon badges, and a bottom auto-dismiss duration progress bar.
 - **Queue Discipline:** Enforces a strict maximum of **2 visible toasts** with message deduplication, mobile-safe bottom positioning at `calc(4.75rem + env(safe-area-inset-bottom, 0px))`, and smooth slide-out exit animations.
+
+---
+
+## 8. Brand Identity & Vector Logo System (`BrandLogo.tsx`)
+
+Official vector brand marks live under `public/brand/` and are rendered via `<BrandLogo />` (`src/components/BrandLogo.tsx`):
+- **Icon Mark:** `public/brand/sheet2suite-icon.svg` (`1:1`) — used for browser favicons (`src/app/layout.tsx`, `src/app/vow/layout.tsx`), collapsed desktop sidebar, mobile bottom-sheet drawer, sign-in modal, subpage navigation bars, and admin console header.
+- **Wordmarks:** `sheet2suite-logo.svg` / `sheet2suite-white.svg` (`6:1`) and `sheet2vow-logo.svg` / `sheet2vow-white.svg` (`16:3`).
+- **Automatic Surface Contrast:** `<BrandLogo surface="auto" />` follows `useSheet2Theme()` to select the white wordmark in dark mode and black wordmark in light mode. Always-dark containers (such as the Editorial and Botanical Romance desktop sidebars) pass `surface="dark"` explicitly.
+

@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, ArrowLeft, Lock, CheckCircle2 } from 'lucide-react';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = 'November 5, 2026';
@@ -13,6 +14,7 @@ export default function PrivacyPolicyPage() {
       <div style={styles.navBar}>
         <Link href="/" style={styles.backLink}>
           <ArrowLeft size={16} />
+          <BrandLogo brand="suite" mode="icon" height={20} />
           <span>Back to Sheet2Suite Hub</span>
         </Link>
         <div style={styles.navBadge}>
