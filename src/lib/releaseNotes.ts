@@ -15,11 +15,25 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.25.19',
+    product: 'suite',
+    title: 'Brand Identity Vector Assets',
+    date: 'Nov 28, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Added high-resolution vector brand logos and icons for Sheet2Suite and Sheet2Vow in both light and dark variants.',
+    ],
+    details: 'Prepared official vector brand assets to power consistent logos and icons across the platform.',
+  },
+  {
     version: 'v1.25.18',
     product: 'suite',
     title: 'Multi-Workspace Switcher & Second-License Activation Flow',
     date: 'Nov 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'internal',
