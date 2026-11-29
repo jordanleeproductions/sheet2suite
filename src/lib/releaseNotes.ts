@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.26.1',
+    product: 'vow',
+    title: 'Elevated Getting Started Guide & Quick-Start Onboarding Hub',
+    date: 'Nov 28, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'enhancement',
+    highlights: [
+      'Hero Onboarding Banner: Added a theme-aware top accent stripe, soft corner glow, elevated border, and live Google Sheets sync badge so the Getting Started Guide stands out clearly for new planners.',
+      'Visual Theme & Layout Controls: Upgraded workspace personalization with dual-tone color swatches for Design Styles and side-by-side segmented toggles for Light/Dark Mode and Left Rail/Top Bar navigation.',
+      'Recommended First Steps: Added quick-jump cards directly inside the guide so new couples can immediately start building their Guest List, Budget, and Wedding Checklist.',
+    ],
+    details: 'Transforms the Getting Started Guide into an inviting, theme-adaptive onboarding hub across Editorial, Botanical, and Formal themes in both light and dark modes.',
+  },
+  {
     version: 'v1.26.0',
     product: 'vow',
     title: 'Multi-Stage Thank You Card Workflow',
     date: 'Nov 28, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'feature',
     highlights: [

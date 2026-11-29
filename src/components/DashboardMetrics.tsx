@@ -1122,6 +1122,10 @@ export default function DashboardMetrics({
           onToggleColorTheme={onToggleColorTheme}
           onToggleTopNav={onToggleTopNav}
           onOpenSettings={onOpenModuleSettings}
+          onNavigateTab={onNavigateTab}
+          guestCount={guests.length}
+          openTaskCount={tasks.filter(t => t.kanbanStage !== 'Done').length}
+          enabledModules={enabledModules}
         />
       )}
 
