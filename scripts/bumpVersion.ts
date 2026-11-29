@@ -92,12 +92,16 @@ if (fs.existsSync(releaseNotesPath)) {
   };
   const targetArrayName = arrayMap[targetProduct];
 
-  if (!notesContent.includes(`version: '${nextVersionTag}'`)) {
-    const formattedDate = `${month} ${day}, ${year}`;
-    const category = bumpArg === 'major' ? 'major' : bumpArg === 'minor' ? 'feature' : 'fix';
-    const badgeColor = targetProduct === 'suite' ? '#4F46E5' : targetProduct === 'vow' ? '#059669' : '#D97706';
+  const arrayExportMarker = `export const ${targetArrayName}: ReleaseNoteItem[] = [`;
+  if (notesContent.includes(arrayExportMarker)) {
+    const [beforeMarker, afterMarker] = notesContent.split(arrayExportMarker);
+    const targetArraySlice = afterMarker.split('export const ')[0] || afterMarker;
+    if (!targetArraySlice.includes(`version: '${nextVersionTag}'`)) {
+      const formattedDate = `${month} ${day}, ${year}`;
+      const category = bumpArg === 'major' ? 'major' : bumpArg === 'minor' ? 'feature' : 'fix';
+      const badgeColor = targetProduct === 'suite' ? '#4F46E5' : targetProduct === 'vow' ? '#059669' : '#D97706';
 
-    const newNoteEntry = `  {
+      const newNoteEntry = `  {
     version: '${nextVersionTag}',
     product: '${targetProduct}',
     title: '${targetProduct === 'suite' ? 'Sheet2Suite Platform' : targetProduct === 'vow' ? 'Sheet2Vow' : 'Sheet2Vault'} Update (${nextVersionTag})',
@@ -111,9 +115,6 @@ if (fs.existsSync(releaseNotesPath)) {
     details: 'Summary of user-facing improvements and fixes for this release.',
   },`;
 
-    const arrayExportMarker = `export const ${targetArrayName}: ReleaseNoteItem[] = [`;
-    if (notesContent.includes(arrayExportMarker)) {
-      const [beforeMarker, afterMarker] = notesContent.split(arrayExportMarker);
       const updatedAfter = afterMarker.replace(`badge: 'Latest'`, `badge: 'Update'`);
       const updatedNotes = `${beforeMarker}${arrayExportMarker}\n${newNoteEntry}${updatedAfter}`;
       fs.writeFileSync(releaseNotesPath, updatedNotes, 'utf-8');

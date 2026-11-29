@@ -559,11 +559,28 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.20.0',
+    product: 'vow',
+    title: 'Multi-Stage Thank You Workflow, Onboarding Hub & Dark Mode Polish',
+    date: 'Nov 28, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'Multi-Stage Thank You Card Workflow: Track every Gift Registry and Attendance thank-you card across five clear stages—Not Started, Drafted, Written, Sent (Mailed), and Delivered (Hand-Delivered)—with one-click status updates and Google Sheets sync.',
+      'Elevated Getting Started Guide: Redesigned the welcome banner into a theme-adaptive onboarding hub with live sync status, visual color swatches for Editorial, Botanical, and Formal styles, side-by-side Light/Dark and Layout toggles, and quick-start links.',
+      'Botanical Dark Mode Contrast Fix: Resolved light inner panels and button contrast issues in Botanical Dark Mode and across all dark themes for effortless readability.',
+      'Multi-Workspace Switcher & Official Brand Identity: Switch seamlessly between multiple wedding workspaces from the header or profile menu, paired with our new theme-adaptive Sheet2Vow logo.',
+    ],
+    details: 'Brings a richer thank-you tracking pipeline, a standout onboarding experience for new planners, and crisp dark-mode contrast across every Sheet2Vow theme.',
+  },
+  {
     version: 'v1.19.16',
     product: 'vow',
     title: 'Official Sheet2Vow Brand Logo & App Icon',
     date: 'Nov 28, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'enhancement',
     audience: 'internal',
