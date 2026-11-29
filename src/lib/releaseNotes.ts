@@ -15,11 +15,27 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.26.0',
+    product: 'vow',
+    title: 'Multi-Stage Thank You Card Workflow',
+    date: 'Nov 28, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'feature',
+    highlights: [
+      'New Thank You Card Statuses: Track every Gift Registry and Attendance thank you card across five clear stages—Not Started, Drafted, Written, Sent (Mailed), and Delivered (Hand-Delivered).',
+      'One-Click Status Pipeline: Update any card directly from its inline status bar or inside the gift editor drawer, with live progress breakdowns for drafted, written, mailed, and hand-delivered cards.',
+      'Enhanced Filtering & Google Sheets Sync: Filter cards by any stage or delivery method, with automatic dropdown syncing and full backward compatibility for existing spreadsheets.',
+      'Botanical Dark Mode & Getting Started Guide Polish: Fixed low-contrast light panels and button text in dark mode across Botanical, Editorial, and Formal themes, with refined hover states and mobile layout for the Getting Started Guide.',
+    ],
+    details: 'A richer thank-you card tracking workflow supporting both mailed and hand-delivered cards across gifts and attending households.',
+  },
+  {
     version: 'v1.25.20',
     product: 'suite',
     title: 'Official Brand Logos & Crisp Vector Icons',
     date: 'Nov 28, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'internal',

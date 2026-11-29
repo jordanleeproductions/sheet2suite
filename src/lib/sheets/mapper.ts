@@ -1,5 +1,33 @@
-import { Guest, TableConfig, BudgetItem, ExpenseItem, ScheduleEvent, Vendor, Task, PhotoShot, GiftItem, Song, MenuItem, GuestbookEntry, AgeCategory, RSVPStatus, KanbanStage } from './types';
+import { Guest, TableConfig, BudgetItem, ExpenseItem, ScheduleEvent, Vendor, Task, PhotoShot, GiftItem, Song, MenuItem, GuestbookEntry, AgeCategory, RSVPStatus, KanbanStage, ThankYouStatus } from './types';
 import { parseDateOrSerial, parseTimeOrSerial } from '@/lib/currency';
+
+export function parseThankYouStatus(raw: unknown): ThankYouStatus {
+  if (typeof raw === 'boolean') {
+    return raw ? 'Sent' : 'Not Started';
+  }
+  const normalized = String(raw || '').trim().toLowerCase();
+  if (!normalized || normalized === 'false' || normalized === 'no' || normalized === '0' || normalized === 'not started' || normalized === 'pending') {
+    return 'Not Started';
+  }
+  if (normalized === 'drafted' || normalized === 'draft') {
+    return 'Drafted';
+  }
+  if (normalized === 'written' || normalized === 'ready') {
+    return 'Written';
+  }
+  if (normalized === 'delivered' || normalized === 'hand delivered' || normalized === 'hand-delivered' || normalized === 'hand_delivered' || normalized === 'in person') {
+    return 'Delivered';
+  }
+  if (normalized === 'sent' || normalized === 'mailed' || normalized === 'true' || normalized === 'yes' || normalized === '1') {
+    return 'Sent';
+  }
+  return 'Not Started';
+}
+
+export function isThankYouCompleted(status?: ThankYouStatus | boolean): boolean {
+  if (typeof status === 'boolean') return status;
+  return status === 'Sent' || status === 'Delivered';
+}
 
 // Dictionaries mapping human-readable sheet headers to camelCase properties
 export const GUEST_HEADERS: Record<string, keyof Guest> = {
@@ -25,7 +53,8 @@ export const GUEST_HEADERS: Record<string, keyof Guest> = {
   'Phone Number': 'phoneNumber',
   'Phone': 'phoneNumber',
   'Mailing Address': 'mailingAddress',
-  'Thanked': 'thankedSent',
+  'Thanked': 'thankYouStatus',
+  'Thank You Status': 'thankYouStatus',
   'Notes': 'notes',
 };
 
@@ -189,7 +218,7 @@ export const guestMapper = {
     } else if (rawRsvp === 'pending' || rawRsvp === 'no response') {
       rsvpStatus = 'Pending';
     }
-    const rawThanked = String(obj.thankedSent || '').toLowerCase();
+    const thankYouStatus = parseThankYouStatus(obj.thankYouStatus ?? obj.thankedSent);
     const rawPlusOne = String(obj.hasPlusOne || '').toLowerCase();
     return {
       guestId: String(obj.guestId || ''),
@@ -208,12 +237,19 @@ export const guestMapper = {
       seatNumber: (obj.seatNumber !== undefined && obj.seatNumber !== null && String(obj.seatNumber).trim() !== '' && !isNaN(Number(obj.seatNumber))) ? Number(obj.seatNumber) : undefined,
       hasPlusOne: rawPlusOne === 'true' || rawPlusOne === 'yes' || rawPlusOne === '1',
       plusOneName: String(obj.plusOneName || ''),
-      thankedSent: rawThanked === 'true' || rawThanked === 'yes' || rawThanked === '1',
+      thankedSent: isThankYouCompleted(thankYouStatus),
+      thankYouStatus,
       notes: String(obj.notes || ''),
     };
   },
   toRow(headers: string[], guest: Guest): any[] {
-    return mapObjectToRow(headers, guest, GUEST_HEADERS);
+    const resolvedStatus: ThankYouStatus = guest.thankYouStatus
+      ? parseThankYouStatus(guest.thankYouStatus)
+      : (guest.thankedSent ? 'Sent' : 'Not Started');
+    return mapObjectToRow(headers, {
+      ...guest,
+      thankYouStatus: resolvedStatus,
+    }, GUEST_HEADERS);
   }
 };
 
@@ -458,7 +494,8 @@ export const GIFT_HEADERS: Record<string, keyof GiftItem> = {
   'Category / Store': 'category',
   'Amount': 'amount',
   'Estimated Value / Cash Amount': 'amount',
-  'Thank You Sent': 'thankYouSent',
+  'Thank You Sent': 'thankYouStatus',
+  'Thank You Status': 'thankYouStatus',
   'Received Date': 'notes',
   'Notes': 'notes',
 };
@@ -466,7 +503,7 @@ export const GIFT_HEADERS: Record<string, keyof GiftItem> = {
 export const giftMapper = {
   fromRow(headers: string[], row: any[]): GiftItem {
     const obj = mapRowToObject<GiftItem>(headers, row, GIFT_HEADERS);
-    const rawThanked = String(obj.thankYouSent || '').toLowerCase();
+    const thankYouStatus = parseThankYouStatus(obj.thankYouStatus ?? obj.thankYouSent);
 
     let description = obj.description !== undefined && obj.description !== null ? String(obj.description).trim() : '';
     const parsedAmount = parseCleanNumber(obj.amount);
@@ -487,7 +524,8 @@ export const giftMapper = {
       giverName: String(obj.giverName || ''),
       category: String(obj.category || ''),
       amount: parsedAmount,
-      thankYouSent: rawThanked === 'true' || rawThanked === 'yes' || rawThanked === '1',
+      thankYouSent: isThankYouCompleted(thankYouStatus),
+      thankYouStatus,
       notes: String(obj.notes || ''),
     };
   },
@@ -497,11 +535,14 @@ export const giftMapper = {
     const cleanDesc = (/^\s*[$€£¥]\s*\d/.test(rawDesc) && !rawDesc.startsWith("'"))
       ? `'${rawDesc}`
       : rawDesc;
+    const resolvedStatus: ThankYouStatus = gift.thankYouStatus
+      ? parseThankYouStatus(gift.thankYouStatus)
+      : (gift.thankYouSent ? 'Sent' : 'Not Started');
 
     return mapObjectToRow(headers, {
       ...gift,
       description: cleanDesc,
-      thankYouSent: gift.thankYouSent ? 'TRUE' : 'FALSE' as any
+      thankYouStatus: resolvedStatus,
     }, GIFT_HEADERS);
   }
 };

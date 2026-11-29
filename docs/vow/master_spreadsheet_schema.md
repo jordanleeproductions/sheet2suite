@@ -46,7 +46,7 @@ This document defines the authoritative tab structure and column header contract
 | `Email Address` | `emailAddress` | Text (Email) | Guest contact email |
 | `Phone Number` | `phoneNumber` | Text (Phone) | Guest phone number |
 | `Mailing Address` | `mailingAddress` | Text | Physical postal address for invitations |
-| `Thanked` | `thankedSent` | Checkbox | `TRUE`, `FALSE` |
+| `Thanked` | `thankYouStatus` | Dropdown | `Not Started`, `Drafted`, `Written`, `Sent` (Mailed), `Delivered` (Hand-Delivered). Backward-compatible with legacy `TRUE`/`FALSE` checkboxes (`TRUE` maps to `Sent`). |
 | `Seat Number` | `seatNumber` | Integer | Specific numbered seat position assigned at reception dinner table (1..capacity) |
 | `Notes` | `notes` | Text | Additional guest notes |
 
@@ -190,7 +190,7 @@ This document defines the authoritative tab structure and column header contract
 | `Gift Type` | `giftType` | Dropdown | `Physical Item`, `Cash`, `Gift Card`, `Honeymoon Fund` |
 | `Amount` | `amount` | Currency ($) | Monetary value |
 | `Received Date` | `receivedDate` | Date | Date gift received |
-| `Thank You Sent` | `thankYouSent` | Checkbox | `TRUE`, `FALSE` |
+| `Thank You Sent` | `thankYouStatus` | Dropdown | `Not Started`, `Drafted`, `Written`, `Sent` (Mailed), `Delivered` (Hand-Delivered). Backward-compatible with legacy `TRUE`/`FALSE` checkboxes (`TRUE` maps to `Sent`). |
 | `Sent Date` | `sentDate` | Date | Date thank-you card sent |
 | `Notes` | `notes` | Text | Additional gift notes |
 

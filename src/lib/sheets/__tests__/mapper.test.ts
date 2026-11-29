@@ -1,4 +1,4 @@
-import { guestMapper, budgetMapper, expenseMapper, scheduleMapper, photoMapper, GUEST_HEADERS, BUDGET_HEADERS } from '../mapper';
+import { guestMapper, budgetMapper, expenseMapper, scheduleMapper, photoMapper, giftMapper, GUEST_HEADERS, BUDGET_HEADERS } from '../mapper';
 import { Guest, BudgetItem, ExpenseItem, ScheduleEvent, PhotoShot } from '../types';
 
 export function runTests() {
@@ -151,6 +151,27 @@ export function runTests() {
   const mockPhotoRow = ['P1', 'Family Portraits', 'Altar', 0.6458333333333334, 'Immediate Family', 'Pending', 'High', 'After ceremony'];
   const photoItem = photoMapper.fromRow(mockPhotoHeaders, mockPhotoRow);
   if (photoItem.shotTime !== '3:30 PM') throw new Error(`Photo shot time serial failed: expected 3:30 PM, got "${photoItem.shotTime}"`);
+
+  // 6. Test Thank You Card Multi-Stage Status Mapping & Legacy Boolean Compatibility
+  const mockGiftHeaders = ['Item ID', 'Gift Description / Name', 'Giver / From', 'Category / Store', 'Estimated Value / Cash Amount', 'Thank You Sent', 'Notes'];
+  const giftLegacyTrue = giftMapper.fromRow(mockGiftHeaders, ['G1', 'Mixer', 'Aunt Sarah', 'Kitchen', '400', 'TRUE', '']);
+  if (giftLegacyTrue.thankYouStatus !== 'Sent' || !giftLegacyTrue.thankYouSent) throw new Error('Legacy TRUE gift thankYouStatus failed');
+  const giftDrafted = giftMapper.fromRow(mockGiftHeaders, ['G2', 'Toaster', 'Uncle Bob', 'Kitchen', '150', 'Drafted', '']);
+  if (giftDrafted.thankYouStatus !== 'Drafted' || giftDrafted.thankYouSent) throw new Error('Drafted gift thankYouStatus failed');
+  const giftWritten = giftMapper.fromRow(mockGiftHeaders, ['G3', 'Towels', 'Cousin Sam', 'Bath', '120', 'Written', '']);
+  if (giftWritten.thankYouStatus !== 'Written' || giftWritten.thankYouSent) throw new Error('Written gift thankYouStatus failed');
+  const giftDelivered = giftMapper.fromRow(mockGiftHeaders, ['G4', '$200 Cash', 'Grandma', 'Cash', '200', 'Delivered', '']);
+  if (giftDelivered.thankYouStatus !== 'Delivered' || !giftDelivered.thankYouSent) throw new Error('Delivered gift thankYouStatus failed');
+  const giftDeliveredRow = giftMapper.toRow(mockGiftHeaders, giftDelivered);
+  if (giftDeliveredRow[5] !== 'Delivered') throw new Error(`Gift toRow failed: expected Delivered, got "${giftDeliveredRow[5]}"`);
+
+  const guestThankHeaders = ['Guest ID', 'First Name', 'Last Name', 'Party Group', 'RSVP Status', 'Thanked'];
+  const guestDelivered = guestMapper.fromRow(guestThankHeaders, ['GU1', 'Jane', 'Doe', 'Doe Family', 'Attending', 'Delivered']);
+  if (guestDelivered.thankYouStatus !== 'Delivered' || !guestDelivered.thankedSent) throw new Error('Guest Delivered thankYouStatus failed');
+  const guestWritten = guestMapper.fromRow(guestThankHeaders, ['GU2', 'John', 'Doe', 'Doe Family', 'Attending', 'Written']);
+  if (guestWritten.thankYouStatus !== 'Written' || guestWritten.thankedSent) throw new Error('Guest Written thankYouStatus failed');
+  const guestWrittenRow = guestMapper.toRow(guestThankHeaders, guestWritten);
+  if (guestWrittenRow[5] !== 'Written') throw new Error(`Guest toRow failed: expected Written, got "${guestWrittenRow[5]}"`);
 
   console.log('✓ All Sheet2Vow Mapper Unit Tests Passed Successfully.');
 }

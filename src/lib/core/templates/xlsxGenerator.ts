@@ -53,7 +53,7 @@ export async function generateMasterXlsxBuffer(coupleName: string = 'Alex & Sam'
     email: 'jordan@example.com',
     phone: '555-0192',
     address: '123 Main St, New York NY',
-    thanked: 'FALSE',
+    thanked: 'Not Started',
   });
 
   // Tab 3: Budget Ledger

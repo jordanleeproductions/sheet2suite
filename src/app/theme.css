@@ -78,7 +78,7 @@
 /* Editorial Minimalist (Dark) */
 [data-style='editorial'][data-theme='dark'] {
   --color-bg: #090D16;
-  --color-bg-pane: #0F172A;
+  --color-bg-pane: #162032;
   --color-surface: #0F172A;
   --color-input-bg: #0F172A;
   --color-primary: #F8FAFC;
@@ -195,39 +195,41 @@
 /* Botanical Romance (Dark) */
 [data-style='botanical-romance'][data-theme='dark'] {
   --color-bg: #2a2e2a;
+  --color-bg-pane: #252a25;
   --color-surface: #333833;
-  --color-input-bg: #333833;
-  --color-primary: #849b87;
-  --color-on-primary: #1a1e1a;
-  --color-text: #e8e3d3;
-  --color-muted: #9fa19a;
+  --color-input-bg: #2b302b;
+  --color-primary: #93b397;
+  --color-on-primary: #141a15;
+  --color-text: #ede8da;
+  --color-muted: #adb2a8;
   --color-highlight: #d4a373;
   --color-gold-dark: #e0be9f;
   --color-white: #ffffff;
 
-  --color-green: #849b87;
-  --color-green-muted: rgba(132, 155, 135, 0.15);
+  --color-green: #93b397;
+  --color-green-muted: rgba(147, 179, 151, 0.16);
   --color-gold: #d4a373;
   --color-gold-muted: rgba(212, 163, 115, 0.15);
-  --color-red: #d18888;
-  --color-red-muted: rgba(209, 136, 136, 0.15);
+  --color-red: #d98e8e;
+  --color-red-muted: rgba(217, 142, 142, 0.15);
   --color-amber: #cca580;
   --color-amber-muted: rgba(204, 165, 128, 0.15);
   --color-amber-dark: #cca580;
-  --color-purple: #b0a3c4;
-  --color-purple-muted: rgba(176, 163, 196, 0.15);
+  --color-purple: #b8abcc;
+  --color-purple-muted: rgba(184, 171, 204, 0.15);
   --color-sweetheart: #ffffff;
 
-  --color-text-secondary: #c2c0b6;
-  --color-text-tertiary: #9fa19a;
-  --color-bg-subtle: #2d302d;
-  --color-bg-hover: #3b3d3b;
-  --color-border: #4d524d;
+  --color-text-secondary: #d0cec4;
+  --color-text-tertiary: #adb2a8;
+  --color-bg-subtle: #2b302b;
+  --color-bg-hover: #3d433d;
+  --color-border: #4f574f;
+  --color-border-hairline: #5b645b;
   --color-on-dark: #ffffff;
-  --color-on-light: #2a2e2a;
+  --color-on-light: #1a1e1a;
 
-  --color-btn-selected-bg: #849b87;
-  --color-btn-selected-text: #1a1e1a;
+  --color-btn-selected-bg: #93b397;
+  --color-btn-selected-text: #141a15;
 
   --border-radius-sm: 8px;
   --border-radius-md: 16px;
@@ -243,6 +245,7 @@
   --style-name: 'midnight-tuxedo';
 
   --color-bg: #f8f9fa;
+  --color-bg-pane: #f1f5f9;
   --color-surface: #ffffff;
   --color-input-bg: #ffffff;
   --color-primary: #111111;
@@ -297,6 +300,7 @@
 /* Midnight Tuxedo (Dark) */
 [data-style='midnight-tuxedo'][data-theme='dark'] {
   --color-bg: #09090b;
+  --color-bg-pane: #1a1a1f;
   --color-surface: #121214;
   --color-input-bg: #121214;
   --color-primary: #ffffff;

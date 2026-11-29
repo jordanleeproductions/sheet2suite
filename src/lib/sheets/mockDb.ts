@@ -90,11 +90,11 @@ export let mockDatabase: WeddingData = {
     { shotId: 'P6', description: 'First Dance Golden Hour Shot', location: 'Grand Ballroom', shotTime: '06:45 PM', people: 'Bride & Groom', status: 'Pending', priority: 'Must Have', notes: 'Warm ambient lighting & sparkler effect' },
   ],
   gifts: [
-    { giftId: 'G1', description: 'KitchenAid Artisan Stand Mixer (Pistachio)', giverName: 'Uncle Bob & Aunt Sarah', category: 'Kitchen & Dining', amount: 450, thankYouSent: true, notes: 'Shipped directly via Williams Sonoma' },
-    { giftId: 'G2', description: '$250 Honeymoon Fund Contribution', giverName: 'Marcus & Jessica Vance', category: 'Cash / Honeyfund', amount: 250, thankYouSent: true, notes: 'Venmo transfer for Amalfi Coast dinner' },
-    { giftId: 'G3', description: 'Le Creuset Enameled Cast Iron Dutch Oven (5.5 qt)', giverName: 'Grandma Mary & Grandpa Joe', category: 'Kitchen & Dining', amount: 420, thankYouSent: false, notes: 'Delivered to home address' },
-    { giftId: 'G4', description: 'Dyson V15 Detect Cordless Vacuum', giverName: 'David & Emily Miller', category: 'Home Appliances', amount: 750, thankYouSent: false, notes: 'Target wedding registry' },
-    { giftId: 'G5', description: 'Egyptian Cotton Sheet Set (King)', giverName: 'Rachel Green', category: 'Bed & Bath', amount: 180, thankYouSent: false, notes: 'Crate & Barrel registry' },
+    { giftId: 'G1', description: 'KitchenAid Artisan Stand Mixer (Pistachio)', giverName: 'Uncle Bob & Aunt Sarah', category: 'Kitchen & Dining', amount: 450, thankYouSent: true, thankYouStatus: 'Sent', notes: 'Shipped directly via Williams Sonoma' },
+    { giftId: 'G2', description: '$250 Honeymoon Fund Contribution', giverName: 'Marcus & Jessica Vance', category: 'Cash / Honeyfund', amount: 250, thankYouSent: true, thankYouStatus: 'Delivered', notes: 'Venmo transfer for Amalfi Coast dinner — handed card at brunch' },
+    { giftId: 'G3', description: 'Le Creuset Enameled Cast Iron Dutch Oven (5.5 qt)', giverName: 'Grandma Mary & Grandpa Joe', category: 'Kitchen & Dining', amount: 420, thankYouSent: false, thankYouStatus: 'Written', notes: 'Delivered to home address — ready to drop off this weekend' },
+    { giftId: 'G4', description: 'Dyson V15 Detect Cordless Vacuum', giverName: 'David & Emily Miller', category: 'Home Appliances', amount: 750, thankYouSent: false, thankYouStatus: 'Drafted', notes: 'Target wedding registry' },
+    { giftId: 'G5', description: 'Egyptian Cotton Sheet Set (King)', giverName: 'Rachel Green', category: 'Bed & Bath', amount: 180, thankYouSent: false, thankYouStatus: 'Not Started', notes: 'Crate & Barrel registry' },
   ],
   catering: [
     { id: 'M101', category: 'entree', name: 'Filet Mignon', description: 'Grilled 8oz beef tenderloin with truffle mash and seasonal vegetables', isGuestChoice: true, isVegetarian: false, isVegan: false, isGlutenFree: true, isNutFree: true },

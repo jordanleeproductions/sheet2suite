@@ -4,6 +4,7 @@ export type KanbanStage = 'To Do' | 'In Progress' | 'Done';
 export type SongListType = 'Must Play' | 'Play If Time' | 'Banned' | 'Ceremony' | 'Reception' | 'First Dance' | 'Play List' | 'Do Not Play' | 'Special Moment' | 'General' | 'Requested Song';
 export type TableShape = 'circle' | 'rectangle' | 'square' | 'Circle' | 'Rectangle' | 'Square';
 export type PlayStatus = 'Must Play' | 'Play If Time' | 'Banned';
+export type ThankYouStatus = 'Not Started' | 'Drafted' | 'Written' | 'Sent' | 'Delivered';
 
 export interface TableConfig {
   tableId: string;
@@ -46,6 +47,7 @@ export interface Guest {
   notes?: string;
   seatNumber?: number;
   thankedSent?: boolean;
+  thankYouStatus?: ThankYouStatus;
 }
 
 export interface BudgetItem {
@@ -132,6 +134,7 @@ export interface GiftItem {
   category: string;
   amount: number;
   thankYouSent: boolean;
+  thankYouStatus?: ThankYouStatus;
   notes?: string;
 }
 

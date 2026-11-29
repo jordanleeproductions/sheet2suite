@@ -971,6 +971,52 @@ export async function POST(req: NextRequest) {
           }
         }
       }
+
+      // Ensure Thank You status dropdown validation (replaces legacy checkbox validation cleanly)
+      if ((sheetType === 'gifts' || sheetType === 'guests') && targetSheetId !== undefined) {
+        const thankColIdx = headers.findIndex(h => {
+          const lower = h.toLowerCase();
+          return lower === 'thank you sent' || lower === 'thank you status' || lower === 'thanked';
+        });
+        if (thankColIdx !== -1) {
+          try {
+            await sheetsClient.spreadsheets.batchUpdate({
+              spreadsheetId,
+              requestBody: {
+                requests: [
+                  {
+                    setDataValidation: {
+                      range: {
+                        sheetId: targetSheetId,
+                        startRowIndex: 1,
+                        endRowIndex: 1000,
+                        startColumnIndex: thankColIdx,
+                        endColumnIndex: thankColIdx + 1,
+                      },
+                      rule: {
+                        condition: {
+                          type: 'ONE_OF_LIST',
+                          values: [
+                            { userEnteredValue: 'Not Started' },
+                            { userEnteredValue: 'Drafted' },
+                            { userEnteredValue: 'Written' },
+                            { userEnteredValue: 'Sent' },
+                            { userEnteredValue: 'Delivered' },
+                          ],
+                        },
+                        strict: false,
+                        showCustomUi: true,
+                      },
+                    },
+                  },
+                ],
+              },
+            });
+          } catch (valErr) {
+            console.warn(`[Sync] Non-critical thank-you dropdown warning for ${targetTitle}:`, valErr);
+          }
+        }
+      }
     }
 
     const response = NextResponse.json({

@@ -342,7 +342,7 @@ export async function POST(req: NextRequest) {
               CellGuard.sanitizeCellValue(partner1.email || ''),                    // Email Address
               CellGuard.sanitizeCellValue(partner1.phone || ''),                    // Phone Number
               '',                                      // Mailing Address
-              'FALSE'                                  // Thanked
+              'Not Started'                            // Thanked
             ]);
           }
           if (partner2?.firstName || partner2?.lastName) {
@@ -360,7 +360,7 @@ export async function POST(req: NextRequest) {
               CellGuard.sanitizeCellValue(partner2.email || ''),                    // Email Address
               CellGuard.sanitizeCellValue(partner2.phone || ''),                    // Phone Number
               '',                                      // Mailing Address
-              'FALSE'                                  // Thanked
+              'Not Started'                            // Thanked
             ]);
           }
 

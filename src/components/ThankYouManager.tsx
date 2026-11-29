@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { GiftItem, Guest } from '@/lib/sheets/types';
+import { GiftItem, Guest, ThankYouStatus } from '@/lib/sheets/types';
+import { isThankYouCompleted, parseThankYouStatus } from '@/lib/sheets/mapper';
 import { 
   Heart, 
   Gift, 
@@ -21,7 +22,10 @@ import {
   Check,
   UserCheck,
   ChevronDown,
-  Tag
+  Tag,
+  PenLine,
+  FileCheck2,
+  HandHeart
 } from 'lucide-react';
 import MobileFAB from '@/components/MobileFAB';
 import PageSearchInput from '@/components/PageSearchInput';
@@ -213,6 +217,217 @@ function GiftCategoryCombobox({
   );
 }
 
+const THANK_YOU_STATUSES: ThankYouStatus[] = [
+  'Not Started',
+  'Drafted',
+  'Written',
+  'Sent',
+  'Delivered',
+];
+
+type ThankYouFilterOption =
+  | 'All'
+  | 'Not Started'
+  | 'Drafted'
+  | 'Written'
+  | 'In Progress'
+  | 'Sent'
+  | 'Delivered'
+  | 'Completed'
+  | 'Pending';
+
+const THANK_YOU_STATUS_META: Record<
+  ThankYouStatus,
+  {
+    label: string;
+    shortLabel: string;
+    badgeLabel: string;
+    description: string;
+    color: string;
+    bg: string;
+    border: string;
+    isCompleted: boolean;
+  }
+> = {
+  'Not Started': {
+    label: 'Not Started',
+    shortLabel: 'To Do',
+    badgeLabel: 'NOT STARTED',
+    description: 'Card not started yet',
+    color: 'var(--color-muted)',
+    bg: 'var(--color-bg-subtle, var(--color-bg))',
+    border: 'var(--color-border, var(--color-muted))',
+    isCompleted: false,
+  },
+  Drafted: {
+    label: 'Drafted',
+    shortLabel: 'Drafted',
+    badgeLabel: 'DRAFTED',
+    description: 'Message drafted / planned',
+    color: 'var(--color-amber-dark, #92400E)',
+    bg: 'var(--color-amber-muted, #FFFBEB)',
+    border: 'var(--color-amber, #D97706)',
+    isCompleted: false,
+  },
+  Written: {
+    label: 'Written',
+    shortLabel: 'Written',
+    badgeLabel: 'WRITTEN',
+    description: 'Card written & ready to send or deliver',
+    color: 'var(--color-purple, #7C3AED)',
+    bg: 'var(--color-purple-muted, #F5F3FF)',
+    border: 'var(--color-purple, #7C3AED)',
+    isCompleted: false,
+  },
+  Sent: {
+    label: 'Sent (Mailed)',
+    shortLabel: 'Sent',
+    badgeLabel: 'SENT • MAILED',
+    description: 'Mailed via post',
+    color: 'var(--color-green, #059669)',
+    bg: 'var(--color-green-muted, #ECFDF5)',
+    border: 'var(--color-green, #059669)',
+    isCompleted: true,
+  },
+  Delivered: {
+    label: 'Delivered (Hand)',
+    shortLabel: 'Delivered',
+    badgeLabel: 'HAND DELIVERED',
+    description: 'Hand-delivered in person',
+    color: 'var(--color-green, #059669)',
+    bg: 'var(--color-green-muted, #ECFDF5)',
+    border: 'var(--color-green, #059669)',
+    isCompleted: true,
+  },
+};
+
+const STATUS_RANK: Record<ThankYouStatus, number> = {
+  'Not Started': 0,
+  Drafted: 1,
+  Written: 2,
+  Sent: 3,
+  Delivered: 4,
+};
+
+function getGiftStatus(gift: GiftItem): ThankYouStatus {
+  if (gift.thankYouStatus) return parseThankYouStatus(gift.thankYouStatus);
+  return gift.thankYouSent ? 'Sent' : 'Not Started';
+}
+
+function getGuestStatus(guest: Guest): ThankYouStatus {
+  if (guest.thankYouStatus) return parseThankYouStatus(guest.thankYouStatus);
+  return guest.thankedSent ? 'Sent' : 'Not Started';
+}
+
+function getPartyStatus(members: Guest[]): ThankYouStatus {
+  if (members.length === 0) return 'Not Started';
+  const statuses = members.map(getGuestStatus);
+  if (statuses.every(s => s === 'Delivered')) return 'Delivered';
+  if (statuses.every(s => s === 'Sent')) return 'Sent';
+  if (statuses.every(s => isThankYouCompleted(s))) {
+    return statuses.includes('Delivered') ? 'Delivered' : 'Sent';
+  }
+  // Return earliest stage among uncompleted members
+  return statuses.reduce((lowest, curr) =>
+    STATUS_RANK[curr] < STATUS_RANK[lowest] ? curr : lowest
+  );
+}
+
+function getNextQuickStatus(current: ThankYouStatus): ThankYouStatus {
+  switch (current) {
+    case 'Not Started': return 'Drafted';
+    case 'Drafted': return 'Written';
+    case 'Written': return 'Sent';
+    case 'Sent':
+    case 'Delivered':
+    default:
+      return 'Not Started';
+  }
+}
+
+function matchesStatusFilter(status: ThankYouStatus, filter: ThankYouFilterOption): boolean {
+  switch (filter) {
+    case 'All': return true;
+    case 'In Progress': return status === 'Drafted' || status === 'Written';
+    case 'Completed': return isThankYouCompleted(status);
+    case 'Pending': return !isThankYouCompleted(status);
+    default: return status === filter;
+  }
+}
+
+function StatusIcon({ status, size = 14 }: { status: ThankYouStatus; size?: number }) {
+  switch (status) {
+    case 'Drafted': return <PenLine size={size} />;
+    case 'Written': return <FileCheck2 size={size} />;
+    case 'Sent': return <Mail size={size} />;
+    case 'Delivered': return <HandHeart size={size} />;
+    case 'Not Started':
+    default:
+      return <Circle size={size} />;
+  }
+}
+
+function StatusWorkflowBar({
+  status,
+  onChange,
+  disabled,
+}: {
+  status: ThankYouStatus;
+  onChange: (nextStatus: ThankYouStatus) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
+        gap: '4px',
+        paddingTop: '0.5rem',
+        borderTop: '1px solid var(--color-border, rgba(148, 163, 184, 0.25))',
+      }}
+      role="group"
+      aria-label="Thank you card status"
+    >
+      {THANK_YOU_STATUSES.map((step) => {
+        const meta = THANK_YOU_STATUS_META[step];
+        const isActive = status === step;
+        return (
+          <button
+            key={step}
+            type="button"
+            disabled={disabled}
+            onClick={() => onChange(step)}
+            title={meta.description}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '3px',
+              padding: '5px 4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
+              border: `1px solid ${isActive ? meta.border : 'var(--color-border, rgba(148, 163, 184, 0.3))'}`,
+              backgroundColor: isActive ? meta.bg : 'transparent',
+              color: isActive ? meta.color : 'var(--color-muted)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.62rem',
+              fontWeight: isActive ? 700 : 500,
+              cursor: disabled ? 'not-allowed' : 'pointer',
+              opacity: disabled ? 0.6 : 1,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <StatusIcon status={step} size={11} />
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{meta.shortLabel}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 interface ThankYouManagerProps {
   gifts: GiftItem[];
   guests: Guest[];
@@ -240,7 +455,7 @@ export default function ThankYouManager({
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
 
   const currencySymbol = getCurrencySymbol(currency);
-  const [thankedFilter, setThankedFilter] = useState<'All' | 'Thanked' | 'Pending'>('All');
+  const [statusFilter, setStatusFilter] = useState<ThankYouFilterOption>('All');
 
   // Distinct Categories from gifts and defaults
   const allCategories = useMemo(() => {
@@ -267,14 +482,29 @@ export default function ThankYouManager({
     category: 'Kitchen & Dining',
     amount: '',
     thankYouSent: false,
+    thankYouStatus: 'Not Started',
     notes: '',
   });
 
   // Calculate KPIs
   const totalGifts = gifts.length;
   const totalGiftValue = gifts.reduce((sum, g) => sum + (g.amount || 0), 0);
-  const giftsThankedCount = gifts.filter(g => g.thankYouSent).length;
-  const giftsThankedPercent = totalGifts > 0 ? Math.round((giftsThankedCount / totalGifts) * 100) : 0;
+  const giftStatusCounts = useMemo(() => {
+    const counts: Record<ThankYouStatus, number> = {
+      'Not Started': 0,
+      Drafted: 0,
+      Written: 0,
+      Sent: 0,
+      Delivered: 0,
+    };
+    gifts.forEach(g => {
+      counts[getGiftStatus(g)] += 1;
+    });
+    return counts;
+  }, [gifts]);
+  const giftsInProgressCount = giftStatusCounts.Drafted + giftStatusCounts.Written;
+  const giftsCompletedCount = giftStatusCounts.Sent + giftStatusCounts.Delivered;
+  const giftsCompletedPercent = totalGifts > 0 ? Math.round((giftsCompletedCount / totalGifts) * 100) : 0;
 
   // Group ONLY Attending Guests by Party Group
   const attendingGuests = guests.filter(g => (g.rsvpStatus || '').toLowerCase() === 'attending');
@@ -350,6 +580,7 @@ export default function ThankYouManager({
     members: Guest[];
     mailingAddress: string;
     emailAddress: string;
+    status: ThankYouStatus;
     isThanked: boolean;
   }
 
@@ -358,27 +589,39 @@ export default function ThankYouManager({
     .map(([groupKey, members]) => {
       const mailingAddress = members.find(m => m.mailingAddress)?.mailingAddress || '';
       const emailAddress = members.find(m => m.emailAddress)?.emailAddress || '';
-      const isThanked = members.length > 0 && members.every(m => Boolean(m.thankedSent));
+      const status = getPartyStatus(members);
+      const isThanked = isThankYouCompleted(status);
 
       return {
         groupKey,
         members,
         mailingAddress,
         emailAddress,
+        status,
         isThanked
       };
     });
 
-  const attendanceThankedCount = attendingParties.filter(p => p.isThanked).length;
-  const attendanceThankedPercent = attendingParties.length > 0 ? Math.round((attendanceThankedCount / attendingParties.length) * 100) : 0;
+  const attendanceStatusCounts = attendingParties.reduce<Record<ThankYouStatus, number>>(
+    (acc, party) => {
+      acc[party.status] += 1;
+      return acc;
+    },
+    { 'Not Started': 0, Drafted: 0, Written: 0, Sent: 0, Delivered: 0 }
+  );
+  const attendanceInProgressCount = attendanceStatusCounts.Drafted + attendanceStatusCounts.Written;
+  const attendanceCompletedCount = attendanceStatusCounts.Sent + attendanceStatusCounts.Delivered;
+  const attendanceCompletedPercent = attendingParties.length > 0 ? Math.round((attendanceCompletedCount / attendingParties.length) * 100) : 0;
 
   // Filtered Gifts
   const filteredGifts = gifts.filter(gift => {
     const cleanSearch = searchTerm.trim().toLowerCase().replace(/^\$/, '');
+    const giftStatus = getGiftStatus(gift);
     const matchesSearch = 
       (gift.description || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (gift.giverName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (gift.category || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      giftStatus.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (cleanSearch !== '' && (
         String(gift.amount || 0).includes(cleanSearch) ||
         (gift.notes || '').toLowerCase().includes(searchTerm.toLowerCase())
@@ -388,10 +631,7 @@ export default function ThankYouManager({
       categoryFilter === 'All' ? true :
       (gift.category || 'General').toLowerCase() === categoryFilter.toLowerCase();
 
-    const matchesThanked = 
-      thankedFilter === 'All' ? true :
-      thankedFilter === 'Thanked' ? gift.thankYouSent :
-      !gift.thankYouSent;
+    const matchesThanked = matchesStatusFilter(giftStatus, statusFilter);
 
     return matchesSearch && matchesCategory && matchesThanked;
   });
@@ -399,30 +639,30 @@ export default function ThankYouManager({
   // Filtered Attending Parties for Attendance Thank Yous
   const filteredAttendingParties = attendingParties.filter(party => {
     const memberNames = party.members.map(m => `${m.firstName} ${m.lastName}`).join(' ');
-    const searchTarget = `${party.groupKey} ${memberNames}`.toLowerCase();
+    const searchTarget = `${party.groupKey} ${memberNames} ${party.status}`.toLowerCase();
     const matchesSearch = searchTarget.includes(searchTerm.toLowerCase());
     
-    const matchesThanked = 
-      thankedFilter === 'All' ? true :
-      thankedFilter === 'Thanked' ? party.isThanked :
-      !party.isThanked;
+    const matchesThanked = matchesStatusFilter(party.status, statusFilter);
 
     return matchesSearch && matchesThanked;
   });
 
-  // Toggle Gift Thank You Status
-  const toggleGiftThanked = async (giftId: string) => {
+  // Update Gift Thank You Status
+  const updateGiftStatus = async (giftId: string, nextStatus: ThankYouStatus) => {
     if (isSyncing) return;
     const targetGift = gifts.find(g => g.giftId === giftId);
-    const willBeThanked = targetGift && !targetGift.thankYouSent;
+    const wasCompleted = targetGift ? isThankYouCompleted(getGiftStatus(targetGift)) : false;
+    const willBeCompleted = isThankYouCompleted(nextStatus);
 
     const updated = gifts.map(g => 
-      g.giftId === giftId ? { ...g, thankYouSent: !g.thankYouSent } : g
+      g.giftId === giftId
+        ? { ...g, thankYouStatus: nextStatus, thankYouSent: willBeCompleted }
+        : g
     );
 
-    if (willBeThanked) {
-      const remainingUnthanked = updated.filter(g => !g.thankYouSent);
-      if (remainingUnthanked.length === 0 && updated.length > 0) {
+    if (!wasCompleted && willBeCompleted) {
+      const remainingUncompleted = updated.filter(g => !isThankYouCompleted(getGiftStatus(g)));
+      if (remainingUncompleted.length === 0 && updated.length > 0) {
         triggerConfetti({ particleCount: 90 });
       }
     }
@@ -430,19 +670,22 @@ export default function ThankYouManager({
     await onUpdateGifts(updated);
   };
 
-  // Toggle Guest Attendance Thank You Status for Entire Party Group
-  const togglePartyAttendanceThanked = async (members: Guest[], currentThankedState: boolean) => {
+  // Update Guest Attendance Thank You Status for Entire Party Group
+  const updatePartyAttendanceStatus = async (members: Guest[], nextStatus: ThankYouStatus) => {
     if (isSyncing) return;
     const targetGuestIds = new Set(members.map(m => m.guestId));
-    const newThankedState = !currentThankedState;
+    const wasCompleted = isThankYouCompleted(getPartyStatus(members));
+    const willBeCompleted = isThankYouCompleted(nextStatus);
 
     const updated = guests.map(g => 
-      targetGuestIds.has(g.guestId) ? { ...g, thankedSent: newThankedState } : g
+      targetGuestIds.has(g.guestId)
+        ? { ...g, thankYouStatus: nextStatus, thankedSent: willBeCompleted }
+        : g
     );
 
-    if (newThankedState) {
+    if (!wasCompleted && willBeCompleted) {
       const attendingGuestsList = updated.filter(g => (g.rsvpStatus || '').toLowerCase() === 'attending');
-      const allAttendingThanked = attendingGuestsList.length > 0 && attendingGuestsList.every(g => Boolean(g.thankedSent));
+      const allAttendingThanked = attendingGuestsList.length > 0 && attendingGuestsList.every(g => isThankYouCompleted(getGuestStatus(g)));
       if (allAttendingThanked) {
         triggerConfetti({ particleCount: 90 });
       }
@@ -459,6 +702,7 @@ export default function ThankYouManager({
       category: allCategories[0] || 'Kitchen & Dining',
       amount: '',
       thankYouSent: false,
+      thankYouStatus: 'Not Started',
       notes: '',
     });
     setIsAddingGift(true);
@@ -467,8 +711,11 @@ export default function ThankYouManager({
 
   // Open Edit Gift Modal
   const startEditGift = (gift: GiftItem) => {
+    const resolvedStatus = getGiftStatus(gift);
     setFormData({
       ...gift,
+      thankYouStatus: resolvedStatus,
+      thankYouSent: isThankYouCompleted(resolvedStatus),
       amount: gift.amount === 0 ? '' : gift.amount,
     });
     setEditingGift(gift);
@@ -509,6 +756,11 @@ export default function ThankYouManager({
           : 0);
     const validAmount = isNaN(parsedAmount) ? 0 : parsedAmount;
 
+    const resolvedStatus: ThankYouStatus = formData.thankYouStatus
+      ? parseThankYouStatus(formData.thankYouStatus)
+      : (formData.thankYouSent ? 'Sent' : 'Not Started');
+    const resolvedSent = isThankYouCompleted(resolvedStatus);
+
     let updated: GiftItem[];
     if (isAddingGift) {
       const newGift: GiftItem = {
@@ -517,13 +769,16 @@ export default function ThankYouManager({
         giverName: formData.giverName || 'Anonymous Giver',
         category: formData.category || 'General',
         amount: validAmount,
-        thankYouSent: Boolean(formData.thankYouSent),
+        thankYouSent: resolvedSent,
+        thankYouStatus: resolvedStatus,
         notes: formData.notes || '',
       };
       updated = [...gifts, newGift];
     } else if (editingGift) {
       updated = gifts.map(g => 
-        g.giftId === editingGift.giftId ? { ...g, ...formData, amount: validAmount } as GiftItem : g
+        g.giftId === editingGift.giftId
+          ? { ...g, ...formData, amount: validAmount, thankYouStatus: resolvedStatus, thankYouSent: resolvedSent } as GiftItem
+          : g
       );
     } else {
       return;
@@ -538,6 +793,7 @@ export default function ThankYouManager({
         category: formData.category || 'General',
         amount: '',
         thankYouSent: false,
+        thankYouStatus: 'Not Started',
         notes: '',
       });
       setIsAddingGift(true);
@@ -634,11 +890,11 @@ export default function ThankYouManager({
             id: 'gifts',
             label: 'TOTAL GIFTS',
             value: totalGifts,
-            subtext: 'Recorded gifts',
+            subtext: `${giftStatusCounts['Not Started']} not started`,
             statusBadge: `${totalGifts} Received`,
             statusColor: 'blue',
-            onClick: () => setThankedFilter('All'),
-            isActive: thankedFilter === 'All',
+            onClick: () => setStatusFilter('All'),
+            isActive: statusFilter === 'All',
           },
           {
             id: 'value',
@@ -648,24 +904,25 @@ export default function ThankYouManager({
             statusColor: 'purple',
           },
           {
-            id: 'gift-thanked',
-            label: 'THANK YOUS SENT',
-            value: `${giftsThankedCount} / ${totalGifts}`,
-            progress: giftsThankedPercent,
-            statusBadge: `${giftsThankedPercent}% Sent`,
-            statusColor: giftsThankedPercent === 100 && totalGifts > 0 ? 'green' : 'blue',
-            onClick: () => setThankedFilter(thankedFilter === 'Thanked' ? 'All' : 'Thanked'),
-            isActive: thankedFilter === 'Thanked',
+            id: 'gift-in-progress',
+            label: 'IN PROGRESS',
+            value: giftsInProgressCount,
+            subtext: `${giftStatusCounts.Drafted} Drafted • ${giftStatusCounts.Written} Written`,
+            statusBadge: giftsInProgressCount > 0 ? `${giftsInProgressCount} Active` : 'None Active',
+            statusColor: giftsInProgressCount > 0 ? 'amber' : 'blue',
+            onClick: () => setStatusFilter(statusFilter === 'In Progress' ? 'All' : 'In Progress'),
+            isActive: statusFilter === 'In Progress',
           },
           {
-            id: 'pending',
-            label: 'PENDING CARDS',
-            value: Math.max(0, totalGifts - giftsThankedCount),
-            subtext: 'Cards left to write',
-            statusBadge: totalGifts - giftsThankedCount === 0 ? 'All Sent' : `${totalGifts - giftsThankedCount} Left`,
-            statusColor: totalGifts - giftsThankedCount === 0 ? 'green' : 'amber',
-            onClick: () => setThankedFilter(thankedFilter === 'Pending' ? 'All' : 'Pending'),
-            isActive: thankedFilter === 'Pending',
+            id: 'gift-completed',
+            label: 'SENT / DELIVERED',
+            value: `${giftsCompletedCount} / ${totalGifts}`,
+            subtext: `${giftStatusCounts.Sent} Mailed • ${giftStatusCounts.Delivered} Hand-Delivered`,
+            progress: giftsCompletedPercent,
+            statusBadge: `${giftsCompletedPercent}% Done`,
+            statusColor: giftsCompletedPercent === 100 && totalGifts > 0 ? 'green' : 'blue',
+            onClick: () => setStatusFilter(statusFilter === 'Completed' ? 'All' : 'Completed'),
+            isActive: statusFilter === 'Completed',
           },
         ] : [
           {
@@ -675,36 +932,39 @@ export default function ThankYouManager({
             subtext: `${attendingGuests.length} total guests`,
             statusBadge: `${attendingParties.length} Households`,
             statusColor: 'blue',
-            onClick: () => setThankedFilter('All'),
-            isActive: thankedFilter === 'All',
+            onClick: () => setStatusFilter('All'),
+            isActive: statusFilter === 'All',
           },
           {
-            id: 'attendance-thanked',
-            label: 'NOTES SENT',
-            value: `${attendanceThankedCount} / ${attendingParties.length}`,
-            progress: attendanceThankedPercent,
-            statusBadge: `${attendanceThankedPercent}% Sent`,
-            statusColor: attendanceThankedPercent === 100 && attendingParties.length > 0 ? 'green' : 'blue',
-            onClick: () => setThankedFilter(thankedFilter === 'Thanked' ? 'All' : 'Thanked'),
-            isActive: thankedFilter === 'Thanked',
+            id: 'attendance-not-started',
+            label: 'NOT STARTED',
+            value: attendanceStatusCounts['Not Started'],
+            subtext: 'Cards left to begin',
+            statusBadge: attendanceStatusCounts['Not Started'] === 0 ? 'All Started' : `${attendanceStatusCounts['Not Started']} Left`,
+            statusColor: attendanceStatusCounts['Not Started'] === 0 ? 'green' : 'amber',
+            onClick: () => setStatusFilter(statusFilter === 'Not Started' ? 'All' : 'Not Started'),
+            isActive: statusFilter === 'Not Started',
           },
           {
-            id: 'attendance-pending',
-            label: 'PENDING HOUSEHOLDS',
-            value: Math.max(0, attendingParties.length - attendanceThankedCount),
-            subtext: 'Parties left to thank',
-            statusBadge: attendingParties.length - attendanceThankedCount === 0 ? 'All Sent' : `${attendingParties.length - attendanceThankedCount} Left`,
-            statusColor: attendingParties.length - attendanceThankedCount === 0 ? 'green' : 'amber',
-            onClick: () => setThankedFilter(thankedFilter === 'Pending' ? 'All' : 'Pending'),
-            isActive: thankedFilter === 'Pending',
+            id: 'attendance-in-progress',
+            label: 'IN PROGRESS',
+            value: attendanceInProgressCount,
+            subtext: `${attendanceStatusCounts.Drafted} Drafted • ${attendanceStatusCounts.Written} Written`,
+            statusBadge: attendanceInProgressCount > 0 ? `${attendanceInProgressCount} Active` : 'None Active',
+            statusColor: attendanceInProgressCount > 0 ? 'purple' : 'blue',
+            onClick: () => setStatusFilter(statusFilter === 'In Progress' ? 'All' : 'In Progress'),
+            isActive: statusFilter === 'In Progress',
           },
           {
-            id: 'guests-total',
-            label: 'CONFIRMED GUESTS',
-            value: attendingGuests.length,
-            subtext: 'Celebrated in person',
-            statusBadge: 'Attended',
-            statusColor: 'green',
+            id: 'attendance-completed',
+            label: 'SENT / DELIVERED',
+            value: `${attendanceCompletedCount} / ${attendingParties.length}`,
+            subtext: `${attendanceStatusCounts.Sent} Mailed • ${attendanceStatusCounts.Delivered} Hand-Delivered`,
+            progress: attendanceCompletedPercent,
+            statusBadge: `${attendanceCompletedPercent}% Done`,
+            statusColor: attendanceCompletedPercent === 100 && attendingParties.length > 0 ? 'green' : 'blue',
+            onClick: () => setStatusFilter(statusFilter === 'Completed' ? 'All' : 'Completed'),
+            isActive: statusFilter === 'Completed',
           },
         ]}
       />
@@ -749,20 +1009,26 @@ export default function ThankYouManager({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }} className="thankyou-filter-item">
             <Filter size={16} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />
             <select 
-              value={thankedFilter} 
-              onChange={(e) => setThankedFilter(e.target.value as any)}
+              value={statusFilter} 
+              onChange={(e) => setStatusFilter(e.target.value as ThankYouFilterOption)}
               style={styles.filterSelect}
               className="thankyou-filter-select"
             >
               <option value="All">All Statuses</option>
-              <option value="Thanked">Thanked Only (Sent)</option>
-              <option value="Pending">Pending Only (Unsent)</option>
+              <option value="Not Started">Not Started</option>
+              <option value="Drafted">Drafted</option>
+              <option value="Written">Written</option>
+              <option value="In Progress">In Progress (Drafted &amp; Written)</option>
+              <option value="Sent">Sent (Mailed)</option>
+              <option value="Delivered">Delivered (Hand-Delivered)</option>
+              <option value="Completed">Completed (Sent &amp; Delivered)</option>
+              <option value="Pending">Pending (Not Yet Sent / Delivered)</option>
             </select>
           </div>
         </div>
       </div>
 
-      {subTab === 'gifts' && (categoryFilter !== 'All' || searchTerm.trim() !== '' || thankedFilter !== 'All') && (
+      {subTab === 'gifts' && (categoryFilter !== 'All' || searchTerm.trim() !== '' || statusFilter !== 'All') && (
         <div style={{
           display: 'flex',
           alignItems: 'center',
@@ -791,33 +1057,52 @@ export default function ThankYouManager({
       {/* SUB-TAB 1: GIFTS REGISTRY TRACKER */}
       {subTab === 'gifts' && (
         <div style={styles.gridContainer}>
-          {filteredGifts.map(gift => (
+          {filteredGifts.map(gift => {
+            const giftStatus = getGiftStatus(gift);
+            const statusMeta = THANK_YOU_STATUS_META[giftStatus];
+            const isDone = statusMeta.isCompleted;
+            return (
             <div 
               key={gift.giftId} 
               style={{
                 ...styles.card,
-                borderColor: gift.thankYouSent ? 'var(--color-green)' : 'var(--color-muted)',
-                opacity: gift.thankYouSent ? 0.9 : 1
+                borderColor: giftStatus === 'Not Started' ? 'var(--color-muted)' : statusMeta.border,
+                opacity: isDone ? 0.92 : 1
               }}
             >
               <div style={styles.cardHeader}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', minWidth: 0, flex: 1 }}>
                   <button 
                     style={{
                       ...styles.statusCheckBtn,
-                      color: gift.thankYouSent ? 'var(--color-green)' : 'var(--color-muted)'
+                      color: statusMeta.color,
+                      marginTop: '2px',
                     }}
-                    onClick={() => toggleGiftThanked(gift.giftId)}
-                    title={gift.thankYouSent ? 'Mark Thank You Unsent' : 'Mark Thank You Sent'}
+                    onClick={() => updateGiftStatus(gift.giftId, getNextQuickStatus(giftStatus))}
+                    title={`Current: ${statusMeta.label}. Click to advance to ${THANK_YOU_STATUS_META[getNextQuickStatus(giftStatus)].label}`}
                   >
-                    {gift.thankYouSent ? <CheckCircle2 size={22} /> : <Circle size={22} />}
+                    {isDone ? <CheckCircle2 size={22} /> : <StatusIcon status={giftStatus} size={20} />}
                   </button>
 
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                       <span style={styles.categoryBadge}>{gift.category}</span>
+                      <span
+                        style={{
+                          ...styles.statusTag,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          backgroundColor: statusMeta.bg,
+                          color: statusMeta.color,
+                          borderColor: statusMeta.border,
+                        }}
+                      >
+                        <StatusIcon status={giftStatus} size={11} />
+                        {statusMeta.badgeLabel}
+                      </span>
                     </div>
-                    <h3 style={{ ...styles.cardTitle, textDecoration: gift.thankYouSent ? 'line-through' : 'none' }}>
+                    <h3 style={{ ...styles.cardTitle, textDecoration: isDone ? 'line-through' : 'none' }}>
                       {gift.description}
                     </h3>
                   </div>
@@ -852,8 +1137,15 @@ export default function ThankYouManager({
                   💡 {gift.notes}
                 </p>
               )}
+
+              <StatusWorkflowBar
+                status={giftStatus}
+                onChange={(nextStatus) => updateGiftStatus(gift.giftId, nextStatus)}
+                disabled={isSyncing}
+              />
             </div>
-          ))}
+            );
+          })}
 
           {filteredGifts.length === 0 && (
             <div style={styles.emptyState}>
@@ -870,30 +1162,34 @@ export default function ThankYouManager({
       {/* SUB-TAB 2: ATTENDANCE THANK YOU CARDS TRACKER */}
       {subTab === 'attendance' && (
         <div style={styles.gridContainer}>
-          {filteredAttendingParties.map(party => (
+          {filteredAttendingParties.map(party => {
+            const statusMeta = THANK_YOU_STATUS_META[party.status];
+            const isDone = statusMeta.isCompleted;
+            return (
             <div 
               key={party.groupKey} 
               style={{
                 ...styles.card,
-                borderColor: party.isThanked ? 'var(--color-green)' : 'var(--color-muted)',
-                opacity: party.isThanked ? 0.9 : 1
+                borderColor: party.status === 'Not Started' ? 'var(--color-muted)' : statusMeta.border,
+                opacity: isDone ? 0.92 : 1
               }}
             >
               <div style={styles.cardHeader}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', minWidth: 0, flex: 1 }}>
                   <button 
                     style={{
                       ...styles.statusCheckBtn,
-                      color: party.isThanked ? 'var(--color-green)' : 'var(--color-muted)'
+                      color: statusMeta.color,
+                      marginTop: '2px',
                     }}
-                    onClick={() => togglePartyAttendanceThanked(party.members, party.isThanked)}
-                    title={party.isThanked ? 'Mark Party Attendance Card Unsent' : 'Mark Party Attendance Card Sent'}
+                    onClick={() => updatePartyAttendanceStatus(party.members, getNextQuickStatus(party.status))}
+                    title={`Current: ${statusMeta.label}. Click to advance to ${THANK_YOU_STATUS_META[getNextQuickStatus(party.status)].label}`}
                   >
-                    {party.isThanked ? <CheckCircle2 size={22} /> : <Circle size={22} />}
+                    {isDone ? <CheckCircle2 size={22} /> : <StatusIcon status={party.status} size={20} />}
                   </button>
 
-                  <div>
-                    <h3 style={{ ...styles.cardTitle, textDecoration: party.isThanked ? 'line-through' : 'none' }}>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <h3 style={{ ...styles.cardTitle, textDecoration: isDone ? 'line-through' : 'none' }}>
                       {party.groupKey}
                     </h3>
                     <span style={styles.partyText}>
@@ -904,11 +1200,16 @@ export default function ThankYouManager({
 
                 <span style={{
                   ...styles.statusTag,
-                  backgroundColor: party.isThanked ? 'var(--color-green-muted)' : 'var(--color-gold-muted)',
-                  color: party.isThanked ? 'var(--color-green)' : 'var(--color-amber-dark)',
-                  borderColor: party.isThanked ? 'var(--color-green)' : 'var(--color-gold-dark)'
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  flexShrink: 0,
+                  backgroundColor: statusMeta.bg,
+                  color: statusMeta.color,
+                  borderColor: statusMeta.border
                 }}>
-                  {party.isThanked ? 'THANK YOU SENT' : 'PENDING CARD'}
+                  <StatusIcon status={party.status} size={11} />
+                  {statusMeta.badgeLabel}
                 </span>
               </div>
 
@@ -918,8 +1219,15 @@ export default function ThankYouManager({
                   {party.emailAddress && <span>✉️ Email: {party.emailAddress}</span>}
                 </div>
               )}
+
+              <StatusWorkflowBar
+                status={party.status}
+                onChange={(nextStatus) => updatePartyAttendanceStatus(party.members, nextStatus)}
+                disabled={isSyncing}
+              />
             </div>
-          ))}
+            );
+          })}
 
           {filteredAttendingParties.length === 0 && (
             <div style={styles.emptyState}>
@@ -1196,56 +1504,59 @@ export default function ThankYouManager({
           </DrawerSection>
 
           {/* Section 3: Thank You Note Status & Notes */}
-          <DrawerSection title="Thank You Card & Notes" description="Keep track of heartfelt notes and deliveries">
-            <DrawerField label="Thank You Status">
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <button
-                  type="button"
-                  onClick={() => setFormData({ ...formData, thankYouSent: false })}
-                  style={{
-                    flex: 1,
-                    padding: '9px 12px',
-                    borderRadius: '8px',
-                    border: !formData.thankYouSent ? '2px solid var(--color-primary)' : '1px solid var(--color-border, #e2e8f0)',
-                    backgroundColor: !formData.thankYouSent ? 'var(--color-primary-subtle, rgba(99, 102, 241, 0.08))' : 'var(--color-surface, #ffffff)',
-                    color: !formData.thankYouSent ? 'var(--color-primary)' : 'var(--color-text-muted, #718096)',
-                    fontSize: '0.875rem',
-                    fontWeight: !formData.thankYouSent ? 600 : 500,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    minHeight: '42px',
-                  }}
-                >
-                  <Circle size={15} />
-                  Pending Note
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFormData({ ...formData, thankYouSent: true })}
-                  style={{
-                    flex: 1,
-                    padding: '9px 12px',
-                    borderRadius: '8px',
-                    border: formData.thankYouSent ? '2px solid #10b981' : '1px solid var(--color-border, #e2e8f0)',
-                    backgroundColor: formData.thankYouSent ? '#ecfdf5' : 'var(--color-surface, #ffffff)',
-                    color: formData.thankYouSent ? '#059669' : 'var(--color-text-muted, #718096)',
-                    fontSize: '0.875rem',
-                    fontWeight: formData.thankYouSent ? 600 : 500,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    minHeight: '42px',
-                  }}
-                >
-                  <CheckCircle2 size={15} />
-                  Card Sent
-                </button>
-              </div>
+          <DrawerSection title="Thank You Card & Notes" description="Track whether the card is drafted, written, mailed, or hand-delivered">
+            <DrawerField label="Thank You Card Status">
+              {(() => {
+                const currentStatus: ThankYouStatus = formData.thankYouStatus
+                  ? parseThankYouStatus(formData.thankYouStatus)
+                  : (formData.thankYouSent ? 'Sent' : 'Not Started');
+                const setStatus = (next: ThankYouStatus) =>
+                  setFormData({ ...formData, thankYouStatus: next, thankYouSent: isThankYouCompleted(next) });
+                const renderStatusBtn = (step: ThankYouStatus) => {
+                  const meta = THANK_YOU_STATUS_META[step];
+                  const isActive = currentStatus === step;
+                  return (
+                    <button
+                      key={step}
+                      type="button"
+                      onClick={() => setStatus(step)}
+                      style={{
+                        flex: 1,
+                        padding: '9px 10px',
+                        borderRadius: '8px',
+                        border: isActive ? `2px solid ${meta.border}` : '1px solid var(--color-border, #e2e8f0)',
+                        backgroundColor: isActive ? meta.bg : 'var(--color-surface, #ffffff)',
+                        color: isActive ? meta.color : 'var(--color-text-muted, #718096)',
+                        fontSize: '0.82rem',
+                        fontWeight: isActive ? 700 : 500,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        minHeight: '42px',
+                        transition: 'all 0.15s ease',
+                      }}
+                    >
+                      <StatusIcon status={step} size={15} />
+                      <span>{meta.label}</span>
+                    </button>
+                  );
+                };
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      {renderStatusBtn('Not Started')}
+                      {renderStatusBtn('Drafted')}
+                      {renderStatusBtn('Written')}
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      {renderStatusBtn('Sent')}
+                      {renderStatusBtn('Delivered')}
+                    </div>
+                  </div>
+                );
+              })()}
             </DrawerField>
 
             <DrawerField label="Delivery / Special Notes" hint="Personal anecdotes or shipping tracking">
