@@ -24,6 +24,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import AmbientSyncIndicator from '@/components/vow/AmbientSyncIndicator';
+import BrandLogo from '@/components/BrandLogo';
 import { useSheet2Theme } from '@/lib/core/theme/ThemeProvider';
 
 interface VaultItem {
@@ -184,8 +185,9 @@ function VaultContent() {
             <Lock size={12} /> Private Developer Preview
           </div>
 
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, margin: '0 0 0.5rem 0', letterSpacing: '-0.02em' }}>
-            Sheet2Vault
+          <h1 style={{ margin: '0 0 0.75rem 0', display: 'flex', alignItems: 'center' }}>
+            <BrandLogo brand="vault" mode="lockup" surface="dark" height={26} iconSize={30} gap={8} />
+            <span className="sr-only">Sheet2Vault</span>
           </h1>
           <p style={{ color: '#94a3b8', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>
             Personal asset inventory, serial number ledger, and 1-click insurance claim dossier engine. Sheet2Vault is currently in private pre-release testing.
@@ -244,12 +246,11 @@ function VaultContent() {
       {/* Top App Header */}
       <header style={{ borderBottom: '1px solid var(--color-border, #e2e8f0)', backgroundColor: 'var(--color-bg-card, #ffffff)', padding: '0.85rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ width: '32px', height: '32px', backgroundColor: '#0f172a', borderRadius: '3px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff' }}>
-            <ShieldCheck size={18} />
-          </div>
+          <BrandLogo brand="vault" mode="icon" height={34} />
           <div>
             <h1 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, letterSpacing: '-0.01em', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              Sheet2Vault
+              <BrandLogo brand="vault" mode="wordmark" height={21} />
+              <span className="sr-only">Sheet2Vault</span>
               <span style={{ fontSize: '0.65rem', padding: '0.15rem 0.4rem', backgroundColor: 'var(--color-bg-subtle, #f1f5f9)', border: '1px solid var(--color-border, #cbd5e1)', borderRadius: '3px', color: 'var(--color-muted, #64748b)', fontFamily: 'monospace' }}>
                 DEV PREVIEW
               </span>

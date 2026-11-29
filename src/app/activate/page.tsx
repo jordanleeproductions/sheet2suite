@@ -369,9 +369,15 @@ export default function ActivationPage() {
 
         {/* Header Branding */}
         <div className="activation-brand-header">
-          {activeProduct.name.toLowerCase().includes('vow') ? (
+          {activeProduct.name.toLowerCase().includes('vow') || activeProduct.name.toLowerCase().includes('vault') ? (
             <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
-              <BrandLogo brand="vow" mode="lockup" height={28} iconSize={32} gap={8} />
+              <BrandLogo
+                brand={activeProduct.name.toLowerCase().includes('vault') ? 'vault' : 'vow'}
+                mode="lockup"
+                height={28}
+                iconSize={32}
+                gap={8}
+              />
             </div>
           ) : (
             <div style={styles.logoBadge}>

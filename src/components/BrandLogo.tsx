@@ -3,7 +3,7 @@
 import React from 'react';
 import { useSheet2Theme } from '@/lib/core/theme/ThemeProvider';
 
-export type BrandVariant = 'suite' | 'vow';
+export type BrandVariant = 'suite' | 'vow' | 'vault';
 export type BrandLogoMode = 'wordmark' | 'icon' | 'lockup';
 export type BrandSurface = 'auto' | 'light' | 'dark';
 
@@ -40,6 +40,11 @@ const BRAND_ASSETS = {
     light: '/brand/sheet2vow-logo.svg',
     dark: '/brand/sheet2vow-white.svg',
     label: 'Sheet2Vow',
+  },
+  vault: {
+    light: '/brand/sheet2vault-logo.svg',
+    dark: '/brand/sheet2vault-white.svg',
+    label: 'Sheet2Vault',
   },
 } as const;
 

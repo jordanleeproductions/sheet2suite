@@ -13,6 +13,10 @@ Vector (`.svg`) brand assets live in this directory and are rendered throughout 
 - `sheet2vow-logo.svg` — Horizontal wordmark (`16:3`, `1200 × 225` viewBox, black `SHEET2` + `#c99e32` gold `VOW`). Used on light backgrounds and print headers.
 - `sheet2vow-white.svg` — Horizontal wordmark (`16:3`, `1200 × 225` viewBox, white `SHEET2` + `#c99e32` gold `VOW`). Used on dark sidebars (`editorial` and `botanical-romance`) and dark-mode headers.
 
+### 3. Sheet2Vault (Home Valuables & Insurance Dossier)
+- `sheet2vault-logo.svg` — Horizontal wordmark (`6:1`, `1350 × 225` viewBox, black `SHEET2` + `#c99e32` gold `VAULT`). Used on light backgrounds, Hub product card, and light Vault header.
+- `sheet2vault-white.svg` — Horizontal wordmark (`6:1`, `1350 × 225` viewBox, white `SHEET2` + `#c99e32` gold `VAULT`). Used on dark backgrounds and the dark Vault preview gate.
+
 ---
 
 ## Optional Raster Assets (PNG — For Crawlers & iOS Only)

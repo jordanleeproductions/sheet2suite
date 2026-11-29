@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.26.2',
+    product: 'suite',
+    title: 'Official Sheet2Vault Brand Logo Rollout',
+    date: 'Nov 29, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Added light and dark vector wordmarks for Sheet2Vault across the Sheet2Suite Hub product showcase, Activation Portal, and Sheet2Vault workspace.',
+      'Added dedicated page title and vector browser tab icon for Sheet2Vault.',
+    ],
+    details: 'Extends the official vector brand identity to Sheet2Vault across light and dark surfaces.',
+  },
+  {
     version: 'v1.26.1',
     product: 'vow',
     title: 'Elevated Getting Started Guide & Quick-Start Onboarding Hub',
     date: 'Nov 28, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'enhancement',
     highlights: [
@@ -908,6 +923,21 @@ export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
 ];
 
 export const VAULT_RELEASE_NOTES: ReleaseNoteItem[] = [
+  {
+    version: 'v0.1.1',
+    product: 'vault',
+    title: 'Official Sheet2Vault Brand Logo & Browser Icon',
+    date: 'Nov 29, 2026',
+    badge: 'Latest',
+    badgeColor: '#D97706',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Updated the Sheet2Vault preview gate, application header, activation flow, and hub card with theme-adaptive vector logos.',
+      'Added a dedicated Sheet2Vault page title and browser tab icon.',
+    ],
+    details: 'Applies the official Sheet2Vault vector wordmark and icon across all light and dark surfaces.',
+  },
   {
     version: 'v0.1.0',
     product: 'vault',

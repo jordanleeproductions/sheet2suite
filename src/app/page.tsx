@@ -239,9 +239,9 @@ export default function Sheet2SuiteParentHub() {
                 </div>
 
                 <h4 style={styles.cardTitle}>
-                  {p.id === 'vow' ? (
+                  {p.id === 'vow' || p.id === 'vault' ? (
                     <>
-                      <BrandLogo brand="vow" mode="wordmark" height={22} style={{ marginBottom: '0.15rem' }} />
+                      <BrandLogo brand={p.id} mode="wordmark" height={22} style={{ marginBottom: '0.15rem' }} />
                       <span className="sr-only">{p.name}</span>
                     </>
                   ) : (

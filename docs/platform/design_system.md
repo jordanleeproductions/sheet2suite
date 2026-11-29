@@ -94,7 +94,7 @@ Routine spreadsheet synchronization is decoupled from floating popups to prevent
 ## 8. Brand Identity & Vector Logo System (`BrandLogo.tsx`)
 
 Official vector brand marks live under `public/brand/` and are rendered via `<BrandLogo />` (`src/components/BrandLogo.tsx`):
-- **Icon Mark:** `public/brand/sheet2suite-icon.svg` (`1:1`) — used for browser favicons (`src/app/layout.tsx`, `src/app/vow/layout.tsx`), collapsed desktop sidebar, mobile bottom-sheet drawer, sign-in modal, subpage navigation bars, and admin console header.
-- **Wordmarks:** `sheet2suite-logo.svg` / `sheet2suite-white.svg` (`6:1`) and `sheet2vow-logo.svg` / `sheet2vow-white.svg` (`16:3`).
+- **Icon Mark:** `public/brand/sheet2suite-icon.svg` (`1:1`) — used for browser favicons (`src/app/layout.tsx`, `src/app/vow/layout.tsx`, `src/app/vault/layout.tsx`), collapsed desktop sidebar, mobile bottom-sheet drawer, sign-in modal, subpage navigation bars, and admin console header.
+- **Wordmarks:** `sheet2suite-logo.svg` / `sheet2suite-white.svg` (`6:1`), `sheet2vow-logo.svg` / `sheet2vow-white.svg` (`16:3`), and `sheet2vault-logo.svg` / `sheet2vault-white.svg` (`6:1`).
 - **Automatic Surface Contrast:** `<BrandLogo surface="auto" />` follows `useSheet2Theme()` to select the white wordmark in dark mode and black wordmark in light mode. Always-dark containers (such as the Editorial and Botanical Romance desktop sidebars) pass `surface="dark"` explicitly.
 
