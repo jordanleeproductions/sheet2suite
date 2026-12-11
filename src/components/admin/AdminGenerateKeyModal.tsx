@@ -17,6 +17,8 @@ import {
   FileSpreadsheet,
   ArrowRight,
   RefreshCw,
+  Gift,
+  Link2,
 } from 'lucide-react';
 
 interface AdminGenerateKeyModalProps {
@@ -70,6 +72,20 @@ export default function AdminGenerateKeyModal({
   const [purchaserEmail, setPurchaserEmail] = useState<string>('');
   const [licenseTier, setLicenseTier] = useState<string>('developer');
   const [notes, setNotes] = useState<string>('');
+  const [recipientName, setRecipientName] = useState<string>('');
+  const [inviteMessage, setInviteMessage] = useState<string>('');
+  const [invitedBy, setInvitedBy] = useState<string>('Jordan');
+
+  const applyVipFriendPreset = () => {
+    setPrefixMode('VIP');
+    setSelectedProducts(['SHEET2VOW']);
+    setLicenseTier('pro');
+    setSingleUse(true);
+    setPurchaserEmail('');
+    if (!inviteMessage) {
+      setInviteMessage('Congrats on the engagement! I built Sheet2Vow to make wedding planning calm and stress-free — enjoy lifetime Pro access on me.');
+    }
+  };
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -97,19 +113,29 @@ export default function AdminGenerateKeyModal({
     }
   };
 
+  const getShareableInviteUrl = () => {
+    if (!createdKey) return '';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sheet2suite.com';
+    return `${origin}/invite/${encodeURIComponent(createdKey.licenseKey)}`;
+  };
+
   const handleCopyDossier = () => {
     if (!createdKey) return;
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sheet2suite.com';
     const actUrl = `${origin}/activate?orderId=${encodeURIComponent(createdKey.licenseKey)}`;
+    const invUrl = getShareableInviteUrl();
     const text = `🎉 **Your Sheet2Suite Special Access Key is Ready!**
 
 - **License Key / Order ID:** \`${createdKey.licenseKey}\`
 - **Entitled Products:** ${createdKey.entitledProducts?.join(', ')}
 - **Access Tier:** ${createdKey.licenseTier?.toUpperCase()}
 - **Single-Use Constraint:** ${createdKey.singleUse ? '✅ YES (Permanently consumed after first workspace activation)' : 'No (Multi-use)'}
-- **Assigned Recipient:** ${createdKey.purchaserEmail || 'Open / Transferable to first redeemer'}
+- **Assigned Recipient:** ${createdKey.recipientName || createdKey.purchaserEmail || 'Open / Transferable to first redeemer'}
 ${createdKey.notes ? `- **Notes:** ${createdKey.notes}\n` : ''}
-👉 **Activate Your Workspace Here:**
+🎁 **Personal VIP Invite Landing Page:**
+${invUrl}
+
+👉 **Direct Activation Link:**
 ${actUrl}
 `;
     handleCopy(text, 'dossier');
@@ -138,6 +164,9 @@ ${actUrl}
           licenseTier,
           singleUse,
           notes: notes.trim() || undefined,
+          recipientName: recipientName.trim() || undefined,
+          inviteMessage: inviteMessage.trim() || undefined,
+          invitedBy: invitedBy.trim() || undefined,
         }),
       });
 
@@ -318,6 +347,30 @@ ${actUrl}
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  {createdKey.entitledProducts?.includes('SHEET2VOW') && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(getShareableInviteUrl(), 'invite')}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: '0.5rem 0.9rem',
+                        borderRadius: '6px',
+                        backgroundColor: '#1B4332',
+                        border: 'none',
+                        color: '#ffffff',
+                        fontSize: '0.75rem',
+                        fontWeight: 800,
+                        fontFamily: 'var(--font-mono)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {copiedId === 'invite' ? <Check size={13} /> : <Link2 size={13} />}
+                      <span>{copiedId === 'invite' ? 'COPIED INVITE LINK' : 'COPY VIP INVITE LINK'}</span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => handleCopy(createdKey.licenseKey, 'key')}
@@ -442,6 +495,50 @@ ${actUrl}
           ) : (
             /* Creation Form */
             <form onSubmit={handleGenerate} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              {/* Quick Preset: VIP Friend Wedding Invite */}
+              <div
+                style={{
+                  padding: '0.85rem 1rem',
+                  borderRadius: '8px',
+                  backgroundColor: 'rgba(27, 67, 50, 0.08)',
+                  border: '1px solid rgba(27, 67, 50, 0.25)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.75rem',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <Gift size={18} style={{ color: '#1B4332', flexShrink: 0 }} />
+                  <div>
+                    <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--color-text)' }}>
+                      Gifting Sheet2Vow to Friends?
+                    </div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--color-muted)' }}>
+                      Pre-fills a single-use VIP Pro pass with a shareable `/invite/...` landing page.
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={applyVipFriendPreset}
+                  style={{
+                    padding: '0.45rem 0.85rem',
+                    borderRadius: '6px',
+                    border: 'none',
+                    backgroundColor: '#1B4332',
+                    color: '#ffffff',
+                    fontSize: '0.74rem',
+                    fontWeight: 800,
+                    fontFamily: 'var(--font-mono)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  USE VIP FRIEND PRESET
+                </button>
+              </div>
+
               {/* Field 1: Key Prefix / Purpose */}
               <div>
                 <label
@@ -681,7 +778,97 @@ ${actUrl}
                 </div>
               </div>
 
-              {/* Field 5: Internal Notes */}
+              {/* Field 5: VIP Invite Personalization (Optional) */}
+              <div
+                style={{
+                  padding: '0.9rem 1rem',
+                  borderRadius: '8px',
+                  backgroundColor: 'var(--color-bg-subtle)',
+                  border: '1px solid var(--color-border)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.65rem',
+                }}
+              >
+                <div style={{ fontSize: '0.725rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: 'var(--color-text)', textTransform: 'uppercase' }}>
+                  VIP Invite Page Personalization (Optional)
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-muted)', marginBottom: '0.25rem' }}>
+                      Couple / Recipient Name
+                    </label>
+                    <input
+                      type="text"
+                      value={recipientName}
+                      onChange={(e) => setRecipientName(e.target.value)}
+                      placeholder="e.g. Alex & Sam"
+                      maxLength={120}
+                      style={{
+                        width: '100%',
+                        padding: '0.5rem 0.7rem',
+                        borderRadius: '6px',
+                        border: '1px solid var(--color-border)',
+                        backgroundColor: 'var(--color-surface, #ffffff)',
+                        color: 'var(--color-text)',
+                        fontSize: '0.8rem',
+                        outline: 'none',
+                        boxSizing: 'border-box',
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-muted)', marginBottom: '0.25rem' }}>
+                      From (Your Name)
+                    </label>
+                    <input
+                      type="text"
+                      value={invitedBy}
+                      onChange={(e) => setInvitedBy(e.target.value)}
+                      placeholder="e.g. Jordan"
+                      maxLength={80}
+                      style={{
+                        width: '100%',
+                        padding: '0.5rem 0.7rem',
+                        borderRadius: '6px',
+                        border: '1px solid var(--color-border)',
+                        backgroundColor: 'var(--color-surface, #ffffff)',
+                        color: 'var(--color-text)',
+                        fontSize: '0.8rem',
+                        outline: 'none',
+                        boxSizing: 'border-box',
+                      }}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-muted)', marginBottom: '0.25rem' }}>
+                    Personal Gift Message (Shown on /invite/...)
+                  </label>
+                  <textarea
+                    value={inviteMessage}
+                    onChange={(e) => setInviteMessage(e.target.value)}
+                    placeholder="e.g. Congrats on the engagement! Enjoy Sheet2Vow Pro on me."
+                    rows={2}
+                    maxLength={400}
+                    style={{
+                      width: '100%',
+                      padding: '0.5rem 0.7rem',
+                      borderRadius: '6px',
+                      border: '1px solid var(--color-border)',
+                      backgroundColor: 'var(--color-surface, #ffffff)',
+                      color: 'var(--color-text)',
+                      fontSize: '0.8rem',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                      resize: 'vertical',
+                      fontFamily: 'inherit',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Field 6: Internal Notes */}
               <div>
                 <label
                   style={{

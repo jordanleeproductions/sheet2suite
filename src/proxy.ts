@@ -13,10 +13,11 @@ export function proxy(req: NextRequest) {
   const url = req.nextUrl;
   const hostname = req.headers.get('host') || '';
 
-  // Skip static assets, Next.js internal bundles, and shared API routes
+  // Skip static assets, Next.js internal bundles, shared API routes, and universal VIP invite links
   if (
     url.pathname.startsWith('/_next') ||
     url.pathname.startsWith('/api') ||
+    url.pathname.startsWith('/invite') ||
     url.pathname.includes('.')
   ) {
     return NextResponse.next();

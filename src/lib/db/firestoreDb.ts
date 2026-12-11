@@ -25,6 +25,9 @@ export interface LicenseDocument {
   usedAt?: string;
   usedBy?: string;
   notes?: string;
+  recipientName?: string;
+  inviteMessage?: string;
+  invitedBy?: string;
   createdAt: string;
   updatedAt: string;
 }

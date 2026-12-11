@@ -23,6 +23,9 @@ export interface LicenseRecord {
   usedAt?: string;                // ISO 8601 redemption timestamp
   usedBy?: string;                // Google user email of redeemer
   notes?: string;                 // Admin notes regarding key recipient / purpose
+  recipientName?: string;         // Optional couple / recipient display name for /invite/[code]
+  inviteMessage?: string;         // Optional personal gift note displayed on /invite/[code]
+  invitedBy?: string;             // Optional sender display name displayed on /invite/[code]
   createdAt: string;              // ISO 8601 creation timestamp
   updatedAt: string;              // ISO 8601 last update timestamp
 }
@@ -115,3 +118,4 @@ To prevent out-of-sync state when permissions are modified directly in Google Dr
 - **Admin-Generated License Keys (`/api/admin/generate-license`):** Protected by `requireAdminAuth(req)`, enabling admins to create custom keys (`S2S-[PREFIX]-[XXXX]-[XXXX]`) for internal dev/QA teams and special VIP users.
 - **Multi-Product Entitlements:** Generated keys can grant access to any combination of products (`SHEET2VOW`, `SHEET2VAULT`, `SHEET2FINANCE`, `SHEET2HOME`), which are verified during `/api/verify-order` and workspace provisioning.
 - **Strict Single-Use Invalidation:** Keys flagged with `singleUse: true` are locked immediately upon workspace provisioning in `/api/workspaces`. The license record status transitions to `'used'`, recording `usedAt` and `usedBy`. Subsequent redemption attempts are rejected at the verification pipeline.
+- **Public VIP Invite Metadata Endpoint (`GET /api/invite/[code]`):** Rate-limited (20 req / 15 min per IP) public lookup powering `/invite/[code]` and the `/activate?invite=1` bypass. Returns strictly non-sensitive display metadata (`status`, `licenseTier`, `recipientName`, `inviteMessage`, `invitedBy`, `singleUse`, `requiresBoundEmail`) and never exposes `purchaserEmail`, `usedBy`, internal `notes`, or workspace IDs.

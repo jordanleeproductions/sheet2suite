@@ -15,11 +15,27 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.27.0',
+    product: 'vow',
+    title: 'Personalized VIP Invite Pages & Interactive Feature Previews',
+    date: 'Dec 11, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'Shareable VIP Wedding Invites: Couples gifted complimentary access now receive a warm, personalized invitation page with a custom greeting and note.',
+      'Interactive Feature Previews: Invited couples can try out live mini-previews of the Visual Seating Chart, Budget Tracker, and Guest RSVP manager before setting up their workspace.',
+      'One-Click Workspace Setup: Claiming a complimentary invite skips manual receipt entry and flows straight into connecting Google Drive and personalizing your wedding workspace.',
+    ],
+    details: 'Introduces a welcoming, interactive VIP invitation experience for friends and family starting their Sheet2Vow wedding workspace.',
+  },
+  {
     version: 'v1.26.2',
     product: 'suite',
     title: 'Official Sheet2Vault Brand Logo Rollout',
     date: 'Nov 29, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'internal',

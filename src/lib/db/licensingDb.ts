@@ -357,6 +357,9 @@ export const LocalLicensingDb = {
       usedAt: license.usedAt !== undefined ? license.usedAt : existing?.usedAt,
       usedBy: license.usedBy !== undefined ? license.usedBy : existing?.usedBy,
       notes: license.notes !== undefined ? license.notes : existing?.notes,
+      recipientName: license.recipientName !== undefined ? license.recipientName : existing?.recipientName,
+      inviteMessage: license.inviteMessage !== undefined ? license.inviteMessage : existing?.inviteMessage,
+      invitedBy: license.invitedBy !== undefined ? license.invitedBy : existing?.invitedBy,
       createdAt: existing?.createdAt || license.createdAt || now,
       updatedAt: now,
     };

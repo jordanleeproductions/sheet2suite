@@ -53,6 +53,9 @@ The Sheet2Suite Activation Engine (`activate.sheet2suite.com` / `src/app/activat
   - Provides inline helper text and diagrams assisting customers in finding 10-digit numeric Etsy order receipt numbers.
 - **Google Account Mismatch Reassurance:** Explicitly clarifies that the customer's Google account email does not need to match their purchase receipt email, eliminating activation hesitation.
 - **Entitlement Lookup:** Queries `LocalLicensingDb.getLicenseByKeyAsync()` backed by Cloud Firestore. Resolves the license tier (`Standard` vs `Pro`) and entitled product keys.
+- **Exclusive VIP Invite Bypass (`/invite/[code]` → `/activate?orderId=...&invite=1`):**
+  - Friends, family, and VIP recipients can be sent a personalized shareable invite landing page (`/invite/[code]`) featuring live interactive feature mini-previews (Seating Chart, Budget Tracker, Guests & RSVPs) and a link to the full interactive demo (`/vow?demo=true`).
+  - Clicking **Claim Your Free Workspace** routes to `/activate?orderId=[code]&product=SHEET2VOW&invite=1`, which validates the key via `GET /api/invite/[code]` and bypasses Step 0 (Etsy Order Verification) directly into Step 1 (Google Drive Connection) with VIP Gift Pass messaging.
 
 ---
 

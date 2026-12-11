@@ -20,6 +20,9 @@ export interface Sheet2SuiteLicense {
   usedAt?: string;
   usedBy?: string;
   notes?: string;
+  recipientName?: string;
+  inviteMessage?: string;
+  invitedBy?: string;
   status: 'active' | 'refunded' | 'revoked' | 'expired' | 'used';
   createdAt: string;
   updatedAt?: string;

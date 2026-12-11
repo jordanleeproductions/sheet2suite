@@ -53,6 +53,9 @@ export async function POST(req: NextRequest) {
       licenseTier = 'developer',
       singleUse = true,
       notes = '',
+      recipientName = '',
+      inviteMessage = '',
+      invitedBy = '',
     } = body;
 
     // Validate products array
@@ -78,6 +81,9 @@ export async function POST(req: NextRequest) {
     const cleanEmail = purchaserEmail ? String(purchaserEmail).trim().toLowerCase() : '';
     const cleanTier: LicenseTier | string = licenseTier || 'developer';
     const cleanNotes = notes ? String(notes).trim() : `Admin-generated ${prefix} key`;
+    const cleanRecipientName = recipientName ? String(recipientName).trim().slice(0, 120) : undefined;
+    const cleanInviteMessage = inviteMessage ? String(inviteMessage).trim().slice(0, 400) : undefined;
+    const cleanInvitedBy = invitedBy ? String(invitedBy).trim().slice(0, 80) : undefined;
 
     const primaryProduct = cleanProducts[0];
     const isBundle = cleanProducts.length > 1;
@@ -98,6 +104,9 @@ export async function POST(req: NextRequest) {
       maxWorkspaces: 1, // Single-use guarantee
       singleUse: singleUse !== false,
       notes: cleanNotes,
+      recipientName: cleanRecipientName,
+      inviteMessage: cleanInviteMessage,
+      invitedBy: cleanInvitedBy,
       createdAt: now,
       updatedAt: now,
     } as any);
@@ -107,6 +116,7 @@ export async function POST(req: NextRequest) {
       license: licenseDoc,
       licenseKey,
       activationUrl: `/activate?orderId=${encodeURIComponent(licenseKey)}`,
+      inviteUrl: `/invite/${encodeURIComponent(licenseKey)}`,
       message: `Successfully generated ${singleUse !== false ? 'single-use' : 'multi-use'} license key: ${licenseKey}`,
     });
   } catch (error: any) {

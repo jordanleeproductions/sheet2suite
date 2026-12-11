@@ -31,6 +31,8 @@ export default function ActivationPage() {
   const [isVerifying, setIsVerifying] = useState(false);
   const [verifyError, setVerifyError] = useState('');
   const [verifiedOrder, setVerifiedOrder] = useState<VerifiedOrder | null>(null);
+  const [isVipInvite, setIsVipInvite] = useState<boolean>(false);
+  const [vipRecipientName, setVipRecipientName] = useState<string>('');
 
   // Google Session State
   const [googleEmail, setGoogleEmail] = useState<string>('');
@@ -52,6 +54,7 @@ export default function ActivationPage() {
       const productParam = params.get('product');
       const sheetParam = params.get('spreadsheetId') || params.get('sheetId');
       const isNewLicenseMode = params.get('mode') === 'new';
+      const isInviteParam = params.get('invite') === '1' || params.get('invite') === 'true';
 
       if (sheetParam) {
         router.push(`/vow?spreadsheetId=${encodeURIComponent(sheetParam)}`);
@@ -72,6 +75,48 @@ export default function ActivationPage() {
       }
       if (savedToken) setGoogleToken(savedToken);
       if (savedFolder) setDriveFolder(savedFolder);
+
+      // Frictionless VIP Invite Claim: auto-verify active invite key and skip Step 0 (Etsy form)
+      if (isInviteParam && orderParam) {
+        setIsVerifying(true);
+        fetch(`/api/invite/${encodeURIComponent(orderParam)}`, { cache: 'no-store' })
+          .then((res) => res.json())
+          .then((data) => {
+            setIsVerifying(false);
+            if (data?.valid && data?.status === 'active' && !data?.requiresBoundEmail) {
+              const resolvedCode = data.code || orderParam.trim().toUpperCase();
+              setIsVipInvite(true);
+              setOrderId(resolvedCode);
+              setTargetProductCode('SHEET2VOW');
+              if (data.recipientName) {
+                setVipRecipientName(data.recipientName);
+              }
+              setVerifiedOrder({
+                orderId: resolvedCode,
+                email: savedEmail || emailParam || '',
+                customerName: data.recipientName || 'VIP Guest',
+                purchaseDate: new Date().toISOString().split('T')[0],
+                packageTier:
+                  data.licenseTier === 'standard'
+                    ? 'Sheet2Vow Standard — Complimentary VIP Pass'
+                    : 'Sheet2Vow Pro — Complimentary VIP Gift (Unlimited Collaborators)',
+                licenseTier: data.licenseTier || 'pro',
+                entitledProducts: ['SHEET2VOW'],
+                licensedSheets: 1,
+                isVerified: true,
+                message: 'Complimentary VIP Gift Pass activated!',
+              } as VerifiedOrder);
+              setStep(1);
+            } else if (data?.status === 'used') {
+              setVerifyError('This single-use VIP invite link has already been claimed. Visit /vow to open your workspace.');
+            } else if (!data?.valid) {
+              setVerifyError('This invite link is no longer active. Please check the link or enter an order ID below.');
+            }
+          })
+          .catch(() => {
+            setIsVerifying(false);
+          });
+      }
 
       // Check if user already has an active or co-planned workspace (skipped when explicitly adding a new license via ?mode=new)
       const lookupEmail = emailParam || savedEmail;
@@ -313,7 +358,7 @@ export default function ActivationPage() {
             position: 'relative',
           }}>
             {[
-              { num: 1, label: 'Order License', active: step === 0, done: step > 0 },
+              { num: 1, label: isVipInvite ? 'VIP Gift Pass' : 'Order License', active: step === 0, done: step > 0 },
               { num: 2, label: 'Google Drive', active: step === 1, done: step > 1 },
               { num: 3, label: 'Wedding Setup', active: step === 2, done: step > 2 },
             ].map((s, idx) => (
@@ -547,7 +592,11 @@ export default function ActivationPage() {
             <div style={styles.verifiedBanner}>
               <CheckCircle2 size={18} style={{ color: 'var(--color-green)', marginRight: '8px' }} />
               <div>
-                <div style={{ fontWeight: 700 }}>Verified Order #{orderId || verifiedOrder?.orderId || 'ETSY-OK'} &bull; License Active</div>
+                <div style={{ fontWeight: 700 }}>
+                  {isVipInvite
+                    ? `Complimentary VIP Gift Pass Active${vipRecipientName ? ` • Welcome, ${vipRecipientName}!` : ''}`
+                    : `Verified Order #${orderId || verifiedOrder?.orderId || 'ETSY-OK'} • License Active`}
+                </div>
                 <div style={{ fontSize: '0.725rem', opacity: 0.9 }}>{verifiedOrder?.packageTier || `${activeProduct.name} License`}</div>
               </div>
             </div>
@@ -577,7 +626,11 @@ export default function ActivationPage() {
                   {isGoogleConnected ? 'Spreadsheets will be saved directly into your personal Google Drive.' : 'Authorize Google to save your spreadsheet in your personal Google Drive.'}
                 </div>
                 <div style={{ fontSize: '0.72rem', color: isGoogleConnected ? '#166534' : 'var(--color-muted)', marginTop: '0.4rem', lineHeight: 1.4 }}>
-                  ℹ️ <strong>Account flexibility:</strong> Your Google account does not need to match your Etsy purchase email. Your lifetime license will be linked to this Google Drive.
+                  {isVipInvite ? (
+                    <>✨ <strong>Complimentary Pro Pass:</strong> Sign in with the Google account where you want your private wedding spreadsheet saved.</>
+                  ) : (
+                    <>ℹ️ <strong>Account flexibility:</strong> Your Google account does not need to match your Etsy purchase email. Your lifetime license will be linked to this Google Drive.</>
+                  )}
                 </div>
               </div>
 
