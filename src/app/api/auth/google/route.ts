@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { google } from 'googleapis';
 import { generateOAuthStatePayload, OAUTH_NONCE_COOKIE, OAUTH_NONCE_MAX_AGE_SECONDS } from '@/lib/auth/oauthCsrf';
-import { setSignedUserEmailCookies } from '@/lib/auth/userSession';
+import { getVerifiedCookieEmail, setSignedUserEmailCookies } from '@/lib/auth/userSession';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/drive.file',
@@ -32,12 +32,43 @@ export async function GET(req: NextRequest) {
 
     const url = req.nextUrl;
     const promptParam = url.searchParams.get('prompt');
-    const effectivePrompt = promptParam
-      ? (promptParam.includes('consent') ? promptParam : `${promptParam} consent`)
-      : 'consent';
+    const forceConsent =
+      url.searchParams.get('forceConsent') === '1' ||
+      url.searchParams.get('forceConsent') === 'true' ||
+      (promptParam ? promptParam.includes('consent') : false);
     const spreadsheetIdParam = url.searchParams.get('spreadsheetId') || undefined;
     const purposeParam = url.searchParams.get('purpose') || undefined;
     const inviteTokenParam = url.searchParams.get('inviteToken') || undefined;
+    const isForAdmin = purposeParam === 'admin';
+
+    // Only force Google's full permissions consent screen when we don't already hold a refresh token
+    // (or when explicitly requested via forceConsent / prompt=consent).
+    let hasStoredRefreshToken = Boolean(req.cookies.get('s2s_refresh_token')?.value);
+    if (!hasStoredRefreshToken && !isForAdmin && !forceConsent) {
+      const verifiedEmail = getVerifiedCookieEmail(req);
+      if (verifiedEmail) {
+        try {
+          const { LocalFirestore } = await import('@/lib/db/firestoreDb');
+          const existingTokenDoc = await LocalFirestore.getDocAsync<any>('auth_tokens', verifiedEmail);
+          if (existingTokenDoc?.refreshToken) {
+            hasStoredRefreshToken = true;
+          }
+        } catch {
+          // Non-fatal fallback: request consent if lookup is unavailable
+        }
+      }
+    }
+
+    let effectivePrompt: string | undefined;
+    if (isForAdmin) {
+      effectivePrompt = promptParam && promptParam !== 'consent' ? promptParam : 'select_account';
+    } else if (forceConsent || !hasStoredRefreshToken) {
+      effectivePrompt = promptParam
+        ? (promptParam.includes('consent') ? promptParam : `${promptParam} consent`)
+        : 'consent';
+    } else {
+      effectivePrompt = promptParam || 'select_account';
+    }
 
     const clientOrigin = req.headers.get('origin') || req.headers.get('referer');
     let callerOrigin: string | undefined;
@@ -70,8 +101,9 @@ export async function GET(req: NextRequest) {
 
     const authUrl = oauth2Client.generateAuthUrl({
       access_type: 'offline',
+      include_granted_scopes: true,
       scope: effectiveScopes,
-      prompt: effectivePrompt,
+      ...(effectivePrompt ? { prompt: effectivePrompt } : {}),
       state,
     });
 

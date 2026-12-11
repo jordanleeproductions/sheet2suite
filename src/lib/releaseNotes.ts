@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.27.2',
+    product: 'vow',
+    title: 'Smoother Returning Google Sign-In',
+    date: 'Dec 11, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'enhancement',
+    audience: 'public',
+    highlights: [
+      'Faster Re-Authentication: Returning couples no longer have to re-approve Google Drive permissions every time they sign back in.',
+      'Smart First-Time Setup: First-time sign-ins continue to configure long-lived offline access automatically.',
+    ],
+    details: 'Streamlines returning Google sign-ins by skipping redundant permission approval screens when your account is already connected.',
+  },
+  {
     version: 'v1.27.1',
     product: 'suite',
     title: 'Instant License Refresh & Shareable Invite Links in Admin',
     date: 'Dec 11, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'fix',
     audience: 'internal',

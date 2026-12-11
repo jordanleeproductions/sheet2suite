@@ -70,7 +70,7 @@ The Sheet2Suite Activation Engine (`activate.sheet2suite.com` / `src/app/activat
   - Generates a 32-byte cryptographic random nonce bound to an HTTP-only, `SameSite=Lax`, `Secure` cookie (`s2s_oauth_nonce`).
   - Callback verifies the state nonce using `crypto.timingSafeEqual` before issuing tokens.
 - **Session Durability & Refresh Tokens:**
-  - Enforces `prompt=consent` and `access_type=offline` ensuring Google returns a persistent `refresh_token`.
+  - Uses smart OAuth `prompt` selection with `access_type=offline` and `include_granted_scopes=true`: forces `prompt=consent` on first-time setup (when no stored refresh token exists) to guarantee a persistent `refresh_token`, and omits forced re-consent (`prompt=select_account`) for returning users and admin logins so users don't have to re-accept permissions on every re-authentication.
   - Persists refresh token in a 90-day secure HTTP-only cookie (`s2s_refresh_token`) and synchronizes with Cloud Firestore.
 - **Automated Locked Storage Destination:**
   - Completely removes manual directory pickers from onboarding to avoid user configuration friction.
