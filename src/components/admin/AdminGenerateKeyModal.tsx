@@ -24,7 +24,7 @@ import {
 interface AdminGenerateKeyModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSuccess?: () => void;
+  onSuccess?: (license?: any) => void;
   getAdminHeaders: (extra?: Record<string, string>) => Record<string, string>;
 }
 
@@ -170,14 +170,22 @@ ${actUrl}
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to generate license key.');
+        throw new Error(data.error || `Failed to generate license key (HTTP ${res.status}).`);
       }
 
-      setCreatedKey(data.license);
+      const finalLicense = data.license || {
+        licenseKey: data.licenseKey,
+        orderId: data.licenseKey,
+        entitledProducts: selectedProducts,
+        licenseTier,
+        singleUse,
+        recipientName: recipientName.trim() || undefined,
+      };
+      setCreatedKey(finalLicense);
       if (onSuccess) {
-        onSuccess();
+        onSuccess(finalLicense);
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'Error communicating with license generator service.');
@@ -345,6 +353,52 @@ ${actUrl}
                 >
                   {createdKey.licenseKey}
                 </div>
+
+                {createdKey.entitledProducts?.includes('SHEET2VOW') && (
+                  <div
+                    style={{
+                      padding: '0.65rem 0.75rem',
+                      backgroundColor: 'rgba(27, 67, 50, 0.08)',
+                      border: '1px solid rgba(27, 67, 50, 0.25)',
+                      borderRadius: '6px',
+                      textAlign: 'left',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.3rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', fontWeight: 800, color: '#1B4332' }}>
+                        SHAREABLE VIP INVITE LINK
+                      </span>
+                      <a
+                        href={getShareableInviteUrl()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.68rem',
+                          fontWeight: 700,
+                          color: '#1B4332',
+                          textDecoration: 'underline',
+                        }}
+                      >
+                        Preview Page ↗
+                      </a>
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.76rem',
+                        color: 'var(--color-text)',
+                        wordBreak: 'break-all',
+                        userSelect: 'all',
+                      }}
+                    >
+                      {getShareableInviteUrl()}
+                    </div>
+                  </div>
+                )}
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   {createdKey.entitledProducts?.includes('SHEET2VOW') && (

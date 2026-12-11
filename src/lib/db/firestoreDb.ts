@@ -299,7 +299,7 @@ export const LocalFirestore = {
    */
   setDoc<T = any>(collectionName: string, docId: string, data: T): T {
     const preparedData = collectionName === 'auth_tokens' ? encryptAuthTokenDocFields(data as any) : data;
-    const docWithId = { id: docId, updatedAt: new Date().toISOString(), ...preparedData };
+    const docWithId = stripUndefined({ id: docId, updatedAt: new Date().toISOString(), ...preparedData });
 
     // 1. Sync to local file storage with merge support to preserve existing refreshToken
     try {
@@ -363,7 +363,26 @@ export const LocalFirestore = {
         .set(docWithId, { merge: true });
     }
 
-    return this.setDoc<T>(collectionName, docId, data);
+    // Mirror to local file cache without firing a duplicate unawaited Cloud Firestore write
+    try {
+      const dirPath = ensureCollectionDir(collectionName);
+      const filePath = path.join(dirPath, `${docId.toLowerCase().trim()}.json`);
+      let existingData: any = {};
+      if (fs.existsSync(filePath)) {
+        try {
+          existingData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        } catch (_) {}
+      }
+      const merged = { ...existingData, ...docWithId };
+      if (!(data as any)?.refreshToken && existingData?.refreshToken) {
+        merged.refreshToken = existingData.refreshToken;
+      }
+      fs.writeFileSync(filePath, JSON.stringify(merged, null, 2), 'utf-8');
+    } catch (fsErr) {
+      console.warn(`[Firestore] Local file write warning:`, fsErr);
+    }
+
+    return docWithId as unknown as T;
   },
 
   /**

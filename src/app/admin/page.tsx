@@ -478,7 +478,7 @@ export default function AdminDatabasePage() {
       const headers: Record<string, string> = {};
       if (key) headers['x-admin-key'] = key;
 
-      const res = await fetch('/api/admin/db', { headers });
+      const res = await fetch('/api/admin/db', { headers, cache: 'no-store' });
       if (res.status === 401) {
         setIsAuthenticated(false);
         setAuthError('Admin session expired or invalid credentials.');
@@ -2046,13 +2046,37 @@ export default function AdminDatabasePage() {
                           >
                             {copiedKey === lic.licenseKey ? <Check size={13} /> : <Copy size={13} />}
                           </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sheet2suite.com';
+                              handleCopy(`${origin}/invite/${encodeURIComponent(lic.licenseKey)}`, `invite-${lic.licenseKey}`);
+                            }}
+                            style={{
+                              background: 'none',
+                              border: 'none',
+                              color: copiedKey === `invite-${lic.licenseKey}` ? '#10B981' : '#1B4332',
+                              cursor: 'pointer',
+                              padding: '2px',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '3px',
+                              fontSize: '0.68rem',
+                              fontWeight: 700,
+                              fontFamily: 'var(--font-mono)',
+                            }}
+                            title="Copy Shareable VIP Invite Link"
+                          >
+                            {copiedKey === `invite-${lic.licenseKey}` ? <Check size={13} /> : <LinkIcon size={13} />}
+                            <span>{copiedKey === `invite-${lic.licenseKey}` ? 'Copied!' : 'Invite'}</span>
+                          </button>
                         </div>
                       </td>
                       <td style={{ padding: '0.85rem 1rem', color: 'var(--color-text)', fontFamily: 'var(--font-technical-mono, monospace)' }}>
                         {lic.orderId || 'N/A'}
                       </td>
                       <td style={{ padding: '0.85rem 1rem', color: 'var(--color-text)', fontWeight: 500 }}>
-                        {lic.purchaserEmail}
+                        {lic.purchaserEmail || ((lic as any).recipientName ? `🎁 ${(lic as any).recipientName} (Open VIP)` : 'Open / Transferable')}
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <span style={{
@@ -2902,7 +2926,15 @@ export default function AdminDatabasePage() {
       <AdminGenerateKeyModal
         isOpen={showGenerateKeyModal}
         onClose={() => setShowGenerateKeyModal(false)}
-        onSuccess={() => fetchRecords()}
+        onSuccess={(createdLicense) => {
+          if (createdLicense?.licenseKey) {
+            setLicenses((prev) => [
+              createdLicense,
+              ...prev.filter((l) => l.licenseKey !== createdLicense.licenseKey),
+            ]);
+          }
+          fetchRecords();
+        }}
         getAdminHeaders={getAdminHeaders}
       />
 

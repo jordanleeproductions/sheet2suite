@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.27.1',
+    product: 'suite',
+    title: 'Instant License Refresh & Shareable Invite Links in Admin',
+    date: 'Dec 11, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'fix',
+    audience: 'internal',
+    highlights: [
+      'Newly generated VIP keys now appear immediately at the top of the License DB without needing a manual refresh.',
+      'Added a direct VIP Invite Link copy button and live preview shortcut directly inside the License DB table and key reveal modal.',
+    ],
+    details: 'Resolves stale caching and sorting in the Admin License DB so newly created VIP keys and shareable invite links are immediately visible.',
+  },
+  {
     version: 'v1.27.0',
     product: 'vow',
     title: 'Personalized VIP Invite Pages & Interactive Feature Previews',
     date: 'Dec 11, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'feature',
     audience: 'public',

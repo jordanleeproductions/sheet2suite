@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { LocalLicensingDb } from '@/lib/db/licensingDb';
 import { requireAdminAuth } from '@/lib/auth/adminAuth';
 
+export const dynamic = 'force-dynamic';
+
 /**
  * GET /api/admin/db
  * Returns all database records (workspaces & licenses) across Cloud Firestore and local storage.
@@ -15,30 +17,45 @@ export async function GET(req: NextRequest) {
     const rawLicenses = await LocalLicensingDb.getAllLicensesAsync();
 
     // Preserve all raw LicenseDocument properties while mapping productAccess for UI compatibility
-    const licenses = rawLicenses.map((doc) => {
-      const isBundle = doc.sku.includes('MASTER') || doc.sku.includes('BUNDLE') || doc.sku === 'sheet2suite_bundle';
-      const normalizedSku = isBundle ? 'sheet2suite_bundle' : 'sheet2vow';
-      return {
-        ...doc,
-        sku: doc.sku || normalizedSku,
-        purchasePlatform: 'etsy' as const,
-        productAccess: {
-          sheet2vow: true,
-          sheet2home: isBundle,
-          sheet2finance: isBundle,
-        },
-      };
-    });
+    const licenses = rawLicenses
+      .map((doc) => {
+        const skuStr = String(doc.sku || '');
+        const isBundle =
+          skuStr.includes('MASTER') || skuStr.includes('BUNDLE') || skuStr === 'sheet2suite_bundle';
+        const normalizedSku = isBundle ? 'sheet2suite_bundle' : 'sheet2vow';
+        return {
+          ...doc,
+          sku: skuStr || normalizedSku,
+          purchasePlatform: 'etsy' as const,
+          productAccess: {
+            sheet2vow: true,
+            sheet2home: isBundle,
+            sheet2finance: isBundle,
+          },
+        };
+      })
+      .sort((a, b) => {
+        const ta = new Date(a.createdAt || a.updatedAt || 0).getTime();
+        const tb = new Date(b.createdAt || b.updatedAt || 0).getTime();
+        return tb - ta;
+      });
 
-    return NextResponse.json({
-      success: true,
-      stats: {
-        totalWorkspaces: workspaces.length,
-        totalLicenses: licenses.length,
+    return NextResponse.json(
+      {
+        success: true,
+        stats: {
+          totalWorkspaces: workspaces.length,
+          totalLicenses: licenses.length,
+        },
+        workspaces,
+        licenses,
       },
-      workspaces,
-      licenses,
-    });
+      {
+        headers: {
+          'Cache-Control': 'no-store, max-age=0',
+        },
+      }
+    );
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message || 'Failed to fetch database records.' },
