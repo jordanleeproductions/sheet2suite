@@ -38,7 +38,11 @@ async function resolveCallerIdentity(req: NextRequest): Promise<{
 /**
  * Helper to check if an email or orderId has an active license in Firestore ([VULN-12]).
  */
-async function verifyActiveLicenseForUser(email: string, orderId?: string): Promise<{
+async function verifyActiveLicenseForUser(
+  email: string,
+  orderId?: string,
+  allowEmailOnlyLookup = true
+): Promise<{
   verified: boolean;
   matchedOrderId?: string;
   licenseDoc?: any;
@@ -48,7 +52,7 @@ async function verifyActiveLicenseForUser(email: string, orderId?: string): Prom
 
   if (cleanOrderId && cleanOrderId !== 'VERIFIED-ORDER') {
     const byKey = await LocalLicensingDb.getLicenseByKeyAsync(cleanOrderId);
-    if (byKey && (byKey.status === 'active' || byKey.status === 'used')) {
+    if (byKey && (byKey.status === 'active' || (byKey.status === 'used' && !byKey.singleUse))) {
       const boundEmail = (byKey.purchaserEmail || '').trim().toLowerCase();
       if (!boundEmail || boundEmail === cleanEmail) {
         return { verified: true, matchedOrderId: byKey.orderId || byKey.licenseKey, licenseDoc: byKey };
@@ -56,14 +60,16 @@ async function verifyActiveLicenseForUser(email: string, orderId?: string): Prom
     }
   }
 
-  const allLicenses = await LocalLicensingDb.getAllLicensesAsync();
-  const matched = allLicenses.find(
-    (lic) =>
-      (lic.status === 'active' || lic.status === 'used') &&
-      (lic.purchaserEmail || '').trim().toLowerCase() === cleanEmail
-  );
-  if (matched) {
-    return { verified: true, matchedOrderId: matched.orderId || matched.licenseKey, licenseDoc: matched };
+  if (allowEmailOnlyLookup && cleanEmail) {
+    const allLicenses = await LocalLicensingDb.getAllLicensesAsync();
+    const matched = allLicenses.find(
+      (lic) =>
+        (lic.status === 'active' || (lic.status === 'used' && !lic.singleUse)) &&
+        (lic.purchaserEmail || '').trim().toLowerCase() === cleanEmail
+    );
+    if (matched) {
+      return { verified: true, matchedOrderId: matched.orderId || matched.licenseKey, licenseDoc: matched };
+    }
   }
 
   return { verified: false };
@@ -258,8 +264,9 @@ export async function POST(req: NextRequest) {
           verifiedOrderFlag = true;
           resolvedOrderId = checkPrimary.matchedOrderId || resolvedOrderId;
           matchedLicenseDoc = checkPrimary.licenseDoc;
-        } else if (purchaserEmail) {
-          const checkPurchaser = await verifyActiveLicenseForUser(String(purchaserEmail), resolvedOrderId);
+        } else if (purchaserEmail && resolvedOrderId) {
+          // Only allow cross-email purchaserEmail verification when paired with a matching orderId key
+          const checkPurchaser = await verifyActiveLicenseForUser(String(purchaserEmail), resolvedOrderId, false);
           if (checkPurchaser.verified) {
             verifiedOrderFlag = true;
             resolvedOrderId = checkPurchaser.matchedOrderId || resolvedOrderId;

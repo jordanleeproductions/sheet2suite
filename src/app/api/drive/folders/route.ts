@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
     const cookieToken = req.cookies.get('s2s_access_token')?.value;
     const cookieRefreshToken = req.cookies.get('s2s_refresh_token')?.value;
     const userEmail = req.cookies.get('s2s_user_email')?.value;
-    const token = bearerToken || cookieToken || process.env.GOOGLE_ACCESS_TOKEN;
+    const token = bearerToken || cookieToken;
 
     if (!token && !cookieRefreshToken) {
       return NextResponse.json({

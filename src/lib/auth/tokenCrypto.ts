@@ -34,7 +34,10 @@ export function encryptTokenAtRest(plaintext?: string | null): string | undefine
     const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
     const authTag = cipher.getAuthTag();
     return `${ENCRYPTED_PREFIX}${iv.toString('hex')}:${authTag.toString('hex')}:${encrypted.toString('hex')}`;
-  } catch {
+  } catch (err) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Token encryption failed in production.');
+    }
     return plaintext;
   }
 }
@@ -80,10 +83,12 @@ export function decryptAuthTokenDocFields<T extends Record<string, any> | null>(
   if (!doc || typeof doc !== 'object') return doc;
   const clone: any = { ...doc };
   if (typeof clone.refreshToken === 'string' && clone.refreshToken) {
-    clone.refreshToken = decryptTokenAtRest(clone.refreshToken) || clone.refreshToken;
+    const decrypted = decryptTokenAtRest(clone.refreshToken);
+    clone.refreshToken = decrypted || (clone.refreshToken.startsWith(ENCRYPTED_PREFIX) ? undefined : clone.refreshToken);
   }
   if (typeof clone.accessToken === 'string' && clone.accessToken) {
-    clone.accessToken = decryptTokenAtRest(clone.accessToken) || clone.accessToken;
+    const decrypted = decryptTokenAtRest(clone.accessToken);
+    clone.accessToken = decrypted || (clone.accessToken.startsWith(ENCRYPTED_PREFIX) ? undefined : clone.accessToken);
   }
   return clone;
 }

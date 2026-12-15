@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { google } from 'googleapis';
 import { generateOAuthStatePayload, OAUTH_NONCE_COOKIE, OAUTH_NONCE_MAX_AGE_SECONDS } from '@/lib/auth/oauthCsrf';
 import { getVerifiedCookieEmail, setSignedUserEmailCookies } from '@/lib/auth/userSession';
+import { isValidAppOrigin } from '@/lib/auth/allowedOrigins';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/drive.file',
@@ -139,7 +140,20 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { code, accessToken, redirectUri, spreadsheetId } = body;
 
-    const oauth2Client = getOAuth2Client(redirectUri);
+    // Validate client-supplied redirectUri against authorized Sheet2Suite origins
+    let safeRedirectUri: string | undefined;
+    if (redirectUri && typeof redirectUri === 'string') {
+      try {
+        const parsed = new URL(redirectUri);
+        if (isValidAppOrigin(parsed.origin)) {
+          safeRedirectUri = redirectUri;
+        }
+      } catch {
+        // Ignore invalid redirectUri
+      }
+    }
+
+    const oauth2Client = getOAuth2Client(safeRedirectUri);
 
     let tokenData: any = {};
 
@@ -149,6 +163,24 @@ export async function POST(req: NextRequest) {
       oauth2Client.setCredentials(tokens);
       tokenData = tokens;
     } else if (accessToken) {
+      // Verify token audience (aud) against GOOGLE_CLIENT_ID to prevent confused-deputy attacks
+      const configuredClientId = process.env.GOOGLE_CLIENT_ID || '';
+      if (configuredClientId && configuredClientId !== 'MOCK_CLIENT_ID') {
+        try {
+          const tokenInfo = await oauth2Client.getTokenInfo(accessToken);
+          if (tokenInfo.aud && tokenInfo.aud !== configuredClientId) {
+            return NextResponse.json(
+              { success: false, error: 'Forbidden: OAuth token was not issued for this application.' },
+              { status: 403 }
+            );
+          }
+        } catch {
+          return NextResponse.json(
+            { success: false, error: 'Invalid or expired Google access token.' },
+            { status: 401 }
+          );
+        }
+      }
       oauth2Client.setCredentials({ access_token: accessToken });
       tokenData = { access_token: accessToken };
     } else {
@@ -193,7 +225,10 @@ export async function POST(req: NextRequest) {
             existingWs.partnerEmail?.toLowerCase().trim() === cleanUser ||
             (Array.isArray(existingWs.coPlanners) &&
               existingWs.coPlanners.some((cp) => cp.trim().toLowerCase() === cleanUser));
-          if (isAuthorizedOnWs) {
+          const existingSheetToken = await LocalFirestore.getDocAsync<any>('auth_tokens', spreadsheetId);
+          const existingTokenOwner = (existingSheetToken?.userEmail || '').trim().toLowerCase();
+          const isTokenOwnerOrEmpty = !existingTokenOwner || existingTokenOwner === cleanUser;
+          if (isAuthorizedOnWs && isTokenOwnerOrEmpty) {
             await LocalFirestore.setDocAsync('auth_tokens', spreadsheetId, recordData);
           }
         }

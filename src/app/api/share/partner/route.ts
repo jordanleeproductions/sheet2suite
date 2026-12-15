@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { google } from 'googleapis';
 import { getGoogleAuthAsync } from '@/lib/sheets/client';
 import { LocalLicensingDb } from '@/lib/db/licensingDb';
+import { isValidAppOrigin } from '@/lib/auth/allowedOrigins';
 
 // Default model allows strictly 1 secondary user (co-planner / partner) alongside 1 primary user (owner) = 2 users total
 const MAX_SECONDARY_USERS = 1;
@@ -144,8 +145,19 @@ export async function POST(req: NextRequest) {
 
     const cleanEmail = String(partnerEmail).trim().toLowerCase();
 
-    // 1. Quota Check in Cloud Firestore Database
-    const ws = await LocalLicensingDb.getWorkspaceBySpreadsheetIdAsync(spreadsheetId);
+    // 1. Verify Workspace Authorization FIRST before inspecting workspace owner or quota tier
+    const { verifyWorkspaceAuthorization } = await import('@/lib/auth/workspaceAuth');
+    const authResult = await verifyWorkspaceAuthorization(req, spreadsheetId);
+    if (!authResult.authorized) {
+      const status = authResult.isUnauthenticated ? 401 : 403;
+      return NextResponse.json(
+        { success: false, error: authResult.error || 'Access denied to this workspace.' },
+        { status }
+      );
+    }
+
+    // 2. Quota Check in Cloud Firestore Database
+    const ws = authResult.workspace || (await LocalLicensingDb.getWorkspaceBySpreadsheetIdAsync(spreadsheetId));
     let existingCoPlanners: string[] = ws?.coPlanners && Array.isArray(ws.coPlanners)
       ? [...ws.coPlanners]
       : (ws?.partnerEmail ? [ws.partnerEmail] : []);
@@ -181,18 +193,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1b. Verify Workspace Authorization (Caller must be authorized on this workspace)
-    const { verifyWorkspaceAuthorization } = await import('@/lib/auth/workspaceAuth');
-    const authResult = await verifyWorkspaceAuthorization(req, spreadsheetId);
-    if (!authResult.authorized) {
-      const status = authResult.isUnauthenticated ? 401 : 403;
-      return NextResponse.json(
-        { success: false, error: authResult.error || 'Access denied to this workspace.' },
-        { status }
-      );
-    }
-
-    // 2. Obtain Auth Token & Drive Client
+    // 3. Obtain Auth Token & Drive Client
     const authHeader = req.headers.get('authorization');
     const bearerToken = authHeader?.startsWith('Bearer ') ? authHeader.substring(7) : undefined;
     const cookieToken = req.cookies.get('s2s_access_token')?.value || req.cookies.get('google_access_token')?.value;
@@ -209,8 +210,13 @@ export async function POST(req: NextRequest) {
 
     const drive = google.drive({ version: 'v3', auth });
 
-    const origin = req.headers.get('origin') || req.nextUrl?.origin || process.env.NEXT_PUBLIC_APP_URL || 'https://sheet2vow.com';
-    const appAccessUrl = `${origin}/vow?spreadsheetId=${spreadsheetId}`;
+    const rawOrigin = req.headers.get('origin');
+    const origin =
+      (rawOrigin && isValidAppOrigin(rawOrigin) ? rawOrigin : null) ||
+      req.nextUrl?.origin ||
+      process.env.NEXT_PUBLIC_APP_URL ||
+      'https://vow.sheet2suite.com';
+    const appAccessUrl = `${origin}/vow?spreadsheetId=${encodeURIComponent(spreadsheetId)}`;
     const customEmailMsg = `${weddingName}: You've been added as a co-planner to our wedding database on Sheet2Vow!\n\nOpen your Co-Planner App Dashboard directly at:\n${appAccessUrl}`;
 
     let permissionId: string | undefined;

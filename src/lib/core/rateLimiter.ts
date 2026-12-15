@@ -16,13 +16,24 @@ function getStore(): Map<string, RateLimitEntry> {
 }
 
 export function extractClientIp(req: NextRequest | Request): string {
+  // Prefer single-value proxy-injected headers that clients cannot trivially spoof via comma-prepending
+  const platformIp =
+    req.headers.get('x-appengine-user-ip')?.trim() ||
+    req.headers.get('cf-connecting-ip')?.trim() ||
+    req.headers.get('x-real-ip')?.trim();
+  if (platformIp) return platformIp;
+
   const forwarded = req.headers.get('x-forwarded-for');
   if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
-    if (first) return first;
+    // Cloud Run / GFE appends the real client IP on the right; take the rightmost entry rather than client-spoofable leftmost
+    const parts = forwarded
+      .split(',')
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (parts.length > 0) {
+      return parts[parts.length - 1];
+    }
   }
-  const realIp = req.headers.get('x-real-ip')?.trim();
-  if (realIp) return realIp;
   return '127.0.0.1';
 }
 

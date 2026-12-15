@@ -70,6 +70,9 @@ export async function GET(
     if (!payload) {
       return NextResponse.json({ error: 'Invalid or expired share token' }, { status: 401 });
     }
+    if (payload.scope !== 'guest_upload') {
+      return NextResponse.json({ error: 'Forbidden: Invalid link scope for photo uploads' }, { status: 403 });
+    }
 
     const revoked = await isShareTokenRevokedAsync(payload, token);
     if (revoked) {
@@ -112,6 +115,9 @@ export async function POST(
     if (!payload) {
       return NextResponse.json({ error: 'Invalid or expired upload token' }, { status: 401 });
     }
+    if (payload.scope !== 'guest_upload') {
+      return NextResponse.json({ error: 'Forbidden: Invalid link scope for photo uploads' }, { status: 403 });
+    }
 
     const revoked = await isShareTokenRevokedAsync(payload, token);
     if (revoked) {
@@ -147,16 +153,35 @@ export async function POST(
       }
     }
 
-    // Strict Image & Video Validation
-    const ALLOWED_MIME_PREFIXES = ['image/', 'video/'];
+    // Strict Image & Video Validation (require BOTH allowed extension AND safe MIME type; explicitly block SVG/HTML)
+    const ALLOWED_MIMES = new Set([
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
+      'image/gif',
+      'image/webp',
+      'image/heic',
+      'image/heif',
+      'video/mp4',
+      'video/quicktime',
+      'video/x-msvideo',
+      'video/x-m4v',
+      'video/webm',
+      'video/3gpp',
+      'video/x-matroska',
+      'application/octet-stream', // Mobile Safari/iOS sometimes reports empty or octet-stream for HEIC
+      '',
+    ]);
     const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.heic', '.heif', '.mp4', '.mov', '.avi', '.m4v', '.webm', '.3gp', '.mkv'];
 
     for (const file of files) {
-      const isImageOrVideoMime = ALLOWED_MIME_PREFIXES.some(prefix => (file.type || '').toLowerCase().startsWith(prefix));
-      const ext = (file.name.substring(file.name.lastIndexOf('.')) || '').toLowerCase();
+      const normalizedMime = (file.type || '').toLowerCase().trim();
+      const dotIdx = file.name.lastIndexOf('.');
+      const ext = dotIdx !== -1 ? file.name.substring(dotIdx).toLowerCase() : '';
       const isAllowedExt = ALLOWED_EXTENSIONS.includes(ext);
+      const isAllowedMime = ALLOWED_MIMES.has(normalizedMime);
 
-      if (!isImageOrVideoMime && !isAllowedExt) {
+      if (!isAllowedExt || !isAllowedMime) {
         return NextResponse.json(
           { error: `File "${file.name}" is not a supported image or video format. Only photos and videos (JPG, PNG, HEIC, MP4, MOV, etc.) can be uploaded.` },
           { status: 400 }

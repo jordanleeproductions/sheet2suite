@@ -140,6 +140,7 @@ export function setSignedUserEmailCookies(response: NextResponse, email: string)
 
 /**
  * Resolves the Google account email address associated with an OAuth access token.
+ * Verifies token audience (aud) against GOOGLE_CLIENT_ID when configured to prevent confused-deputy attacks.
  */
 export async function resolveGoogleTokenEmail(token: string): Promise<string | null> {
   if (!token || token === 'mock-token') return null;
@@ -148,6 +149,10 @@ export async function resolveGoogleTokenEmail(token: string): Promise<string | n
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET || '';
     const oauth2Client = new google.auth.OAuth2(clientId, clientSecret);
     const info = await oauth2Client.getTokenInfo(token);
+    if (clientId && clientId !== 'MOCK_CLIENT_ID' && info.aud && info.aud !== clientId) {
+      console.warn('[UserSession] Rejected Google token with mismatched audience.');
+      return null;
+    }
     return info.email ? info.email.trim().toLowerCase() : null;
   } catch {
     return null;

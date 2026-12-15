@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { google } from 'googleapis';
 import { Readable } from 'stream';
-import { getGoogleAuth } from '@/lib/sheets/client';
+import { getGoogleAuthAsync } from '@/lib/sheets/client';
+import { checkRateLimit } from '@/lib/core/rateLimiter';
+import { verifyWorkspaceAuthorization, isMockSpreadsheet } from '@/lib/auth/workspaceAuth';
+import { getVerifiedCookieEmail } from '@/lib/auth/userSession';
 
 async function getOrCreateFolder(drive: any, folderName: string, parentId?: string): Promise<string> {
   const queryParts = [
@@ -47,10 +50,19 @@ async function getOrCreateFolder(drive: any, folderName: string, parentId?: stri
  */
 export async function POST(req: NextRequest) {
   try {
+    const rate = checkRateLimit(req, 'contract-upload', 20, 15 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, error: `Too many upload attempts. Please wait ${rate.retryAfterSeconds}s and try again.` },
+        { status: 429 }
+      );
+    }
+
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
     const vendorName = (formData.get('vendorName') as string) || 'Vendor';
     const driveFolderName = (formData.get('driveFolder') as string) || 'Sheet2Vow';
+    const spreadsheetId = (formData.get('spreadsheetId') as string | null)?.trim() || undefined;
     const accessToken = formData.get('accessToken') as string | null;
 
     if (!file) {
@@ -66,30 +78,54 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Security: Restrict allowed document & image extensions [SEC-VOW-3]
+    // Security: Restrict allowed document & image extensions and block executable/HTML/SVG MIME types [SEC-VOW-3]
     const ALLOWED_EXTS = ['.pdf', '.jpg', '.jpeg', '.png', '.docx'];
+    const ALLOWED_MIMES = new Set([
+      'application/pdf',
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'application/octet-stream',
+      '',
+    ]);
     const originalExt = file.name.includes('.') ? file.name.substring(file.name.lastIndexOf('.')).toLowerCase() : '.pdf';
-    if (!ALLOWED_EXTS.includes(originalExt)) {
+    const normalizedMime = (file.type || '').toLowerCase().trim();
+    if (!ALLOWED_EXTS.includes(originalExt) || !ALLOWED_MIMES.has(normalizedMime)) {
       return NextResponse.json(
         { success: false, error: `Unsupported file type (${originalExt}). Only PDF, JPG, PNG, and DOCX contracts are allowed.` },
         { status: 400 }
       );
     }
 
-    // Determine auth token
+    // Determine caller Google credentials (never fall back to server env tokens or service account)
     const authHeader = req.headers.get('authorization');
     const bearerToken = authHeader?.startsWith('Bearer ') ? authHeader.substring(7) : undefined;
     const cookieToken = req.cookies.get('s2s_access_token')?.value;
-    const token = accessToken || bearerToken || cookieToken || process.env.GOOGLE_ACCESS_TOKEN;
+    const cookieRefreshToken = req.cookies.get('s2s_refresh_token')?.value;
+    const verifiedCookieEmail = getVerifiedCookieEmail(req);
+    const token = (accessToken && accessToken !== 'mock-token' ? accessToken : undefined) || bearerToken || cookieToken;
 
-    if (!token && !process.env.GOOGLE_CLIENT_EMAIL) {
+    if (!token && !cookieRefreshToken) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized: Google connection required to upload contract files to Drive.' },
         { status: 401 }
       );
     }
 
-    const auth = getGoogleAuth(token);
+    let targetUserEmail = verifiedCookieEmail;
+    if (spreadsheetId && !isMockSpreadsheet(spreadsheetId)) {
+      const wsAuth = await verifyWorkspaceAuthorization(req, spreadsheetId);
+      if (!wsAuth.authorized) {
+        return NextResponse.json(
+          { success: false, error: wsAuth.error || 'Access denied to this workspace.' },
+          { status: wsAuth.isUnauthenticated ? 401 : 403 }
+        );
+      }
+      targetUserEmail = wsAuth.targetUserEmail || wsAuth.userEmail || targetUserEmail;
+    }
+
+    const auth = await getGoogleAuthAsync(token, undefined, targetUserEmail, cookieRefreshToken);
     const drive = google.drive({ version: 'v3', auth });
 
     // Step 1: Ensure Root "Sheet2Suite" folder exists

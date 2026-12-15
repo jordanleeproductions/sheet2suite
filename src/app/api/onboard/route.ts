@@ -46,8 +46,11 @@ export async function POST(req: NextRequest) {
     let hasEntitlement = false;
     if (orderId) {
       const lic = await LocalLicensingDb.getLicenseByKeyAsync(String(orderId).trim().toUpperCase());
-      if (lic && (lic.status === 'active' || lic.status === 'used')) {
-        hasEntitlement = true;
+      if (lic && (lic.status === 'active' || (lic.status === 'used' && !lic.singleUse))) {
+        const bound = (lic.purchaserEmail || '').trim().toLowerCase();
+        if (!bound || (callerEmail && bound === callerEmail)) {
+          hasEntitlement = true;
+        }
       }
     }
     if (!hasEntitlement && callerEmail) {

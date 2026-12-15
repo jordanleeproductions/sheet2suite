@@ -15,11 +15,27 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.27.3',
+    product: 'suite',
+    title: 'Platform Security & Workspace Privacy Safeguards',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Strengthened Google account sign-in, workspace access verification, and product license validation across the platform.',
+      'Enhanced privacy safeguards for shared vendor links, guest upload folders, contract uploads, and spreadsheet syncing.',
+      'Added browser-level transport and framing protections across all Sheet2Suite pages.',
+    ],
+    details: 'Reinforces account authentication, private workspace isolation, and link-sharing safeguards across the platform.',
+  },
+  {
     version: 'v1.27.2',
     product: 'vow',
     title: 'Smoother Returning Google Sign-In',
     date: 'Dec 11, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'enhancement',
     audience: 'public',
@@ -620,11 +636,26 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.21.2',
+    product: 'vow',
+    title: 'Workspace Privacy & Sharing Safeguards',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Strengthened account connection verification, co-planner access controls, and vendor/guest share link protections.',
+      'Enhanced file upload validation and spreadsheet sync safeguards.',
+    ],
+    details: 'Reinforces privacy and access safeguards across wedding workspaces, uploads, and shared links.',
+  },
+  {
     version: 'v1.20.0',
     product: 'vow',
     title: 'Multi-Stage Thank You Workflow, Onboarding Hub & Dark Mode Polish',
     date: 'Nov 28, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'feature',
     audience: 'public',

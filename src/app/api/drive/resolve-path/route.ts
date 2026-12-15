@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     const authHeader = req.headers.get('authorization');
     const bearerToken = authHeader?.startsWith('Bearer ') ? authHeader.substring(7) : undefined;
     const cookieToken = req.cookies.get('s2s_access_token')?.value;
-    const token = bearerToken || cookieToken || process.env.GOOGLE_ACCESS_TOKEN;
+    const token = bearerToken || cookieToken;
 
     if (!folderId || folderId === 'root' || folderName.toLowerCase() === 'my drive') {
       return NextResponse.json({
@@ -23,6 +23,13 @@ export async function GET(req: NextRequest) {
         fullPath: 'My Drive',
         folderName: 'My Drive',
       });
+    }
+
+    if (!/^[a-zA-Z0-9_-]{10,80}$/.test(folderId)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid folderId format.' },
+        { status: 400 }
+      );
     }
 
     if (!token) {

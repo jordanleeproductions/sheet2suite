@@ -25,6 +25,12 @@ export async function GET(
       return NextResponse.json({ success: false, error: 'Invalid, revoked, or expired share link' }, { status: 401 });
     }
 
+    // Enforce strict vendor scope isolation (reject guest_upload, guest_song_request, partner_invite)
+    const ALLOWED_VENDOR_SCOPES = new Set(['music', 'photos', 'timeline', 'catering', 'seating', 'vendor_hub']);
+    if (!ALLOWED_VENDOR_SCOPES.has(payload.scope)) {
+      return NextResponse.json({ success: false, error: 'Forbidden: Token scope is not valid for vendor portal access.' }, { status: 403 });
+    }
+
     // Verify server-side revocation status
     const isRevoked = await isShareTokenRevokedAsync(payload, token);
     if (isRevoked) {

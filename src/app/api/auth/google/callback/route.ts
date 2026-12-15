@@ -8,7 +8,7 @@ import { isMockSpreadsheet } from '@/lib/auth/workspaceAuth';
 import { setSignedUserEmailCookies } from '@/lib/auth/userSession';
 import { verifyShareToken } from '@/lib/share/token';
 import { isShareTokenRevokedAsync } from '@/lib/share/revocation';
-import { isValidAppOrigin, escapeHtmlText } from '@/lib/auth/allowedOrigins';
+import { isValidAppOrigin, escapeHtmlText, safeJsonForScript } from '@/lib/auth/allowedOrigins';
 
 function getOAuth2Client(redirectUri: string) {
   const clientId = process.env.GOOGLE_CLIENT_ID || '';
@@ -53,27 +53,30 @@ export async function GET(req: NextRequest) {
         } catch (_) {}
       }
 
-      // Allow mock or demo mode to bypass real OAuth CSRF when running without Google client secrets
-      const isMock = isMockSpreadsheet(stateSpreadsheetId) || !process.env.GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID === 'MOCK_CLIENT_ID';
-      if (!isMock) {
+      // Only bypass OAuth CSRF nonce in non-production local mock mode without real Google client credentials
+      const isMockOAuth =
+        process.env.NODE_ENV !== 'production' &&
+        (!process.env.GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID === 'MOCK_CLIENT_ID');
+      if (!isMockOAuth) {
         console.warn('[OAuth Callback] CSRF state nonce verification failed:', csrfCheck.error);
-        const targetOriginExpr = stateOrigin ? JSON.stringify(stateOrigin) : 'window.location.origin';
+        const targetOriginExpr = stateOrigin ? safeJsonForScript(stateOrigin) : 'window.location.origin';
+        const safeErrMsg = csrfCheck.error || 'OAuth CSRF verification failed';
         const errResp = new NextResponse(
-          `<html><body><script>try { window.opener?.postMessage({ type: 'GOOGLE_AUTH_ERROR', error: '${csrfCheck.error || 'OAuth CSRF verification failed'}' }, ${targetOriginExpr}); } catch(e){} window.close();</script><h3>Authentication failed: ${csrfCheck.error || 'Invalid session'}</h3></body></html>`,
-          { status: 403, headers: { 'Content-Type': 'text/html' } }
+          `<html><body><script>try { window.opener?.postMessage({ type: 'GOOGLE_AUTH_ERROR', error: ${safeJsonForScript(safeErrMsg)} }, ${targetOriginExpr}); } catch(e){} window.close();</script><h3>Authentication failed: ${escapeHtmlText(safeErrMsg)}</h3></body></html>`,
+          { status: 403, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
         );
         errResp.cookies.set(OAUTH_NONCE_COOKIE, '', { maxAge: 0, path: '/' });
         return errResp;
       }
     }
 
-    const targetOriginExpr = stateOrigin ? JSON.stringify(stateOrigin) : 'window.location.origin';
+    const targetOriginExpr = stateOrigin ? safeJsonForScript(stateOrigin) : 'window.location.origin';
 
     if (error) {
       const safeError = String(error).replace(/[^a-zA-Z0-9_\-\s]/g, '');
       const errResp = new NextResponse(
-        `<html><body><script>try { window.opener?.postMessage({ type: 'GOOGLE_AUTH_ERROR', error: '${safeError}' }, ${targetOriginExpr}); } catch(e){} window.close();</script></body></html>`,
-        { headers: { 'Content-Type': 'text/html' } }
+        `<html><body><script>try { window.opener?.postMessage({ type: 'GOOGLE_AUTH_ERROR', error: ${safeJsonForScript(safeError)} }, ${targetOriginExpr}); } catch(e){} window.close();</script></body></html>`,
+        { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
       );
       errResp.cookies.set(OAUTH_NONCE_COOKIE, '', { maxAge: 0, path: '/' });
       return errResp;
@@ -82,7 +85,7 @@ export async function GET(req: NextRequest) {
     if (!code) {
       const errResp = new NextResponse(
         `<html><body><script>try { window.opener?.postMessage({ type: 'GOOGLE_AUTH_ERROR', error: 'No authorization code returned' }, ${targetOriginExpr}); } catch(e){} window.close();</script></body></html>`,
-        { headers: { 'Content-Type': 'text/html' } }
+        { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
       );
       errResp.cookies.set(OAUTH_NONCE_COOKIE, '', { maxAge: 0, path: '/' });
       return errResp;
@@ -160,7 +163,7 @@ export async function GET(req: NextRequest) {
         picture: userPicture,
       });
 
-      const targetOriginExpr = stateOrigin ? JSON.stringify(stateOrigin) : 'window.location.origin';
+      const targetOriginExpr = stateOrigin ? safeJsonForScript(stateOrigin) : 'window.location.origin';
       const successHtml = `<!DOCTYPE html>
 <html>
   <head>
@@ -176,9 +179,9 @@ export async function GET(req: NextRequest) {
         window.opener?.postMessage({
           type: 'ADMIN_AUTH_SUCCESS',
           user: {
-            email: ${JSON.stringify(userEmail)},
-            name: ${JSON.stringify(userName)},
-            picture: ${JSON.stringify(userPicture || null)}
+            email: ${safeJsonForScript(userEmail)},
+            name: ${safeJsonForScript(userName)},
+            picture: ${safeJsonForScript(userPicture || null)}
           }
         }, ${targetOriginExpr});
         setTimeout(function() {
@@ -448,22 +451,26 @@ export async function GET(req: NextRequest) {
       }
       if (effectiveSheetId) {
         const existingSheetDoc = await LocalFirestore.getDocAsync<any>('auth_tokens', effectiveSheetId);
-        effectiveRefreshToken = effectiveRefreshToken || existingSheetDoc?.refreshToken;
+        const existingSheetOwner = (existingSheetDoc?.userEmail || '').trim().toLowerCase();
+        const cleanCurrentUser = (userEmail || '').trim().toLowerCase();
+        if (!existingSheetOwner || existingSheetOwner === cleanCurrentUser) {
+          effectiveRefreshToken = effectiveRefreshToken || existingSheetDoc?.refreshToken;
 
-        await LocalFirestore.setDocAsync('auth_tokens', effectiveSheetId, {
-          userEmail,
-          spreadsheetId: effectiveSheetId,
-          refreshToken: effectiveRefreshToken,
-          accessToken: tokens.access_token,
-          expiryDate: tokens.expiry_date,
-          updatedAt: new Date().toISOString(),
-        });
+          await LocalFirestore.setDocAsync('auth_tokens', effectiveSheetId, {
+            userEmail,
+            spreadsheetId: effectiveSheetId,
+            refreshToken: effectiveRefreshToken,
+            accessToken: tokens.access_token,
+            expiryDate: tokens.expiry_date,
+            updatedAt: new Date().toISOString(),
+          });
+        }
       }
     } catch (tokenSaveErr) {
       console.warn('[OAuth] Could not save refresh token to Firestore:', tokenSaveErr);
     }
 
-    const payload = JSON.stringify({
+    const payload = safeJsonForScript({
       type: 'GOOGLE_AUTH_SUCCESS',
       user: { email: userEmail, name: userName, picture: userPicture },
       accessToken: tokens.access_token,
@@ -556,12 +563,12 @@ export async function GET(req: NextRequest) {
             </div>
             <h2>Google Drive Connected</h2>
             <p>Authentication successful. Synchronizing your wedding database spreadsheet...</p>
-            <div class="badge">${userEmail}</div>
+            <div class="badge">${escapeHtmlText(userEmail)}</div>
           </div>
           <script>
             try {
               if (window.opener) {
-                const targetOrigin = ${stateOrigin ? JSON.stringify(stateOrigin) : 'window.location.origin'};
+                const targetOrigin = ${stateOrigin ? safeJsonForScript(stateOrigin) : 'window.location.origin'};
                 window.opener.postMessage(${payload}, targetOrigin);
                 if (window.location.origin !== targetOrigin) {
                   try { window.opener.postMessage(${payload}, window.location.origin); } catch (_) {}

@@ -25,6 +25,9 @@ export async function GET(
     if (!payload) {
       return NextResponse.json({ error: 'Invalid or expired share token' }, { status: 401 });
     }
+    if (payload.scope !== 'guest_song_request') {
+      return NextResponse.json({ error: 'Forbidden: Invalid link scope for song requests' }, { status: 403 });
+    }
 
     const revoked = await isShareTokenRevokedAsync(payload, token);
     if (revoked) {
@@ -64,6 +67,9 @@ export async function POST(
     const payload = verifyShareToken(token);
     if (!payload) {
       return NextResponse.json({ error: 'Invalid or expired token' }, { status: 401 });
+    }
+    if (payload.scope !== 'guest_song_request') {
+      return NextResponse.json({ error: 'Forbidden: Invalid link scope for song requests' }, { status: 403 });
     }
 
     const revoked = await isShareTokenRevokedAsync(payload, token);

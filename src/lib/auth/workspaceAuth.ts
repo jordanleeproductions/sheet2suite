@@ -1,8 +1,20 @@
 import { NextRequest } from 'next/server';
+import crypto from 'crypto';
 import { google } from 'googleapis';
 import { LocalLicensingDb, WorkspaceRecord } from '@/lib/db/licensingDb';
 import { LocalFirestore } from '@/lib/db/firestoreDb';
 import { getVerifiedCookieEmail } from '@/lib/auth/userSession';
+
+function safeStringCompare(a: string, b: string): boolean {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const aBuf = Buffer.from(a);
+  const bBuf = Buffer.from(b);
+  if (aBuf.length !== bBuf.length) {
+    crypto.timingSafeEqual(aBuf, aBuf);
+    return false;
+  }
+  return crypto.timingSafeEqual(aBuf, bBuf);
+}
 
 export interface WorkspaceAuthParams {
   spreadsheetId: string;
@@ -69,6 +81,7 @@ export function extractCallerCredentials(req: NextRequest) {
 
 /**
  * Resolves the Google account email address associated with an OAuth access token.
+ * Verifies token audience (aud) against GOOGLE_CLIENT_ID when configured to prevent confused-deputy attacks.
  */
 async function resolveTokenEmail(token: string): Promise<string | null> {
   try {
@@ -76,6 +89,10 @@ async function resolveTokenEmail(token: string): Promise<string | null> {
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET || '';
     const oauth2Client = new google.auth.OAuth2(clientId, clientSecret);
     const info = await oauth2Client.getTokenInfo(token);
+    if (clientId && clientId !== 'MOCK_CLIENT_ID' && info.aud && info.aud !== clientId) {
+      console.warn('[WorkspaceAuth] Rejected Google token with mismatched audience.');
+      return null;
+    }
     return info.email ? info.email.trim().toLowerCase() : null;
   } catch {
     return null;
@@ -102,16 +119,6 @@ export async function verifyWorkspaceAuthorization(
     userEmail = creds.cookieEmail;
     accessToken = creds.effectiveToken;
     refreshToken = creds.cookieRefreshToken;
-
-    // Fast-path mock check from request headers/params
-    if (
-      target.nextUrl.searchParams.get('isMock') === 'true' ||
-      target.headers.get('x-is-mock') === 'true' ||
-      target.nextUrl.searchParams.get('isDemo') === 'true' ||
-      target.headers.get('x-is-demo') === 'true'
-    ) {
-      return { authorized: true, isMock: true, userEmail: userEmail || 'mock-user@sheet2suite.com' };
-    }
   } else {
     spreadsheetId = (target.spreadsheetId || '').trim();
     userEmail = target.userEmail ? target.userEmail.trim() : undefined;
@@ -181,7 +188,7 @@ export async function verifyWorkspaceAuthorization(
     if (refreshToken) {
       for (const email of Array.from(authorizedEmails)) {
         const authDoc = await LocalFirestore.getDocAsync<any>('auth_tokens', email);
-        if (authDoc?.refreshToken && authDoc.refreshToken === refreshToken) {
+        if (authDoc?.refreshToken && safeStringCompare(authDoc.refreshToken, refreshToken)) {
           return {
             authorized: true,
             workspace: ws,

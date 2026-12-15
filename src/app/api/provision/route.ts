@@ -92,16 +92,16 @@ export async function POST(req: NextRequest) {
     const sanitizedLocation = location ? CellGuard.sanitizeCellValue(String(location).trim()) : '';
     const sanitizedCurrency = currency ? CellGuard.sanitizeCellValue(String(currency).trim()) : 'CAD';
 
-    // Use passed token or cookie fallback
+    // Use passed token or cookie fallback (never fall back to global server tokens or service account)
     const authHeader = req.headers.get('authorization');
     const bearerToken = authHeader?.startsWith('Bearer ') ? authHeader.substring(7) : undefined;
     const cookieToken = req.cookies.get('s2s_access_token')?.value || req.cookies.get('google_access_token')?.value;
     const refreshToken = req.cookies.get('s2s_refresh_token')?.value;
     const verifiedCookieEmail = getVerifiedCookieEmail(req);
-    const token = accessToken || bearerToken || cookieToken || process.env.GOOGLE_ACCESS_TOKEN;
+    const token = accessToken || bearerToken || cookieToken;
     const userEmail = verifiedCookieEmail || (token ? (await resolveGoogleTokenEmail(token)) || undefined : undefined);
 
-    if (!token && !refreshToken && !process.env.GOOGLE_CLIENT_EMAIL) {
+    if (!token && !refreshToken) {
       return NextResponse.json(
         {
           success: false,
@@ -111,41 +111,59 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const productCode = (body.productCode || '').toUpperCase();
+    const isVault = productCode === 'SHEET2VAULT' || (productName || '').toLowerCase().includes('vault');
+    const requiredProductCode = isVault ? 'SHEET2VAULT' : 'SHEET2VOW';
+
+    const licenseEntitlesProduct = (lic: any): boolean => {
+      const entitled = Array.isArray(lic?.entitledProducts) ? lic.entitledProducts.map((p: any) => String(p).toUpperCase()) : [];
+      if (entitled.length === 0) {
+        return requiredProductCode === 'SHEET2VOW';
+      }
+      return entitled.includes(requiredProductCode);
+    };
+
     // SECURITY [VULN-11]: Verify active license or existing verified workspace before cloning Master Template
     const isAdmin = verifyAdminAuth(req).authorized;
     if (!isAdmin) {
-      const candidateEmails = [userEmail, purchaserEmail]
-        .filter(Boolean)
-        .map((e) => String(e).trim().toLowerCase());
+      const verifiedEmailNorm = (userEmail || '').trim().toLowerCase();
+      const purchaserEmailNorm = purchaserEmail ? String(purchaserEmail).trim().toLowerCase() : '';
       const cleanOrderId = orderId ? String(orderId).trim().toUpperCase() : '';
 
       let hasEntitlement = false;
       if (cleanOrderId) {
         const lic = await LocalLicensingDb.getLicenseByKeyAsync(cleanOrderId);
-        if (lic && (lic.status === 'active' || lic.status === 'used')) {
+        if (lic && licenseEntitlesProduct(lic)) {
           const bound = (lic.purchaserEmail || '').trim().toLowerCase();
-          if (!bound || candidateEmails.includes(bound)) {
-            hasEntitlement = true;
+          const emailMatchesOrder =
+            !bound ||
+            (verifiedEmailNorm && bound === verifiedEmailNorm) ||
+            (purchaserEmailNorm && bound === purchaserEmailNorm);
+
+          if (emailMatchesOrder) {
+            if (lic.status === 'active') {
+              hasEntitlement = true;
+            } else if (lic.status === 'used' && !lic.singleUse && verifiedEmailNorm) {
+              const existingWs = await LocalLicensingDb.getWorkspacesByEmailAsync(verifiedEmailNorm);
+              hasEntitlement = existingWs.some((w) => (w.orderId || '').trim().toUpperCase() === cleanOrderId);
+            }
           }
         }
       }
 
-      if (!hasEntitlement && candidateEmails.length > 0) {
+      // Email-only fallback strictly uses the caller's verified Google email (never an unverified body.purchaserEmail)
+      if (!hasEntitlement && verifiedEmailNorm) {
         const allLicenses = await LocalLicensingDb.getAllLicensesAsync();
         hasEntitlement = allLicenses.some(
           (l) =>
-            (l.status === 'active' || l.status === 'used') &&
-            candidateEmails.includes((l.purchaserEmail || '').trim().toLowerCase())
+            (l.status === 'active' || (l.status === 'used' && !l.singleUse)) &&
+            licenseEntitlesProduct(l) &&
+            (l.purchaserEmail || '').trim().toLowerCase() === verifiedEmailNorm
         );
 
-        if (!hasEntitlement) {
-          for (const em of candidateEmails) {
-            const existingWs = await LocalLicensingDb.getWorkspacesByEmailAsync(em);
-            if (existingWs.some((w) => w.orderVerified !== false)) {
-              hasEntitlement = true;
-              break;
-            }
-          }
+        if (!hasEntitlement && !isVault) {
+          const existingWs = await LocalLicensingDb.getWorkspacesByEmailAsync(verifiedEmailNorm);
+          hasEntitlement = existingWs.some((w) => w.orderVerified !== false);
         }
       }
 
@@ -153,7 +171,9 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           {
             success: false,
-            error: 'License verification required: Please verify your Etsy Order ID or license key before provisioning a workspace.',
+            error: isVault
+              ? 'Sheet2Vault requires a pre-authorized Sheet2Vault license key.'
+              : 'License verification required: Please verify your Etsy Order ID or license key before provisioning a workspace.',
           },
           { status: 403 }
         );
@@ -164,9 +184,6 @@ export async function POST(req: NextRequest) {
     const drive = google.drive({ version: 'v3', auth });
 
     // Step 0: Modular Dispatcher for Sheet2Vault (Isolated from Sheet2Vow)
-    const productCode = (body.productCode || '').toUpperCase();
-    const isVault = productCode === 'SHEET2VAULT' || (productName || '').toLowerCase().includes('vault');
-
     if (isVault) {
       const { provisionVaultWorkspace } = await import('@/lib/sheets/provisioning/vaultProvisioner');
       const vaultResult = await provisionVaultWorkspace({

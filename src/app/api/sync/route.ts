@@ -657,20 +657,21 @@ export async function POST(req: NextRequest) {
       }
       const dashTitle = findTitle(['DASHBOARD', 'Dashboard']);
       
+      const safeWeddingName = CellGuard.sanitizeCellValue(data.weddingName || 'Our Wedding');
       const settingsValues: any[][] = [
         ['Name', 'Value'],
-        ['Wedding Name', data.weddingName || 'Our Wedding'],
+        ['Wedding Name', safeWeddingName],
         ['Wedding Budget', data.totalBudget !== undefined ? Number(data.totalBudget) : (data.budget !== undefined ? Number(data.budget) : 35000)],
       ];
 
       if (data.weddingDate !== undefined) {
-        settingsValues.push(['Wedding Date', data.weddingDate]);
+        settingsValues.push(['Wedding Date', CellGuard.sanitizeCellValue(String(data.weddingDate))]);
       }
       if (data.location !== undefined) {
-        settingsValues.push(['Location Details', data.location]);
+        settingsValues.push(['Location Details', CellGuard.sanitizeCellValue(String(data.location))]);
       }
       if (data.currency !== undefined) {
-        settingsValues.push(['Currency', data.currency]);
+        settingsValues.push(['Currency', CellGuard.sanitizeCellValue(String(data.currency))]);
       }
 
       const updateRanges: any[] = [
@@ -683,7 +684,7 @@ export async function POST(req: NextRequest) {
       if (dashTitle) {
         updateRanges.unshift({
           range: `'${dashTitle}'!B2`,
-          values: [[data.weddingName || 'Our Wedding']],
+          values: [[safeWeddingName]],
         });
       }
 

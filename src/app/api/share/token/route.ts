@@ -2,6 +2,19 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateShareToken, ShareScope } from '@/lib/share/token';
 import { verifyWorkspaceAuthorization, isMockSpreadsheet } from '@/lib/auth/workspaceAuth';
 import { LocalLicensingDb } from '@/lib/db/licensingDb';
+import { isValidAppOrigin } from '@/lib/auth/allowedOrigins';
+
+const ALLOWED_SHARE_SCOPES: ReadonlySet<ShareScope> = new Set([
+  'music',
+  'photos',
+  'timeline',
+  'catering',
+  'seating',
+  'vendor_hub',
+  'guest_upload',
+  'guest_song_request',
+  'partner_invite',
+]);
 
 /**
  * POST /api/share/token
@@ -24,6 +37,13 @@ export async function POST(req: NextRequest) {
     if (!spreadsheetId) {
       return NextResponse.json(
         { success: false, error: 'spreadsheetId is required.' },
+        { status: 400 }
+      );
+    }
+
+    if (!ALLOWED_SHARE_SCOPES.has(scope as ShareScope)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid share scope requested.' },
         { status: 400 }
       );
     }
@@ -72,8 +92,9 @@ export async function POST(req: NextRequest) {
         ? `/vow?spreadsheetId=${encodeURIComponent(spreadsheetId)}&inviteToken=`
         : '/share/';
 
+    const rawOrigin = req.headers.get('origin');
     const origin =
-      req.headers.get('origin') ||
+      (rawOrigin && isValidAppOrigin(rawOrigin) ? rawOrigin : null) ||
       req.nextUrl?.origin ||
       process.env.NEXT_PUBLIC_APP_URL ||
       '';
