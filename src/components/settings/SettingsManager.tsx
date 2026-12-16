@@ -51,6 +51,7 @@ export interface SettingsManagerProps {
   isMockMode: boolean;
   styleTheme: 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
   theme: 'light' | 'dark';
+  themePreference?: 'light' | 'dark' | 'system';
   primaryColor?: string;
   timeFormat: '12h' | '24h';
   currency?: string;
@@ -61,6 +62,7 @@ export interface SettingsManagerProps {
   onToggleModule: (moduleKey: keyof ModuleConfig) => void;
   onUpdateStyleTheme: (style: 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => void;
   onUpdateTheme: (theme: 'light' | 'dark') => void;
+  onSelectThemePreference?: (pref: 'light' | 'dark' | 'system') => void;
   onUpdatePrimaryColor?: (color: string) => void;
   onUpdateTimeFormat: (format: '12h' | '24h') => void;
   onUpdateCurrency?: (currency: string) => void;
@@ -120,6 +122,7 @@ export default function SettingsManager({
   isMockMode,
   styleTheme,
   theme,
+  themePreference,
   primaryColor,
   timeFormat,
   currency = 'USD',
@@ -130,6 +133,7 @@ export default function SettingsManager({
   onToggleModule,
   onUpdateStyleTheme,
   onUpdateTheme,
+  onSelectThemePreference,
   onUpdatePrimaryColor,
   onUpdateTimeFormat,
   onUpdateCurrency,
@@ -838,16 +842,20 @@ export default function SettingsManager({
                     { id: 'system', label: 'System', icon: Monitor },
                   ].map((item) => {
                     const Icon = item.icon;
-                    const isCurrentTheme =
-                      item.id === 'system'
-                        ? typeof window !== 'undefined' && localStorage.getItem('s2v_theme_preference') === 'system'
-                        : theme === item.id;
+                    const activeThemePref =
+                      themePreference ??
+                      (typeof window !== 'undefined' && localStorage.getItem('s2v_theme_preference') === 'system'
+                        ? 'system'
+                        : theme);
+                    const isCurrentTheme = activeThemePref === item.id;
                     return (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => {
-                          if (item.id === 'system') {
+                          if (onSelectThemePreference) {
+                            onSelectThemePreference(item.id as 'light' | 'dark' | 'system');
+                          } else if (item.id === 'system') {
                             localStorage.setItem('s2v_theme_preference', 'system');
                             const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                             onUpdateTheme(isDark ? 'dark' : 'light');

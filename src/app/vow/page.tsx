@@ -526,6 +526,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
   } = useSheet2Theme();
   const [styleTheme, setStyleTheme] = useState<'editorial' | 'botanical-romance' | 'midnight-tuxedo'>('editorial');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [themePreference, setThemePreference] = useState<'light' | 'dark' | 'system'>('light');
   const [primaryColor, setPrimaryColor] = useState<string>('');
 
   const handleStyleThemeChange = (newStyle: 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => {
@@ -538,15 +539,44 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     }
   };
 
-  const handleThemeChange = (newTheme: 'light' | 'dark') => {
+  const handleThemeChange = (newTheme: 'light' | 'dark', preference?: 'light' | 'dark' | 'system') => {
+    const nextPref = preference ?? newTheme;
     setTheme(newTheme);
     setContextTheme(newTheme);
+    setThemePreference(nextPref);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('s2v_theme_preference', nextPref);
+    }
     const presets = getColorPresets(styleTheme, newTheme);
     if (presets.length > 0) {
       setPrimaryColor(presets[0].hex);
       setContextPrimaryColor(presets[0].hex);
     }
   };
+
+  const handleThemePreferenceChange = (pref: 'light' | 'dark' | 'system') => {
+    if (pref === 'system') {
+      const isDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      handleThemeChange(isDark ? 'dark' : 'light', 'system');
+    } else {
+      handleThemeChange(pref, pref);
+    }
+  };
+
+  const handleThemeChangeRef = useRef(handleThemeChange);
+  handleThemeChangeRef.current = handleThemeChange;
+
+  useEffect(() => {
+    if (themePreference !== 'system' || typeof window === 'undefined') return;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const applySystemTheme = (isDark: boolean) => {
+      handleThemeChangeRef.current(isDark ? 'dark' : 'light', 'system');
+    };
+    applySystemTheme(mediaQuery.matches);
+    const listener = (e: MediaQueryListEvent) => applySystemTheme(e.matches);
+    mediaQuery.addEventListener('change', listener);
+    return () => mediaQuery.removeEventListener('change', listener);
+  }, [themePreference]);
 
   const [timeFormat, setTimeFormat] = useState<'12h' | '24h'>('12h');
   const [currency, setCurrency] = useState<string>('USD');
@@ -1031,6 +1061,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     }
     const savedStyleTheme = localStorage.getItem('s2v_style_theme');
     const savedTheme = localStorage.getItem('s2v_theme');
+    const savedThemePref = localStorage.getItem('s2v_theme_preference');
     const savedColor = localStorage.getItem('s2v_primary_color');
     const savedTimeFormat = localStorage.getItem('s2v_time_format');
     const savedCurrency = localStorage.getItem('s2v_currency');
@@ -1088,9 +1119,23 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     if (savedLocation) setLocationDetails(savedLocation);
     if (savedBudget && !isNaN(Number(savedBudget))) setBudgetThreshold(Number(savedBudget));
     const activeStyle = (savedStyleTheme === 'botanical-romance' || savedStyleTheme === 'midnight-tuxedo') ? savedStyleTheme : 'editorial';
-    const activeTheme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'light';
-    if (savedStyleTheme) setStyleTheme(activeStyle);
-    if (savedTheme) setTheme(activeTheme);
+    const resolvedThemePref: 'light' | 'dark' | 'system' =
+      savedThemePref === 'system' || savedThemePref === 'light' || savedThemePref === 'dark'
+        ? savedThemePref
+        : savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : 'system';
+    const activeTheme: 'light' | 'dark' =
+      resolvedThemePref === 'system'
+        ? (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : resolvedThemePref;
+    setThemePreference(resolvedThemePref);
+    if (savedStyleTheme) {
+      setStyleTheme(activeStyle);
+      setContextStyleTheme(activeStyle);
+    }
+    setTheme(activeTheme);
+    setContextTheme(activeTheme);
     const defaultAccent = getColorPresets(activeStyle, activeTheme)[0]?.hex || '';
     setPrimaryColor(defaultAccent);
     if (savedTimeFormat === '12h' || savedTimeFormat === '24h') setTimeFormat(savedTimeFormat);
@@ -2340,7 +2385,9 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
                 onClose={() => setIsQuickSettingsOpen(false)}
                 anchorRef={settingsRef}
                 theme={theme}
+                themePreference={themePreference}
                 onUpdateTheme={handleThemeChange}
+                onSelectThemePreference={handleThemePreferenceChange}
                 styleTheme={styleTheme}
                 onNavigateSettings={(section) => {
                   setIsQuickSettingsOpen(false);
@@ -3379,6 +3426,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
                   isMockMode={isMockMode}
                   styleTheme={styleTheme}
                   theme={theme}
+                  themePreference={themePreference}
                   primaryColor={primaryColor}
                   timeFormat={timeFormat}
                   currency={currency}
@@ -3389,6 +3437,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
                   onToggleModule={toggleModule}
                   onUpdateStyleTheme={handleStyleThemeChange}
                   onUpdateTheme={handleThemeChange}
+                  onSelectThemePreference={handleThemePreferenceChange}
                   onUpdatePrimaryColor={(clr) => setPrimaryColor(clr)}
                   onUpdateTimeFormat={(tf) => {
                     setTimeFormat(tf);

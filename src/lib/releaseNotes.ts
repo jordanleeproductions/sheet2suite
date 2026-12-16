@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.28.1',
+    product: 'suite',
+    title: 'Desktop Light & Dark Mode Toggle Sync Fix',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'fix',
+    audience: 'internal',
+    highlights: [
+      'Fixed an issue on desktop where switching to Light mode from the Getting Started Guide or sidebar immediately reverted back to the operating system dark theme.',
+      'Unified Light, Dark, and System theme preference tracking so the Getting Started Guide, Quick Settings, and Appearance settings always stay in sync.',
+    ],
+    details: 'Ensures explicit Light and Dark mode selections immediately persist on desktop without being overridden by system appearance listeners.',
+  },
+  {
     version: 'v1.28.0',
     product: 'suite',
     title: 'Instant Workspace Loading, Fluid Navigation & Tactile Polish',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'feature',
     audience: 'public',
@@ -683,11 +698,26 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.22.1',
+    product: 'vow',
+    title: 'Desktop Light & Dark Mode Toggle Fix',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'fix',
+    audience: 'internal',
+    highlights: [
+      'Fixed a desktop issue where clicking Light mode in the Getting Started Guide flashed briefly and snapped back to Dark mode when the computer was set to system dark mode.',
+      'Synced Light, Dark, and System selections across the Getting Started Guide, Quick Settings menu, and Appearance settings.',
+    ],
+    details: 'Keeps your chosen Light or Dark theme reliably applied across all desktop and mobile controls.',
+  },
+  {
     version: 'v1.22.0',
     product: 'vow',
     title: 'Instant Tab Switching, Fluid Navigation & Tactile Experience',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'feature',
     audience: 'public',

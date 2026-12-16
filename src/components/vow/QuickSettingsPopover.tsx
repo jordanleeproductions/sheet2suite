@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Sun,
   Moon,
@@ -21,7 +21,9 @@ export interface QuickSettingsPopoverProps {
   onClose: () => void;
   anchorRef: React.RefObject<HTMLDivElement | null>;
   theme: 'light' | 'dark';
+  themePreference?: 'light' | 'dark' | 'system';
   onUpdateTheme: (theme: 'light' | 'dark') => void;
+  onSelectThemePreference?: (pref: 'light' | 'dark' | 'system') => void;
   styleTheme: 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
   onNavigateSettings: (section?: string) => void;
 }
@@ -31,41 +33,22 @@ export default function QuickSettingsPopover({
   onClose,
   anchorRef,
   theme,
+  themePreference,
   onUpdateTheme,
+  onSelectThemePreference,
   styleTheme,
   onNavigateSettings,
 }: QuickSettingsPopoverProps) {
   const popoverRef = useRef<HTMLDivElement>(null);
   const { fontSizeScale, setFontSizeScale } = useSheet2Theme();
 
-  // Theme preference tracking (Light | Dark | System)
-  const [themePreference, setThemePreference] = useState<'light' | 'dark' | 'system'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('s2v_theme_preference');
-      if (saved === 'system' || saved === 'light' || saved === 'dark') {
-        return saved;
-      }
-    }
-    return 'system';
-  });
-
-  // System theme synchronization
-  useEffect(() => {
-    if (themePreference !== 'system') return;
-    if (typeof window === 'undefined') return;
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemChange = (e: MediaQueryListEvent | MediaQueryList) => {
-      onUpdateTheme(e.matches ? 'dark' : 'light');
-    };
-
-    handleSystemChange(mediaQuery);
-    mediaQuery.addEventListener('change', handleSystemChange);
-    return () => mediaQuery.removeEventListener('change', handleSystemChange);
-  }, [themePreference, onUpdateTheme]);
+  const activeThemePreference: 'light' | 'dark' | 'system' = themePreference ?? theme;
 
   const handleSelectThemePref = (pref: 'light' | 'dark' | 'system') => {
-    setThemePreference(pref);
+    if (onSelectThemePreference) {
+      onSelectThemePreference(pref);
+      return;
+    }
     if (typeof window !== 'undefined') {
       localStorage.setItem('s2v_theme_preference', pref);
     }
@@ -73,11 +56,9 @@ export default function QuickSettingsPopover({
       onUpdateTheme('light');
     } else if (pref === 'dark') {
       onUpdateTheme('dark');
-    } else {
-      if (typeof window !== 'undefined') {
-        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        onUpdateTheme(isDark ? 'dark' : 'light');
-      }
+    } else if (typeof window !== 'undefined') {
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      onUpdateTheme(isDark ? 'dark' : 'light');
     }
   };
 
@@ -182,7 +163,7 @@ export default function QuickSettingsPopover({
             { id: 'system', label: 'System', icon: Monitor },
           ].map((item) => {
             const Icon = item.icon;
-            const isActive = themePreference === item.id;
+            const isActive = activeThemePreference === item.id;
             return (
               <button
                 key={item.id}
