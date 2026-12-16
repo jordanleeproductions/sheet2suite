@@ -4,7 +4,7 @@ import React from 'react';
 import { RefreshCw, Check, AlertCircle } from 'lucide-react';
 import MorphIcon from '@/components/MorphIcon';
 
-export type SyncStatus = 'idle' | 'saving' | 'saved' | 'error';
+export type SyncStatus = 'idle' | 'syncing' | 'saving' | 'saved' | 'error';
 
 export interface AmbientSyncIndicatorProps {
   status: SyncStatus;
@@ -32,6 +32,7 @@ export default function AmbientSyncIndicator({
 
   // Format tooltip timestamp
   const tooltipText = React.useMemo(() => {
+    if (status === 'syncing') return 'Refreshing latest data from Google Sheets...';
     if (status === 'saving') return 'Saving changes to Google Sheets...';
     if (status === 'error') return 'Error saving changes. Click to retry or check connection.';
     if (status === 'saved') {
@@ -51,7 +52,13 @@ export default function AmbientSyncIndicator({
   let icon = null;
   let label = '';
 
-  if (status === 'saving') {
+  if (status === 'syncing') {
+    bg = 'var(--color-bg-subtle, rgba(100, 116, 139, 0.08))';
+    border = '1px solid var(--color-border, rgba(148, 163, 184, 0.25))';
+    text = 'var(--color-muted, #64748B)';
+    icon = <RefreshCw size={isMobile ? 11 : 12} style={{ animation: 's2vSpin 1.1s linear infinite', flexShrink: 0 }} />;
+    label = isMobile ? 'Syncing...' : 'Refreshing...';
+  } else if (status === 'saving') {
     bg = 'rgba(2, 132, 199, 0.08)';
     border = '1px solid rgba(2, 132, 199, 0.22)';
     text = 'var(--color-primary, #0284C7)';

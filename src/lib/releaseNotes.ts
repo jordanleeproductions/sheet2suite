@@ -15,11 +15,28 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.28.0',
+    product: 'suite',
+    title: 'Instant Workspace Loading, Fluid Navigation & Tactile Polish',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'Instant Tab & Workspace Loading: Switching between planning views or returning to your workspace now displays your latest details right away while fresh Google Sheets updates sync quietly in the background.',
+      'Structured Loading Placeholders: First-time workspace loads now preview the page layout with calm, theme-matched placeholders instead of a blank loading spinner.',
+      'Streamlined Navigation & Mobile Gestures: Desktop sidebar tools are neatly organized into Planning, Logistics, and Details with smooth sidebar collapse, while mobile drawers support natural swipe-to-dismiss with gentle bounce.',
+      'Subtle Confirmation & Touch Comfort: Enjoy soft confirmation pulses on saves and copied links, smooth icon transitions, larger mobile tap targets, and automatic reduced-motion accessibility.',
+    ],
+    details: 'Delivers noticeably faster everyday planning, smoother transitions, and refined touch ergonomics across desktop and mobile.',
+  },
+  {
     version: 'v1.27.5',
     product: 'suite',
     title: 'Fluid Navigation, Smooth Accordions & Draggable Mobile Sheets',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'internal',
@@ -666,11 +683,28 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.22.0',
+    product: 'vow',
+    title: 'Instant Tab Switching, Fluid Navigation & Tactile Experience',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'Instant Tab & Workspace Switching: Moving between Guests, Budget, Seating, Tasks, and Timeline now feels immediate—your wedding workspace opens right away while live Google Sheets updates refresh quietly in the background.',
+      'Theme-Matched Loading Placeholders: First-time loads now display crisp, layout-matched placeholders tailored to each planning view instead of a blank screen.',
+      'Cleaner Sidebar & Native Mobile Gestures: Desktop navigation is grouped into Planning, Logistics, and Details with smooth in-place collapse, and mobile drawers now glide closed with a natural swipe-down gesture.',
+      'Calmer Feedback & Everyday Polish: Subtle confirmation pulses celebrate completed saves and copied share links, icons transition smoothly, buttons offer more comfortable tap targets, and reduced-motion preferences are honored automatically.',
+    ],
+    details: 'A comprehensive speed and craft upgrade that makes planning your wedding feel faster, calmer, and more effortless on every screen.',
+  },
+  {
     version: 'v1.21.4',
     product: 'vow',
     title: 'Grouped Sidebar Navigation & Draggable Mobile Sheets',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'enhancement',
     audience: 'internal',
@@ -902,7 +936,7 @@ export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
     product: 'vow',
     title: 'Event-Day Seating Deliverables, 1-Tap Swapping & Usher Check-In',
     date: 'Nov 18, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'feature',
     audience: 'public',

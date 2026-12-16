@@ -784,6 +784,38 @@ td,
   min-height: 0;
 }
 
+/* Doherty Threshold skeleton shimmer (theme-aware, hairline-calm) */
+@keyframes s2vSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.s2v-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle, #F1F5F9) 25%,
+    var(--color-border, #E2E8F0) 50%,
+    var(--color-bg-subtle, #F1F5F9) 75%
+  );
+  background-size: 200% 100%;
+  animation: s2vSkeletonShimmer 1.6s ease-in-out infinite;
+  border-radius: var(--border-radius-xs, 4px);
+}
+
+[data-theme='dark'] .s2v-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+}
+
 @media (max-width: 768px) {
   .fitts-icon-btn {
     min-width: 42px;
@@ -796,7 +828,8 @@ td,
   .anim-success-pulse,
   .anim-icon-blur-in,
   .anim-mask-reveal,
-  .anim-spring-check {
+  .anim-spring-check,
+  .s2v-skeleton-shimmer {
     animation: none !important;
     filter: none !important;
     clip-path: none !important;

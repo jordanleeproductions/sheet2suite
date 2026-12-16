@@ -30,6 +30,8 @@ import VowSidebar from '@/components/vow/VowSidebar';
 import VowMasthead from '@/components/vow/VowMasthead';
 import VowMobileNav from '@/components/vow/VowMobileNav';
 import CommandPalette from '@/components/vow/CommandPalette';
+import MonarchPageSkeleton from '@/components/vow/MonarchPageSkeleton';
+import { loadWorkspaceSnapshot, saveWorkspaceSnapshot, clearAllWorkspaceSnapshots } from '@/lib/vowSnapshotCache';
 import { invalidateSessionCheckCache } from '@/lib/core/sessionCheck';
 import { getEtsyPurchaseUrl } from '@/lib/config/storefrontLinks';
 import { isValidAppOrigin } from '@/lib/auth/allowedOrigins';
@@ -445,6 +447,10 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
   const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null);
   const syncStatusTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const loadedSpreadsheetIdRef = useRef<string | null>(null);
+  const fetchSeqRef = useRef<number>(0);
+  const lastFetchedAtRef = useRef<number>(0);
+  const inFlightSheetIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     return () => {
@@ -1220,11 +1226,48 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     };
   }, [isOnboarded, isMockMode, googleToken, googleUserEmail]);
 
+  // Synchronously hydrate a workspace from local snapshot cache (Doherty Threshold < 400ms)
+  const hydrateFromSnapshot = (targetSheetId: string): boolean => {
+    const snapshot = loadWorkspaceSnapshot(targetSheetId);
+    if (!snapshot?.data) return false;
+    setWeddingData(snapshot.data);
+    loadedSpreadsheetIdRef.current = targetSheetId;
+    if (snapshot.weddingName) setWeddingName(snapshot.weddingName);
+    if (snapshot.weddingDate) setWeddingDate(snapshot.weddingDate);
+    if (snapshot.locationDetails) setLocationDetails(snapshot.locationDetails);
+    if (snapshot.budgetThreshold !== undefined && snapshot.budgetThreshold > 0) {
+      setBudgetThreshold(snapshot.budgetThreshold);
+    }
+    if (snapshot.currency) setCurrency(snapshot.currency);
+    return true;
+  };
+
+  // Keep local SWR snapshot up to date after optimistic edits and metadata changes
+  useEffect(() => {
+    if (!isOnboarded || !spreadsheetId || !weddingData || loadedSpreadsheetIdRef.current !== spreadsheetId) {
+      return;
+    }
+    saveWorkspaceSnapshot(spreadsheetId, {
+      data: weddingData,
+      weddingName,
+      weddingDate,
+      locationDetails,
+      budgetThreshold,
+      currency,
+    });
+  }, [isOnboarded, spreadsheetId, weddingData, weddingName, weddingDate, locationDetails, budgetThreshold, currency]);
+
   // Instant Workspace Switcher handler (updates URL, localStorage, and hydrates Google Sheet in place)
   const handleSwitchWorkspace = (target: { id: string; name: string; folder?: string }) => {
     setShowWorkspaceMenu(false);
     setShowProfileMenu(false);
     if (!target.id || target.id === spreadsheetId) return;
+
+    const hydratedFromCache = hydrateFromSnapshot(target.id);
+    if (!hydratedFromCache) {
+      setWeddingData(null);
+      loadedSpreadsheetIdRef.current = null;
+    }
 
     setSpreadsheetId(target.id);
     setWeddingName(target.name);
@@ -1247,7 +1290,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     }
 
     addToast(`Switched to ${target.name}`, 'info');
-    fetchWeddingData(undefined, target.id);
+    fetchWeddingData(undefined, target.id, { force: true });
   };
 
   // Apply style theme and color mode when they change
@@ -1271,15 +1314,45 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     }
   }, [styleTheme, theme, primaryColor]);
 
-  // Fetch data whenever spreadsheetId changes or on refresh
+  // Fetch data whenever spreadsheetId changes, or silently revalidate stale data on tab switch
   useEffect(() => {
     if (isOnboarded && spreadsheetId) {
-      fetchWeddingData();
+      const isSameWorkspace = loadedSpreadsheetIdRef.current === spreadsheetId && weddingData !== null;
+      const isStale = Date.now() - lastFetchedAtRef.current > 30_000;
+      if (!isSameWorkspace || isStale) {
+        fetchWeddingData();
+      }
     }
   }, [isOnboarded, spreadsheetId, activeTab]);
 
-  const fetchWeddingData = async (overrideToken?: string, overrideSpreadsheetId?: string) => {
-    setIsLoading(true);
+  const fetchWeddingData = async (
+    overrideToken?: string,
+    overrideSpreadsheetId?: string,
+    options?: { force?: boolean }
+  ) => {
+    const targetSheetId = overrideSpreadsheetId || spreadsheetId;
+    if (!targetSheetId) {
+      setIsLoading(false);
+      return;
+    }
+
+    if (!options?.force && inFlightSheetIdRef.current === targetSheetId) {
+      return;
+    }
+
+    let hasVisibleDataForTarget = loadedSpreadsheetIdRef.current === targetSheetId && weddingData !== null;
+    if (!hasVisibleDataForTarget) {
+      hasVisibleDataForTarget = hydrateFromSnapshot(targetSheetId);
+    }
+
+    const seq = ++fetchSeqRef.current;
+    inFlightSheetIdRef.current = targetSheetId;
+
+    if (!hasVisibleDataForTarget) {
+      setIsLoading(true);
+    } else {
+      setSyncStatus(prev => (prev === 'idle' ? 'syncing' : prev));
+    }
     setSyncError(null);
     try {
       const headers: Record<string, string> = {
@@ -1290,12 +1363,6 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
       const token = isMockMode ? 'mock-token' : activeToken;
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
-      }
-
-      const targetSheetId = overrideSpreadsheetId || spreadsheetId;
-      if (!targetSheetId) {
-        setIsLoading(false);
-        return;
       }
 
       let response = await fetch(`/api/sync?spreadsheetId=${targetSheetId}`, {
@@ -1378,7 +1445,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
               } catch (_) {}
             }
             addToast('Stale spreadsheet link detected — automatically reconnected to your active workspace!', 'info');
-            return fetchWeddingData(activeToken, replacementId);
+            return fetchWeddingData(activeToken, replacementId, { force: true });
           }
         } catch (healErr) {
           console.warn('[Sync Self-Healing] Error recovering active workspace:', healErr);
@@ -1392,7 +1459,13 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
           localStorage.setItem('s2v_google_token', res.freshAccessToken);
         }
       }
+      if (seq !== fetchSeqRef.current) {
+        return;
+      }
+
       if (res.success) {
+        loadedSpreadsheetIdRef.current = targetSheetId;
+        lastFetchedAtRef.current = Date.now();
         setWeddingData(res.data);
         if (res.weddingName) {
           setWeddingName(res.weddingName);
@@ -1414,6 +1487,19 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
           setCurrency(res.data.dashboard.currency);
           if (typeof window !== 'undefined') localStorage.setItem('s2v_currency', res.data.dashboard.currency);
         }
+        saveWorkspaceSnapshot(targetSheetId, {
+          data: res.data,
+          weddingName: res.weddingName || weddingName,
+          weddingDate: res.data?.dashboard?.weddingDate || weddingDate,
+          locationDetails: res.data?.dashboard?.location || locationDetails,
+          budgetThreshold:
+            res.data?.dashboard?.totalBudget !== undefined &&
+            !isNaN(Number(res.data.dashboard.totalBudget)) &&
+            Number(res.data.dashboard.totalBudget) > 0
+              ? Number(res.data.dashboard.totalBudget)
+              : budgetThreshold,
+          currency: res.data?.dashboard?.currency || currency,
+        });
         // Sync welcome card dismissal state
         const localDismissed = typeof window !== 'undefined' ? localStorage.getItem(`s2v_welcome_dismissed_${targetSheetId}`) : null;
         if (localDismissed === 'true' || res.hasDismissedWelcomeCard === true) {
@@ -1425,10 +1511,15 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
         throw new Error(res.error || 'Failed to fetch spreadsheet data');
       }
     } catch (err: any) {
+      if (seq !== fetchSeqRef.current) return;
       console.error(err);
       setSyncError(err.message || 'Error connecting to workspace. Check authentication.');
     } finally {
-      setIsLoading(false);
+      if (seq === fetchSeqRef.current) {
+        inFlightSheetIdRef.current = null;
+        setIsLoading(false);
+        setSyncStatus(prev => (prev === 'syncing' ? 'idle' : prev));
+      }
     }
   };
 
@@ -1602,7 +1693,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
       const isPostNotFound = response.status === 404 || res?.isNotFoundError || postErrorMsg.includes('requested entity was not found');
       if (!res.success && isPostNotFound && !isMockMode) {
         addToast('Active spreadsheet not found. Refreshing workspace connection...', 'warning');
-        await fetchWeddingData();
+        await fetchWeddingData(undefined, undefined, { force: true });
         return;
       }
 
@@ -1628,7 +1719,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
       setSyncError(`Sync error: ${err.message || 'Could not push updates.'}`);
       setSyncStatus('error');
       // Re-fetch database to rollback client optimistic updates
-      fetchWeddingData();
+      fetchWeddingData(undefined, undefined, { force: true });
     } finally {
       setIsSyncing(false);
     }
@@ -1649,6 +1740,10 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     setShowDisconnectModal(false);
     setIsLoading(false);
     setSyncError(null);
+    loadedSpreadsheetIdRef.current = null;
+    lastFetchedAtRef.current = 0;
+    inFlightSheetIdRef.current = null;
+    clearAllWorkspaceSnapshots();
 
     // Clear all s2v_ items from localStorage
     if (typeof window !== 'undefined') {
@@ -2187,8 +2282,8 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
               isMobile={isMobile}
               styleTheme={styleTheme}
               onRetry={() => {
-                setSyncStatus('saving');
-                fetchWeddingData();
+                setSyncStatus('syncing');
+                fetchWeddingData(undefined, undefined, { force: true });
               }}
             />
 
@@ -3090,11 +3185,8 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
           )}
 
           {/* View Router */}
-          {isLoading ? (
-            <div style={styles.mainLoader}>
-              <RefreshCw className="spin" size={32} style={styles.spinIcon} />
-              <p style={styles.loadingText}>Fetching spreadsheet structures...</p>
-            </div>
+          {isLoading && !weddingData ? (
+            <MonarchPageSkeleton activeTab={activeTab} isMobile={isMobile} />
           ) : (
             <div style={styles.tabContent}>
               {(activeTab === 'home' || activeTab === 'metrics') && weddingData && (
