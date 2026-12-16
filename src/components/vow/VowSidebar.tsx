@@ -44,17 +44,23 @@ export interface VowSidebarProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Summary', icon: LayoutDashboard },
-  { id: 'guests', label: 'Guest List', icon: Users },
-  { id: 'menu', label: 'Catering', icon: Utensils },
-  { id: 'tables', label: 'Seating', icon: Armchair },
-  { id: 'budget', label: 'Financials', icon: DollarSign },
-  { id: 'schedule', label: 'Timeline', icon: Calendar },
-  { id: 'vendors', label: 'Vendors', icon: Briefcase },
-  { id: 'tasks', label: 'Tasks', icon: ListTodo },
-  { id: 'music', label: 'Music', icon: Music },
-  { id: 'photos', label: 'Photos', icon: Camera },
-  { id: 'thanks', label: 'Thanks', icon: Heart },
+  { id: 'home', label: 'Summary', icon: LayoutDashboard, group: 'planning' as const },
+  { id: 'guests', label: 'Guest List', icon: Users, group: 'planning' as const },
+  { id: 'tables', label: 'Seating', icon: Armchair, group: 'planning' as const },
+  { id: 'budget', label: 'Financials', icon: DollarSign, group: 'logistics' as const },
+  { id: 'vendors', label: 'Vendors', icon: Briefcase, group: 'logistics' as const },
+  { id: 'schedule', label: 'Timeline', icon: Calendar, group: 'logistics' as const },
+  { id: 'tasks', label: 'Tasks', icon: ListTodo, group: 'logistics' as const },
+  { id: 'menu', label: 'Catering', icon: Utensils, group: 'details' as const },
+  { id: 'music', label: 'Music', icon: Music, group: 'details' as const },
+  { id: 'photos', label: 'Photos', icon: Camera, group: 'details' as const },
+  { id: 'thanks', label: 'Thanks', icon: Heart, group: 'details' as const },
+];
+
+const NAV_GROUPS: Array<{ id: 'planning' | 'logistics' | 'details'; label: string }> = [
+  { id: 'planning', label: 'Planning' },
+  { id: 'logistics', label: 'Logistics' },
+  { id: 'details', label: 'Details' },
 ];
 
 export default function VowSidebar({
@@ -136,6 +142,27 @@ export default function VowSidebar({
       : (enabledModules[tab.id] ?? true)
   );
 
+  // Group visible modules into 3 scannable clusters (Hick's Law) while preserving user toolsOrder inside each group
+  const groupedTabs = useMemo(() => {
+    return NAV_GROUPS.map((grp) => ({
+      ...grp,
+      items: visibleTabs.filter((tab) => tab.group === grp.id),
+    })).filter((grp) => grp.items.length > 0);
+  }, [visibleTabs]);
+
+  // Shared anchored-label reveal style so the sidebar expands the same element instead of swapping DOM nodes
+  const labelRevealStyle: React.CSSProperties = {
+    letterSpacing: '0.04em',
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    maxWidth: isSidebarCollapsed ? '0px' : '145px',
+    opacity: isSidebarCollapsed ? 0 : 1,
+    transform: isSidebarCollapsed ? 'translateX(-4px)' : 'translateX(0)',
+    transition: 'max-width 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+    pointerEvents: isSidebarCollapsed ? 'none' : 'auto',
+  };
+
   return (
     <aside
       className="app-sidebar"
@@ -147,52 +174,55 @@ export default function VowSidebar({
         width: isSidebarCollapsed ? '60px' : '210px',
         backgroundColor: sidebarBg,
         borderRight: `1px solid ${sidebarBorder}`,
-        padding: isSidebarCollapsed ? '0.85rem 0.4rem' : '0.85rem 0.6rem',
+        padding: isSidebarCollapsed ? '0.85rem 0.45rem' : '0.85rem 0.6rem',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        transition: 'width 0.15s ease-out',
+        transition: 'width 0.22s cubic-bezier(0.16, 1, 0.3, 1), padding 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
         zIndex: 90,
         boxShadow: 'none',
         boxSizing: 'border-box',
+        overflowX: 'hidden',
       }}
     >
       {/* Top Group: Brand Lockup & Navigation */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-        {/* Document Mark & Brand Lockup (Clean single centered logo when collapsed) */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minHeight: 0, flex: 1, overflowY: 'auto' }} className="scroll-mask-y">
+        {/* Anchored Brand Lockup: icon stays pinned while wordmark smoothly reveals/clips */}
         <div
+          title="Sheet2Vow"
           style={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: isSidebarCollapsed ? 'center' : 'flex-start',
-            padding: '0 0.25rem',
+            justifyContent: 'flex-start',
+            paddingLeft: isSidebarCollapsed ? '0.45rem' : '0.25rem',
+            paddingRight: '0.25rem',
             paddingBottom: '0.75rem',
             borderBottom: `1px solid ${sidebarBorder}`,
+            transition: 'padding-left 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+            overflow: 'hidden',
+            flexShrink: 0,
           }}
         >
-          {!isSidebarCollapsed ? (
-            <div style={{ display: 'flex', alignItems: 'center', minWidth: 0, overflow: 'hidden' }}>
-              <BrandLogo
-                brand="vow"
-                mode="lockup"
-                surface={isDarkSidebar ? 'dark' : 'light'}
-                height={22}
-                iconSize={26}
-                gap={7}
-              />
-            </div>
-          ) : (
-            <div
-              title="Sheet2Vow"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <BrandLogo brand="vow" mode="icon" height={28} />
-            </div>
-          )}
+          <BrandLogo brand="vow" mode="icon" height={27} />
+          <div
+            style={{
+              marginLeft: isSidebarCollapsed ? '0px' : '7px',
+              maxWidth: isSidebarCollapsed ? '0px' : '145px',
+              opacity: isSidebarCollapsed ? 0 : 1,
+              transform: isSidebarCollapsed ? 'translateX(-6px)' : 'translateX(0)',
+              overflow: 'hidden',
+              transition:
+                'max-width 0.22s cubic-bezier(0.16, 1, 0.3, 1), margin-left 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+              flexShrink: 0,
+            }}
+          >
+            <BrandLogo
+              brand="vow"
+              mode="wordmark"
+              surface={isDarkSidebar ? 'dark' : 'light'}
+              height={22}
+            />
+          </div>
         </div>
 
         {/* Command Palette / Search Trigger */}
@@ -204,9 +234,9 @@ export default function VowSidebar({
             style={{
               display: 'flex',
               alignItems: 'center',
-              justifyContent: isSidebarCollapsed ? 'center' : 'flex-start',
-              gap: '0.5rem',
-              padding: isSidebarCollapsed ? '0.5rem 0' : '0.45rem 0.6rem',
+              justifyContent: 'flex-start',
+              gap: isSidebarCollapsed ? '0px' : '0.5rem',
+              padding: isSidebarCollapsed ? '0.5rem 0 0.5rem 0.9rem' : '0.45rem 0.6rem',
               borderRadius: '4px',
               backgroundColor: searchBg,
               border: searchBorder,
@@ -214,8 +244,9 @@ export default function VowSidebar({
               cursor: 'pointer',
               fontSize: '0.75rem',
               width: '100%',
-              transition: 'all 0.15s ease',
+              transition: 'padding 0.22s cubic-bezier(0.16, 1, 0.3, 1), gap 0.22s ease, background-color 0.15s ease, color 0.15s ease',
               boxSizing: 'border-box',
+              flexShrink: 0,
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = isBotanical ? 'rgba(255, 255, 255, 0.14)' : (isDarkTheme ? 'rgba(255, 255, 255, 0.09)' : '#E2E8F0');
@@ -226,91 +257,121 @@ export default function VowSidebar({
               e.currentTarget.style.color = textMuted;
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
-              <Search size={14} style={{ flexShrink: 0 }} />
-              {!isSidebarCollapsed && (
-                <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontWeight: 500 }}>
-                  Search...
-                </span>
-              )}
-            </div>
+            <Search size={14} style={{ flexShrink: 0 }} />
+            <span
+              style={{
+                ...labelRevealStyle,
+                fontWeight: 500,
+                letterSpacing: '0.01em',
+              }}
+            >
+              Search...
+            </span>
           </button>
         )}
 
-        {/* Navigation Item Rail */}
+        {/* Categorized Navigation Rail (Hick's Law: Planning / Logistics / Details) */}
         <nav
+          aria-label="Wedding planning modules"
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '0.2rem',
+            gap: '0.55rem',
           }}
         >
-          {visibleTabs.map((tab) => {
-            const IconComp = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSwitchTab(tab.id as any)}
-                title={tab.label}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.55rem',
-                  padding: isSidebarCollapsed ? '0.5rem 0' : '0.45rem 0.55rem',
-                  borderRadius: '3px',
-                  backgroundColor: isActive
-                    ? activeItemBg
-                    : 'transparent',
-                  color: isActive
-                    ? '#FFFFFF'
-                    : textSecondary,
-                  border: isActive && isDarkSidebar ? activeItemBorder : '1px solid transparent',
-                  cursor: 'pointer',
-                  fontFamily: 'var(--font-technical-mono, var(--font-mono))',
-                  fontSize: '0.72rem',
-                  fontWeight: isActive ? 700 : 500,
-                  justifyContent: isSidebarCollapsed ? 'center' : 'flex-start',
-                  transition: 'background-color 0.12s ease, color 0.12s ease',
-                  width: '100%',
-                  textAlign: 'left',
-                }}
-                onMouseEnter={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.backgroundColor = isBotanical ? 'rgba(255, 255, 255, 0.08)' : (isDarkTheme ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)');
-                    e.currentTarget.style.color = isDarkSidebar ? '#FFFFFF' : 'var(--color-primary, #0F172A)';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = textSecondary;
-                  }
-                }}
-              >
-                <IconComp
-                  size={15}
+          {groupedTabs.map((group, groupIdx) => (
+            <div key={group.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.16rem' }}>
+              {groupIdx > 0 && isSidebarCollapsed && (
+                <div
                   style={{
-                    flexShrink: 0,
-                    strokeWidth: isActive ? 2.3 : 1.9,
+                    height: '1px',
+                    backgroundColor: sidebarBorder,
+                    margin: '0.15rem 0.45rem 0.25rem',
+                    opacity: 0.75,
                   }}
                 />
-                {!isSidebarCollapsed && (
-                  <span
+              )}
+              <div
+                style={{
+                  fontFamily: 'var(--font-technical-mono, var(--font-mono))',
+                  fontSize: '0.58rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  color: textMuted,
+                  paddingLeft: '0.55rem',
+                  maxHeight: isSidebarCollapsed ? '0px' : '18px',
+                  marginBottom: isSidebarCollapsed ? '0px' : '0.12rem',
+                  opacity: isSidebarCollapsed ? 0 : 0.72,
+                  overflow: 'hidden',
+                  transition: 'max-height 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease, margin-bottom 0.2s ease',
+                  userSelect: 'none',
+                }}
+              >
+                {group.label}
+              </div>
+
+              {group.items.map((tab) => {
+                const IconComp = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => onSwitchTab(tab.id as any)}
+                    title={tab.label}
                     style={{
-                      letterSpacing: '0.04em',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: isSidebarCollapsed ? '0px' : '0.55rem',
+                      padding: isSidebarCollapsed ? '0.48rem 0 0.48rem 0.85rem' : '0.45rem 0.55rem',
+                      borderRadius: '3px',
+                      backgroundColor: isActive
+                        ? activeItemBg
+                        : 'transparent',
+                      color: isActive
+                        ? '#FFFFFF'
+                        : textSecondary,
+                      border: isActive && isDarkSidebar ? activeItemBorder : '1px solid transparent',
+                      cursor: 'pointer',
+                      fontFamily: 'var(--font-technical-mono, var(--font-mono))',
+                      fontSize: '0.72rem',
+                      fontWeight: isActive ? 700 : 500,
+                      justifyContent: 'flex-start',
+                      transition:
+                        'padding 0.22s cubic-bezier(0.16, 1, 0.3, 1), gap 0.22s ease, background-color 0.12s ease, color 0.12s ease',
+                      width: '100%',
+                      textAlign: 'left',
+                      boxSizing: 'border-box',
+                    }}
+                    onMouseEnter={(e) => {
+                      if (!isActive) {
+                        e.currentTarget.style.backgroundColor = isBotanical ? 'rgba(255, 255, 255, 0.08)' : (isDarkTheme ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)');
+                        e.currentTarget.style.color = isDarkSidebar ? '#FFFFFF' : 'var(--color-primary, #0F172A)';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isActive) {
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                        e.currentTarget.style.color = textSecondary;
+                      }
                     }}
                   >
-                    {tab.label.toUpperCase()}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+                    <IconComp
+                      size={15}
+                      style={{
+                        flexShrink: 0,
+                        strokeWidth: isActive ? 2.3 : 1.9,
+                      }}
+                    />
+                    <span style={labelRevealStyle}>
+                      {tab.label.toUpperCase()}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
       </div>
 

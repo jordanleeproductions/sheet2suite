@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.27.5',
+    product: 'suite',
+    title: 'Fluid Navigation, Smooth Accordions & Draggable Mobile Sheets',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Organized desktop sidebar modules into three clear groups (Planning, Logistics, and Details) with anchored icon expansion when collapsing or expanding the sidebar.',
+      'Enabled native-feeling swipe-to-dismiss with gentle rubber-band resistance on mobile bottom sheets and drawers, plus smooth in-place expansion for Help Center guides and mobile action menus.',
+    ],
+    details: 'Enhances spatial continuity, navigation clarity, and mobile touch gestures across the platform.',
+  },
+  {
     version: 'v1.27.4',
     product: 'suite',
     title: 'Refined Micro-Interactions & Tactile Ergonomics',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'internal',
@@ -651,11 +666,26 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.21.4',
+    product: 'vow',
+    title: 'Grouped Sidebar Navigation & Draggable Mobile Sheets',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Grouped desktop sidebar tools into Planning, Logistics, and Details with smooth anchored sidebar collapse and expansion.',
+      'Added native swipe-to-dismiss with rubber-band bounce to mobile bottom sheets and smooth speed-dial expansion on mobile quick actions.',
+    ],
+    details: 'Makes finding tools faster on desktop and navigating drawers smoother on phones.',
+  },
+  {
     version: 'v1.21.3',
     product: 'vow',
     title: 'Smoother Micro-Interactions & Touch Comfort',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'enhancement',
     audience: 'internal',

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   LayoutDashboard,
   Users,
@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import AppVersionBadge from '@/components/AppVersionBadge';
 import BrandLogo from '@/components/BrandLogo';
+import { useBottomSheetDrag } from '@/hooks/useBottomSheetDrag';
 import { ModuleConfig } from '@/components/DashboardMetrics';
 import { loadPlanningToolsOrder } from '@/lib/dashboardLayout';
 
@@ -130,6 +131,20 @@ export default function VowMobileNav({
   }, []);
 
   const isBotanical = styleTheme === 'botanical-romance';
+  const drawerScrollRef = useRef<HTMLDivElement>(null);
+
+  const {
+    handleTouchStart: handleSheetTouchStart,
+    handleTouchMove: handleSheetTouchMove,
+    handleTouchEnd: handleSheetTouchEnd,
+    sheetTransformStyle,
+    backdropOpacityMultiplier,
+  } = useBottomSheetDrag({
+    isOpen: isMobileDrawerOpen,
+    onClose: onCloseDrawer,
+    scrollContainerRef: drawerScrollRef,
+    maxViewportWidth: 900,
+  });
 
   // Currency formatter for live budget previews
   const formatCurrency = (val: number | undefined, curr = 'USD'): string => {
@@ -571,7 +586,7 @@ export default function VowMobileNav({
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.55)',
+            backgroundColor: `rgba(15, 23, 42, ${(0.55 * backdropOpacityMultiplier).toFixed(3)})`,
             backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)',
             zIndex: 200,
@@ -583,7 +598,8 @@ export default function VowMobileNav({
           onClick={onCloseDrawer}
         >
           <div
-            className="mobile-bottom-sheet-content"
+            ref={drawerScrollRef}
+            className="mobile-bottom-sheet-content scroll-mask-y"
             style={{
               width: '100%',
               backgroundColor: 'var(--color-surface, #FFFFFF)',
@@ -599,11 +615,28 @@ export default function VowMobileNav({
               animation: 'slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
               overflowY: 'auto',
               boxSizing: 'border-box',
+              ...sheetTransformStyle,
             }}
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => handleSheetTouchStart(e, false)}
+            onTouchMove={handleSheetTouchMove}
+            onTouchEnd={handleSheetTouchEnd}
+            onTouchCancel={handleSheetTouchEnd}
           >
-            {/* Tactile Drag Handle Indicator */}
-            <div style={{ display: 'flex', justifyContent: 'center', padding: '0.15rem 0 0.35rem' }}>
+            {/* Tactile Drag Handle Indicator (swipe down to dismiss / rubber-band past top edge) */}
+            <div
+              onTouchStart={(e) => {
+                e.stopPropagation();
+                handleSheetTouchStart(e, true);
+              }}
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                padding: '0.35rem 0 0.45rem',
+                touchAction: 'none',
+                cursor: 'grab',
+              }}
+            >
               <div
                 style={{
                   width: '38px',
@@ -668,21 +701,18 @@ export default function VowMobileNav({
               </div>
               <button
                 type="button"
+                className="fitts-icon-btn"
                 onClick={onCloseDrawer}
                 style={{
-                  width: '32px',
-                  height: '32px',
                   borderRadius: '50%',
                   border: 'none',
                   backgroundColor: 'var(--color-bg-hover, #F1F5F9)',
                   color: 'var(--color-text, #0F172A)',
                   cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
                   flexShrink: 0,
                 }}
                 title="Close"
+                aria-label="Close menu"
               >
                 <X size={18} />
               </button>

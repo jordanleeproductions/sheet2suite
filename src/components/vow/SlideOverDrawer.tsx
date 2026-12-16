@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, ChevronUp, ChevronDown } from 'lucide-react';
+import { useBottomSheetDrag } from '@/hooks/useBottomSheetDrag';
 
 export interface SlideOverDrawerProps {
   isOpen: boolean;
@@ -39,6 +40,20 @@ export default function SlideOverDrawer({
   const handlePrev = onPrevious || onPrev;
   const canGoPrevious = hasPrevious !== undefined ? hasPrevious : Boolean(handlePrev);
   const canGoNext = hasNext !== undefined ? hasNext : Boolean(onNext);
+  const bodyScrollRef = useRef<HTMLDivElement>(null);
+
+  const {
+    handleTouchStart,
+    handleTouchMove,
+    handleTouchEnd,
+    sheetTransformStyle,
+    backdropOpacityMultiplier,
+  } = useBottomSheetDrag({
+    isOpen,
+    onClose,
+    scrollContainerRef: bodyScrollRef,
+    maxViewportWidth: 640,
+  });
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -61,7 +76,7 @@ export default function SlideOverDrawer({
         position: 'fixed',
         inset: 0,
         zIndex: 1000,
-        backgroundColor: 'rgba(15, 23, 42, 0.45)',
+        backgroundColor: `rgba(15, 23, 42, ${(0.45 * backdropOpacityMultiplier).toFixed(3)})`,
         backdropFilter: 'blur(4px)',
         WebkitBackdropFilter: 'blur(4px)',
         display: 'flex',
@@ -83,17 +98,26 @@ export default function SlideOverDrawer({
           flexDirection: 'column',
           boxSizing: 'border-box',
           overflow: 'hidden',
+          ...sheetTransformStyle,
         }}
         onClick={(e) => e.stopPropagation()}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
       >
-        {/* Mobile Drag Handle (Visible only on mobile <= 640px) */}
-        <div className="slide-over-drag-handle-bar">
+        {/* Mobile Drag Handle (Visible only on mobile <= 640px, swipe down to dismiss / rubber-band up) */}
+        <div
+          className="slide-over-drag-handle-bar"
+          onTouchStart={(e) => handleTouchStart(e, true)}
+          style={{ touchAction: 'none' }}
+        >
           <div className="slide-over-drag-handle" />
         </div>
 
         {/* Header */}
         <div
           className="slide-over-header"
+          onTouchStart={(e) => handleTouchStart(e, true)}
           style={{
             padding: '1rem 1.25rem',
             borderBottom: '1px solid var(--color-border, #E2E8F0)',
@@ -243,7 +267,9 @@ export default function SlideOverDrawer({
 
         {/* Scrollable Form Body */}
         <div
+          ref={bodyScrollRef}
           className="slide-over-body scroll-mask-y"
+          onTouchStart={(e) => handleTouchStart(e, false)}
           style={{
             flex: 1,
             overflowY: 'auto',

@@ -95,9 +95,11 @@ export default function AmbientSyncIndicator({
         cursor: status === 'error' && onRetry ? 'pointer' : 'default',
         userSelect: 'none',
         opacity: isVisible ? 1 : 0,
+        maxWidth: isVisible ? '220px' : '0px',
+        overflow: 'hidden',
         transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(-3px) scale(0.96)',
         pointerEvents: isVisible ? 'auto' : 'none',
-        transition: 'opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease',
+        transition: 'opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), max-width 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, padding 0.2s ease',
         boxShadow: 'none',
         whiteSpace: 'nowrap',
       }}

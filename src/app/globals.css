@@ -766,6 +766,24 @@ td,
   justify-content: center;
 }
 
+/* Smooth CSS Grid expand/collapse accordion (grows the same element instead of hard mount/unmount) */
+.s2v-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.s2v-accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.s2v-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 @media (max-width: 768px) {
   .fitts-icon-btn {
     min-width: 42px;

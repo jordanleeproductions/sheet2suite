@@ -43,24 +43,29 @@ export default function MobileFAB({
 
   return (
     <div className={`mobile-fab-container ${className}`}>
-      {/* Sub-actions Speed-Dial Menu (if provided, e.g. for Budget Ledger) */}
-      {hasSubActions && isOpen && (
+      {/* Sub-actions Speed-Dial Menu: expands smoothly from the same FAB anchor */}
+      {hasSubActions && (
         <>
           {/* Backdrop for closing speed dial */}
           <div
             className="mobile-fab-backdrop"
             onClick={() => setIsOpen(false)}
+            aria-hidden={!isOpen}
             style={{
               position: 'fixed',
               inset: 0,
               zIndex: 164,
               backgroundColor: 'rgba(0, 0, 0, 0.25)',
               backdropFilter: 'blur(2px)',
+              opacity: isOpen ? 1 : 0,
+              pointerEvents: isOpen ? 'auto' : 'none',
+              transition: 'opacity 0.2s ease',
             }}
           />
 
           <div
             className="mobile-fab-speed-dial"
+            aria-hidden={!isOpen}
             style={{
               position: 'fixed',
               bottom: `calc(${bottomOffset} + 68px)`,
@@ -70,10 +75,13 @@ export default function MobileFAB({
               flexDirection: 'column',
               gap: '0.75rem',
               alignItems: 'flex-end',
+              pointerEvents: isOpen ? 'auto' : 'none',
             }}
           >
             {subActions.map((sub, index) => {
               const SubIcon = sub.icon || Plus;
+              const reverseIndex = subActions.length - 1 - index;
+              const delayMs = isOpen ? reverseIndex * 35 : index * 20;
               return (
                 <div
                   key={index}
@@ -81,6 +89,10 @@ export default function MobileFAB({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.625rem',
+                    opacity: isOpen ? 1 : 0,
+                    transform: isOpen ? 'translateY(0) scale(1)' : `translateY(${16 + reverseIndex * 10}px) scale(0.86)`,
+                    transformOrigin: 'right bottom',
+                    transition: `opacity 0.18s ease ${delayMs}ms, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
                   }}
                   onClick={() => {
                     setIsOpen(false);
@@ -105,6 +117,7 @@ export default function MobileFAB({
                   </span>
                   <button
                     type="button"
+                    tabIndex={isOpen ? 0 : -1}
                     aria-label={sub.label}
                     title={sub.label}
                     style={{
@@ -137,6 +150,7 @@ export default function MobileFAB({
         onClick={handleMainClick}
         disabled={disabled}
         aria-label={label}
+        aria-expanded={hasSubActions ? isOpen : undefined}
         title={label}
         className="mobile-fab-btn"
         style={{
@@ -165,8 +179,8 @@ export default function MobileFAB({
           size={26}
           strokeWidth={2.5}
           style={{
-            transform: isOpen ? 'rotate(45deg)' : 'none',
-            transition: 'transform 0.2s ease',
+            transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
+            transition: 'transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1)',
           }}
         />
       </button>

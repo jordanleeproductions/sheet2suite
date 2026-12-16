@@ -320,72 +320,80 @@ export default function SupportPage() {
                   </div>
 
                   <div style={{ color: 'var(--color-muted)', display: 'flex', alignItems: 'center', paddingLeft: '0.5rem' }}>
-                    {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                    <ChevronDown
+                      size={20}
+                      style={{
+                        transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.24s cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
+                    />
                   </div>
                 </button>
 
-                {/* Accordion Body */}
-                {isExpanded && (
-                  <div style={styles.articleBody}>
-                    {article.content.map((paragraph, idx) => (
-                      <p key={idx} style={styles.articleParagraph}>
-                        {paragraph}
-                      </p>
-                    ))}
+                {/* Accordion Body: smooth CSS Grid expand in-place */}
+                <div className="s2v-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
+                  <div className="s2v-accordion-inner">
+                    <div style={styles.articleBody}>
+                      {article.content.map((paragraph, idx) => (
+                        <p key={idx} style={styles.articleParagraph}>
+                          {paragraph}
+                        </p>
+                      ))}
 
-                    {article.callout && (
-                      <div
-                        style={{
-                          ...styles.calloutCard,
-                          backgroundColor:
-                            article.callout.type === 'tip'
-                              ? '#fefce8'
-                              : article.callout.type === 'warning'
-                              ? '#fef2f2'
-                              : '#eff6ff',
-                          borderColor:
-                            article.callout.type === 'tip'
-                              ? '#fef08a'
-                              : article.callout.type === 'warning'
-                              ? '#fecaca'
-                              : '#bfdbfe',
-                        }}
-                      >
-                        {getCalloutIcon(article.callout.type)}
+                      {article.callout && (
                         <div
                           style={{
-                            fontSize: '0.825rem',
-                            lineHeight: 1.55,
-                            color:
+                            ...styles.calloutCard,
+                            backgroundColor:
                               article.callout.type === 'tip'
-                                ? '#854d0e'
+                                ? '#fefce8'
                                 : article.callout.type === 'warning'
-                                ? '#991b1b'
-                                : '#1e40af',
+                                ? '#fef2f2'
+                                : '#eff6ff',
+                            borderColor:
+                              article.callout.type === 'tip'
+                                ? '#fef08a'
+                                : article.callout.type === 'warning'
+                                ? '#fecaca'
+                                : '#bfdbfe',
                           }}
                         >
-                          {article.callout.text}
+                          {getCalloutIcon(article.callout.type)}
+                          <div
+                            style={{
+                              fontSize: '0.825rem',
+                              lineHeight: 1.55,
+                              color:
+                                article.callout.type === 'tip'
+                                  ? '#854d0e'
+                                  : article.callout.type === 'warning'
+                                  ? '#991b1b'
+                                  : '#1e40af',
+                            }}
+                          >
+                            {article.callout.text}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    <div style={styles.articleFooter}>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-muted)' }}>
-                        Anchor: #{article.slug}
-                      </span>
-                      <button
-                        onClick={() => {
-                          const url = `${window.location.origin}/support#${article.slug}`;
-                          navigator.clipboard.writeText(url);
-                        }}
-                        style={styles.copyLinkBtn}
-                      >
-                        <ExternalLink size={12} />
-                        <span>Copy Article Link</span>
-                      </button>
+                      <div style={styles.articleFooter}>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-muted)' }}>
+                          Anchor: #{article.slug}
+                        </span>
+                        <button
+                          onClick={() => {
+                            const url = `${window.location.origin}/support#${article.slug}`;
+                            navigator.clipboard.writeText(url);
+                          }}
+                          style={styles.copyLinkBtn}
+                        >
+                          <ExternalLink size={12} />
+                          <span>Copy Article Link</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })
