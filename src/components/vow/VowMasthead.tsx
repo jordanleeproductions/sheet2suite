@@ -43,7 +43,7 @@ export default function VowMasthead({
     >
       {/* 1. Main Masthead Title in Editorial Serif */}
       <h1
-        className="wedding-masthead-title"
+        className="wedding-masthead-title anim-mask-reveal"
         style={{
           fontFamily: 'var(--font-editorial-serif, serif)',
           fontSize: isMobile ? '1.65rem' : '2.35rem',

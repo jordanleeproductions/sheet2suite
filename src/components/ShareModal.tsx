@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { generateShareToken, ShareScope, ShareLinkRecord } from '@/lib/share/token';
+import MorphIcon from '@/components/MorphIcon';
 import { 
   Share2, 
   X, 
@@ -238,6 +239,7 @@ export default function ShareModal({
                     </button>
                     <button
                       type="button"
+                      className={partnerCopied ? 'anim-success-pulse' : undefined}
                       onClick={() => {
                         navigator.clipboard.writeText(partnerUrl);
                         setPartnerCopied(true);
@@ -258,7 +260,9 @@ export default function ShareModal({
                         transition: 'background-color 0.15s ease',
                       }}
                     >
-                      {partnerCopied ? <Check size={14} /> : <Copy size={14} />}
+                      <MorphIcon iconKey={partnerCopied ? 'copied' : 'copy'} size={14}>
+                        {partnerCopied ? <Check size={14} /> : <Copy size={14} />}
+                      </MorphIcon>
                       <span>{partnerCopied ? 'COPIED!' : 'COPY LINK'}</span>
                     </button>
                   </div>
@@ -477,13 +481,16 @@ export default function ShareModal({
               />
               <button
                 type="button"
+                className={copied ? 'anim-success-pulse' : undefined}
                 style={{
                   ...styles.copyBtn,
                   backgroundColor: copied ? 'var(--color-green)' : 'var(--color-primary)',
                 }}
                 onClick={handleCopy}
               >
-                {copied ? <Check size={16} /> : <Copy size={16} />}
+                <MorphIcon iconKey={copied ? 'copied' : 'copy'} size={16}>
+                  {copied ? <Check size={16} /> : <Copy size={16} />}
+                </MorphIcon>
                 {copied ? 'COPIED!' : 'COPY'}
               </button>
             </div>

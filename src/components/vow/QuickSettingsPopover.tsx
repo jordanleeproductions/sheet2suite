@@ -14,6 +14,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useSheet2Theme } from '@/lib/core/theme/ThemeProvider';
+import MorphIcon from '@/components/MorphIcon';
 
 export interface QuickSettingsPopoverProps {
   isOpen: boolean;
@@ -192,7 +193,8 @@ export default function QuickSettingsPopover({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '0.35rem',
-                  padding: '0.4rem 0.2rem',
+                  padding: '0.45rem 0.2rem',
+                  minHeight: '36px',
                   borderRadius: '6px',
                   border: 'none',
                   backgroundColor: isActive ? 'var(--color-surface, #FFFFFF)' : 'transparent',
@@ -205,7 +207,9 @@ export default function QuickSettingsPopover({
                   transition: 'all 0.12s ease',
                 }}
               >
-                <Icon size={13} />
+                <MorphIcon iconKey={isActive ? `${item.id}-active` : item.id} size={13}>
+                  <Icon size={13} />
+                </MorphIcon>
                 <span>{item.label}</span>
               </button>
             );

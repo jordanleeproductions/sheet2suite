@@ -98,3 +98,14 @@ Official vector brand marks live under `public/brand/` and are rendered via `<Br
 - **Wordmarks:** `sheet2suite-logo.svg` / `sheet2suite-white.svg` (`6:1`), `sheet2vow-logo.svg` / `sheet2vow-white.svg` (`16:3`), and `sheet2vault-logo.svg` / `sheet2vault-white.svg` (`6:1`).
 - **Automatic Surface Contrast:** `<BrandLogo surface="auto" />` follows `useSheet2Theme()` to select the white wordmark in dark mode and black wordmark in light mode. Always-dark containers (such as the Editorial and Botanical Romance desktop sidebars) pass `surface="dark"` explicitly.
 
+---
+
+## 9. Motion, Micro-Interactions & Ergonomics (`globals.css`, `MorphIcon.tsx`)
+
+- **Confirmation Pulse (`.anim-success-pulse`):** One-shot `480ms` emerald ring pulse confirming completed saves (`AmbientSyncIndicator`), success toasts (`ToastNotification`), and copied links (`ShareModal`, `VendorShareLinkManager`).
+- **Blur-Crossfade Icon Swaps (`<MorphIcon />` / `.anim-icon-blur-in`):** Pure-CSS `180ms` blur-crossfade wrapper preventing abrupt visual snaps across sync states, copy buttons, sidebar collapse toggle, theme toggles, and audio preview controls.
+- **Editorial Masks (`.scroll-mask-y`, `.scroll-mask-x`, `.anim-mask-reveal`):** CSS `mask-image` scroll-edge fades on scrollable overlays (`SlideOverDrawer`, `CommandPalette`) and subtle `clip-path` reveal on `VowMasthead`.
+- **Fitts's Law Icon Targets (`.fitts-icon-btn`):** Enforces minimum `36×36px` desktop / `42×42px` mobile touch hitboxes on dismiss and navigation icon controls (`ToastNotification`, `SlideOverDrawer`, `CommandPalette`).
+- **Reduced Motion Accessibility:** Global `@media (prefers-reduced-motion: reduce)` guard disables non-essential keyframes and shortens transitions automatically.
+
+

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ShareLinkRecord, generateShareToken } from '@/lib/share/token';
+import MorphIcon from '@/components/MorphIcon';
 import { 
   Share2, 
   Copy, 
@@ -322,6 +323,7 @@ export default function VendorShareLinkManager({
 
                 <button 
                   type="button" 
+                  className={copiedId === link.id ? 'anim-success-pulse' : undefined}
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.7rem',
@@ -335,10 +337,13 @@ export default function VendorShareLinkManager({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.25rem',
+                    transition: 'background-color 0.15s ease, color 0.15s ease',
                   }}
                   onClick={() => handleCopyLink(link)}
                 >
-                  {copiedId === link.id ? <Check size={13} /> : <Copy size={13} />}
+                  <MorphIcon iconKey={copiedId === link.id ? 'copied' : 'copy'} size={13}>
+                    {copiedId === link.id ? <Check size={13} /> : <Copy size={13} />}
+                  </MorphIcon>
                   {copiedId === link.id ? 'COPIED' : 'COPY'}
                 </button>
 

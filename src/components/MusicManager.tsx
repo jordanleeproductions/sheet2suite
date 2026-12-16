@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Song, SongListType, Vendor } from '@/lib/sheets/types';
+import MorphIcon from '@/components/MorphIcon';
 import { 
   Plus, 
   Edit2, 
@@ -644,13 +645,15 @@ export default function MusicManager({
         title={isPlaying ? "Pause 30s Sample" : hasPreview ? "Play 30s iTunes Preview" : "No sample link available"}
         disabled={isLoadingAudio !== null && isLoadingAudio !== item.songId}
       >
-        {isLoading ? (
-          <Loader2 size={compact ? 16 : 20} className="spin" />
-        ) : isPlaying ? (
-          <Pause size={compact ? 16 : 20} />
-        ) : (
-          <Play size={compact ? 16 : 20} style={{ marginLeft: '2px' }} />
-        )}
+        <MorphIcon iconKey={isLoading ? 'loading' : isPlaying ? 'playing' : 'idle'} size={compact ? 16 : 20}>
+          {isLoading ? (
+            <Loader2 size={compact ? 16 : 20} className="spin" />
+          ) : isPlaying ? (
+            <Pause size={compact ? 16 : 20} />
+          ) : (
+            <Play size={compact ? 16 : 20} style={{ marginLeft: '2px' }} />
+          )}
+        </MorphIcon>
       </button>
     );
   };

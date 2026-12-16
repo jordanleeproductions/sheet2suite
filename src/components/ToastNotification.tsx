@@ -186,6 +186,7 @@ function ToastItem({
       {/* Main Toast Content: Category Icon Badge + Message */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: 1 }}>
         <div
+          className={type === 'success' ? 'anim-success-pulse' : undefined}
           style={{
             width: '32px',
             height: '32px',
@@ -215,9 +216,10 @@ function ToastItem({
         </span>
       </div>
 
-      {/* Dismiss Button */}
+      {/* Dismiss Button (Fitts's Law ergonomic touch target) */}
       <button
         type="button"
+        className="fitts-icon-btn"
         onClick={handleDismiss}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -228,17 +230,13 @@ function ToastItem({
           color: 'var(--color-muted, #64748B)',
           cursor: 'pointer',
           padding: 0,
-          width: '24px',
-          height: '24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
           borderRadius: '50%',
           flexShrink: 0,
+          marginRight: '-0.25rem',
           transition: 'background-color 0.15s ease, color 0.15s ease',
         }}
       >
-        <X size={14} />
+        <X size={16} />
       </button>
 
       {/* Subtle Bottom Expiration Progress Indicator */}

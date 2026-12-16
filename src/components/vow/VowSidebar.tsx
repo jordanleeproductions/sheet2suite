@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import AppVersionBadge from '@/components/AppVersionBadge';
 import BrandLogo from '@/components/BrandLogo';
+import MorphIcon from '@/components/MorphIcon';
 import { loadPlanningToolsOrder } from '@/lib/dashboardLayout';
 
 export interface VowSidebarProps {
@@ -485,14 +486,14 @@ export default function VowSidebar({
             e.currentTarget.style.color = textSecondary;
           }}
         >
-          {isSidebarCollapsed ? (
-            <PanelLeftOpen size={14} style={{ color: textMuted, flexShrink: 0 }} />
-          ) : (
-            <>
+          <MorphIcon iconKey={isSidebarCollapsed ? 'collapsed' : 'expanded'} size={14}>
+            {isSidebarCollapsed ? (
+              <PanelLeftOpen size={14} style={{ color: textMuted, flexShrink: 0 }} />
+            ) : (
               <PanelLeftClose size={14} style={{ color: textMuted, flexShrink: 0 }} />
-              <span style={{ letterSpacing: '0.04em' }}>COLLAPSE</span>
-            </>
-          )}
+            )}
+          </MorphIcon>
+          {!isSidebarCollapsed && <span style={{ letterSpacing: '0.04em' }}>COLLAPSE</span>}
         </button>
 
         {/* App Version & Deployment Badge */}

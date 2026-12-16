@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.27.4',
+    product: 'suite',
+    title: 'Refined Micro-Interactions & Tactile Ergonomics',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Added subtle confirmation pulses for completed saves, notifications, and copied links, paired with smooth blur-crossfade icon transitions.',
+      'Improved touch target comfort on close and navigation controls, added soft scroll-edge masks on drawers and quick search, and added full reduced-motion accessibility support.',
+    ],
+    details: 'Elevates tactile responsiveness, visual polish, and accessibility across interactive controls and overlays.',
+  },
+  {
     version: 'v1.27.3',
     product: 'suite',
     title: 'Platform Security & Workspace Privacy Safeguards',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'internal',
@@ -636,11 +651,26 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.21.3',
+    product: 'vow',
+    title: 'Smoother Micro-Interactions & Touch Comfort',
+    date: 'Dec 15, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'enhancement',
+    audience: 'internal',
+    highlights: [
+      'Subtle confirmation pulses now accompany completed Google Sheets saves, copied share links, and success notifications.',
+      'Smooth icon transitions across sync, theme, sidebar, copy, and music preview buttons, plus larger tap targets and soft scroll masks inside drawers and quick search.',
+    ],
+    details: 'Brings calmer, more tactile feedback and improved mobile touch comfort throughout Sheet2Vow.',
+  },
+  {
     version: 'v1.21.2',
     product: 'vow',
     title: 'Workspace Privacy & Sharing Safeguards',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'enhancement',
     audience: 'internal',

@@ -665,7 +665,130 @@ td,
   transition: transform 0.12s ease;
 }
 .btn-pressable:active {
-transform: scale(0.97);
+  transform: scale(0.97);
+}
+
+/* One-shot emerald confirmation pulse for completed saves, copies, and milestones */
+@keyframes s2vSuccessPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.anim-success-pulse {
+  animation: s2vSuccessPulse 0.48s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* Blur-crossfade icon swap (used by MorphIcon) */
+@keyframes s2vIconBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+.anim-icon-blur-in {
+  animation: s2vIconBlurIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, filter, transform;
+}
+
+/* Editorial clip-path reveal for hero titles & mastheads */
+@keyframes s2vMaskReveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-mask-reveal {
+  animation: s2vMaskReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Pure-CSS scroll edge fade masks */
+.scroll-mask-y {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 14px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 14px),
+    transparent 100%
+  );
+}
+
+.scroll-mask-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+/* Ergonomic Fitts's Law icon target utility */
+.fitts-icon-btn {
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .fitts-icon-btn {
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+
+/* Respect user OS motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  .anim-success-pulse,
+  .anim-icon-blur-in,
+  .anim-mask-reveal,
+  .anim-spring-check {
+    animation: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 

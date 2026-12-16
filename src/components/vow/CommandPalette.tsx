@@ -489,17 +489,20 @@ export default function CommandPalette({
           {query ? (
             <button
               type="button"
+              className="fitts-icon-btn"
               onClick={() => {
                 setQuery('');
                 setSelectedIndex(0);
                 inputRef.current?.focus();
               }}
+              aria-label="Clear search"
               style={{
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
                 color: 'var(--color-muted, #94A3B8)',
-                padding: '2px',
+                borderRadius: '6px',
+                padding: '4px',
               }}
             >
               <X size={16} />
@@ -524,9 +527,10 @@ export default function CommandPalette({
         {/* Results List */}
         <div
           ref={listRef}
+          className="scroll-mask-y"
           style={{
             overflowY: 'auto',
-            padding: '0.5rem 0',
+            padding: '0.65rem 0',
             flex: 1,
           }}
         >

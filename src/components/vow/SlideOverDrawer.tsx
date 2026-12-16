@@ -175,6 +175,7 @@ export default function SlideOverDrawer({
               >
                 <button
                   type="button"
+                  className="fitts-icon-btn"
                   onClick={handlePrev}
                   disabled={!canGoPrevious}
                   title="Previous record (↑)"
@@ -184,18 +185,16 @@ export default function SlideOverDrawer({
                     padding: '0.4rem',
                     cursor: canGoPrevious ? 'pointer' : 'default',
                     color: canGoPrevious ? 'var(--color-text, #0F172A)' : 'var(--color-muted, #CBD5E1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
                     opacity: canGoPrevious ? 1 : 0.35,
                     transition: 'all 0.15s ease',
                   }}
                 >
-                  <ChevronUp size={15} />
+                  <ChevronUp size={16} />
                 </button>
-                <div style={{ width: '1px', height: '16px', backgroundColor: 'var(--color-border, #CBD5E1)' }} />
+                <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--color-border, #CBD5E1)' }} />
                 <button
                   type="button"
+                  className="fitts-icon-btn"
                   onClick={onNext}
                   disabled={!canGoNext}
                   title="Next record (↓)"
@@ -205,20 +204,18 @@ export default function SlideOverDrawer({
                     padding: '0.4rem',
                     cursor: canGoNext ? 'pointer' : 'default',
                     color: canGoNext ? 'var(--color-text, #0F172A)' : 'var(--color-muted, #CBD5E1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
                     opacity: canGoNext ? 1 : 0.35,
                     transition: 'all 0.15s ease',
                   }}
                 >
-                  <ChevronDown size={15} />
+                  <ChevronDown size={16} />
                 </button>
               </div>
             )}
 
             <button
               type="button"
+              className="fitts-icon-btn"
               onClick={onClose}
               title="Close inspector (ESC)"
               style={{
@@ -228,9 +225,6 @@ export default function SlideOverDrawer({
                 padding: '0.4rem',
                 cursor: 'pointer',
                 color: 'var(--color-muted, #64748B)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
                 transition: 'all 0.15s ease',
               }}
               onMouseEnter={(e) => {
@@ -249,7 +243,7 @@ export default function SlideOverDrawer({
 
         {/* Scrollable Form Body */}
         <div
-          className="slide-over-body"
+          className="slide-over-body scroll-mask-y"
           style={{
             flex: 1,
             overflowY: 'auto',

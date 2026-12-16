@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { RefreshCw, Check, AlertCircle } from 'lucide-react';
+import MorphIcon from '@/components/MorphIcon';
 
 export type SyncStatus = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -76,6 +77,7 @@ export default function AmbientSyncIndicator({
       aria-live="polite"
       title={tooltipText}
       onClick={status === 'error' && onRetry ? onRetry : undefined}
+      className={status === 'saved' ? 'anim-success-pulse' : undefined}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -106,7 +108,11 @@ export default function AmbientSyncIndicator({
           to { transform: rotate(360deg); }
         }
       `}</style>
-      {icon}
+      {icon && (
+        <MorphIcon iconKey={status} size={isMobile ? 12 : 13}>
+          {icon}
+        </MorphIcon>
+      )}
       <span>{label}</span>
     </div>
   );
