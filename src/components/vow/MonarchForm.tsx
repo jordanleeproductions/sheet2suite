@@ -57,7 +57,7 @@ export function DrawerSection({
                   fontWeight: 700,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
-                  color: 'var(--color-muted, #64748B)',
+                  color: 'var(--color-text, #0F172A)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.4rem',
@@ -71,7 +71,7 @@ export function DrawerSection({
               <span
                 style={{
                   fontSize: '0.72rem',
-                  color: 'var(--color-muted, #94A3B8)',
+                  color: 'var(--color-text-secondary, #475569)',
                   lineHeight: 1.3,
                 }}
               >
@@ -119,7 +119,7 @@ export function DrawerField({
         ...style,
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
         <label
           style={{
             fontFamily: 'var(--font-technical-mono, monospace)',
@@ -127,13 +127,13 @@ export function DrawerField({
             fontWeight: 700,
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
-            color: error ? 'var(--color-red, #EF4444)' : 'var(--color-muted, #64748B)',
+            color: error ? 'var(--color-red, #EF4444)' : 'var(--color-text-secondary, #334155)',
           }}
         >
           {label} {required && <span style={{ color: 'var(--color-red, #EF4444)' }}>*</span>}
         </label>
         {hint && (
-          <span style={{ fontSize: '0.62rem', fontFamily: 'var(--font-technical-mono, monospace)', color: 'var(--color-muted, #94A3B8)' }}>
+          <span style={{ fontSize: '0.62rem', fontFamily: 'var(--font-technical-mono, monospace)', color: 'var(--color-muted, #64748B)' }}>
             {hint}
           </span>
         )}

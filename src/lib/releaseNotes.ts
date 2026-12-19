@@ -15,11 +15,25 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.28.2',
+    product: 'suite',
+    title: 'Clearer Drawer Headers & Form Readability',
+    date: 'Dec 19, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'fix',
+    highlights: [
+      'Darkened section headers, descriptions, and field labels across slide-over editing drawers for stronger readability and contrast.',
+      'Improved spacing and wrapping between field labels and helper hints so long prompts stay crisp and legible.',
+    ],
+    details: 'Enhances visual clarity and contrast when editing gifts, thank-you notes, and other records in slide-over drawers across all themes.',
+  },
+  {
     version: 'v1.28.1',
     product: 'suite',
     title: 'Desktop Light & Dark Mode Toggle Sync Fix',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'fix',
     audience: 'internal',
@@ -698,11 +712,25 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.22.2',
+    product: 'vow',
+    title: 'Clearer Drawer Headers & Form Readability',
+    date: 'Dec 19, 2026',
+    badge: 'Latest',
+    badgeColor: '#059669',
+    category: 'fix',
+    highlights: [
+      'Darkened section headers, descriptions, and field labels inside the Gift & Thank You editing drawer (and other slide-over editors) for stronger contrast.',
+      'Improved spacing and wrapping between field labels and helper hints so long labels stay clean and legible.',
+    ],
+    details: 'Enhances readability and contrast when logging or editing gifts, thank-you notes, and planning records.',
+  },
+  {
     version: 'v1.22.1',
     product: 'vow',
     title: 'Desktop Light & Dark Mode Toggle Fix',
     date: 'Dec 15, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'fix',
     audience: 'internal',

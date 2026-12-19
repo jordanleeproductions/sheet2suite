@@ -171,7 +171,7 @@ export default function SlideOverDrawer({
                 style={{
                   fontFamily: 'var(--font-technical-mono, monospace)',
                   fontSize: '0.68rem',
-                  color: 'var(--color-muted, #64748B)',
+                  color: 'var(--color-text-secondary, #475569)',
                   display: 'block',
                   marginTop: '0.15rem',
                   whiteSpace: 'nowrap',
