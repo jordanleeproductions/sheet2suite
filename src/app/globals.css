@@ -396,15 +396,126 @@ input[placeholder*="Spreadsheet ID"] {
 }
 
 /* Inset inputs, selects, and textareas */
-:root:not([data-style]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+:root:not([data-style]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.page-search-input),
 :root:not([data-style]) select,
-[data-style='soft-ceramic'] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+[data-style='soft-ceramic'] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.page-search-input),
 [data-style='soft-ceramic'] select {
   background-color: var(--color-input-bg, #EAE8E3);
   border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05));
   border-radius: 9999px;
   box-shadow: var(--neu-shadow-inset-sm);
   transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+:root:not([data-style]) select,
+[data-style='soft-ceramic'] select {
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+
+/* Unified PageSearchInput layout (all themes) + Soft Ceramic recessed pill */
+.page-search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 380px;
+  min-height: 38px;
+  padding: 0 0.75rem;
+  background-color: var(--color-input-bg, #FFFFFF);
+  border: 1px solid var(--color-border, #CBD5E1);
+  border-radius: var(--border-radius-sm, 6px);
+  box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.page-search-container.page-search-sm {
+  min-height: 34px;
+  padding: 0 0.65rem;
+}
+
+.page-search-container.page-search-lg {
+  min-height: 44px;
+  padding: 0 0.9rem;
+}
+
+.page-search-container:focus-within {
+  border-color: var(--color-accent, var(--color-primary, #0F172A));
+}
+
+.page-search-icon {
+  color: var(--color-muted, #64748B);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.page-search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--color-text, #0F172A);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  padding: 0.45rem 0 !important;
+  border-radius: 0 !important;
+}
+
+.page-search-input::placeholder {
+  color: var(--color-muted, #94A3B8);
+}
+
+.page-search-result-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-muted, #64748B);
+  background-color: var(--color-bg-subtle, rgba(0, 0, 0, 0.04));
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.page-search-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: var(--color-muted, #64748B);
+  border-radius: 9999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.page-search-clear-btn:hover {
+  background-color: var(--color-bg-hover, rgba(0, 0, 0, 0.06));
+  color: var(--color-text, #0F172A);
+}
+
+:root:not([data-style]) .page-search-container,
+[data-style='soft-ceramic'] .page-search-container {
+  background-color: var(--color-input-bg, #EAE8E3);
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.06));
+  border-radius: 9999px !important;
+  box-shadow: var(--neu-shadow-inset-sm);
+  padding: 0 0.95rem;
+  min-height: 40px;
+}
+
+:root:not([data-style]) .page-search-container:focus-within,
+[data-style='soft-ceramic'] .page-search-container:focus-within {
+  outline: 2px solid var(--color-accent, #E05A47);
+  outline-offset: 1px;
 }
 
 :root:not([data-style]) textarea,

@@ -44,6 +44,7 @@ Sheet2Suite employs a three-font typographic architecture:
 Themes are declared via root HTML attributes `data-style` and `data-theme` and defined in `src/app/theme.css` and `src/lib/themePresets.ts`:
 
 ### 4.0 Soft Ceramic (`data-style="soft-ceramic"` — Default Suite, Admin & Vow Theme)
+- **Typography:** Uses geometric sans (`Montserrat`, `--font-montserrat-google`) for display titles and section headers to match the Sheet2Vow wordmark, paired with `Inter` UI copy and `JetBrains Mono` tabular figures.
 - **Palette & Surfaces:** Warm monochromatic matte stone canvas (`#F0EFEA` to `#EAE8E3` in light mode; warm matte charcoal `#1E1D1B` to `#22201E` in dark mode) with deep charcoal primary ink (`#1C1C1E`), muted warm gray secondary labels (`#7A7874`), and restrained warm terracotta/coral (`#E05A47` / `#F0715E`) strictly for active states, progress bars, and focus rings.
 - **Tactile Depth & Radii:** Eliminates hard 1px borders on primary cards and controls in favor of diffused dual-shadows (`--neu-shadow-raised`, `--neu-shadow-raised-sm`, `--neu-shadow-inset`, `--neu-shadow-inset-sm`) paired with generous radii (`18px–24px` cards, `9999px` pill inputs/toggles/buttons) and whisper-thin WCAG edges (`--color-card-border`).
 - **Desktop Sidebar:** Monochromatic warm stone surface (`#EAE8E3` in light mode, `#191816` in dark mode) with inset pill search trigger and extruded terracotta-accented active navigation pills.

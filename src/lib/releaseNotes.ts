@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.29.3',
+    product: 'suite',
+    title: 'Polished Soft Ceramic Search Bars & Logo-Matched Headers',
+    date: 'Dec 21, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'fix',
+    audience: 'public',
+    highlights: [
+      'Recessed Pill Search Bars: Fixed search bar alignment so the magnifying glass icon, text input, result count, and clear button sit cleanly inside a single recessed Soft Ceramic pill with a warm terracotta focus ring.',
+      'Logo-Matched Header Typography: Updated Soft Ceramic headings and section titles to a crisp geometric sans-serif that harmonizes directly with the Sheet2Vow logo.',
+    ],
+    details: 'Refines search input ergonomics across all planning modules and unifies Soft Ceramic display typography with the brand wordmark.',
+  },
+  {
     version: 'v1.29.2',
     product: 'suite',
     title: 'Consistent Rounded Corners Across All Soft Ceramic Cards',
     date: 'Dec 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'fix',
     audience: 'public',

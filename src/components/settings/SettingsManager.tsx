@@ -895,7 +895,7 @@ export default function SettingsManager({
                       desc: 'Tactile warm stone surfaces, soft ceramic depth & terracotta accents.',
                       swatchBg: '#F0EFEA',
                       swatchAccent: '#E05A47',
-                      sampleFont: 'serif',
+                      sampleFont: 'sans',
                       sampleText: 'Aa',
                     },
                     {
