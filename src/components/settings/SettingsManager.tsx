@@ -49,7 +49,7 @@ export interface SettingsManagerProps {
   driveFolder: string;
   enabledModules: ModuleConfig;
   isMockMode: boolean;
-  styleTheme: 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
+  styleTheme: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
   theme: 'light' | 'dark';
   themePreference?: 'light' | 'dark' | 'system';
   primaryColor?: string;
@@ -60,7 +60,7 @@ export interface SettingsManagerProps {
   isMobile?: boolean;
   onUpdateWeddingDetails: (name: string, date: string, location?: string, budget?: number) => Promise<void>;
   onToggleModule: (moduleKey: keyof ModuleConfig) => void;
-  onUpdateStyleTheme: (style: 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => void;
+  onUpdateStyleTheme: (style: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => void;
   onUpdateTheme: (theme: 'light' | 'dark') => void;
   onSelectThemePreference?: (pref: 'light' | 'dark' | 'system') => void;
   onUpdatePrimaryColor?: (color: string) => void;
@@ -645,6 +645,7 @@ export default function SettingsManager({
   const activeRemindersCount = [notifyToasts, notifyRsvp, notifyBudget, notifyMilestones].filter(Boolean).length;
   const activeLinkCount = (coPlannersList.length || 0) + (spreadsheetId ? 3 : 1);
   const styleLabels: Record<string, string> = {
+    'soft-ceramic': 'Soft Ceramic',
     editorial: 'Editorial',
     'botanical-romance': 'Botanical',
     'midnight-tuxedo': 'Formal',
@@ -888,6 +889,15 @@ export default function SettingsManager({
                 <label style={styles.fieldLabel}>Display style</label>
                 <div style={styles.styleCardGrid}>
                   {[
+                    {
+                      id: 'soft-ceramic',
+                      name: 'Soft Ceramic',
+                      desc: 'Tactile warm stone surfaces, soft ceramic depth & terracotta accents.',
+                      swatchBg: '#F0EFEA',
+                      swatchAccent: '#E05A47',
+                      sampleFont: 'serif',
+                      sampleText: 'Aa',
+                    },
                     {
                       id: 'editorial',
                       name: 'Editorial',

@@ -155,56 +155,56 @@ input[placeholder*="Spreadsheet ID"] {
 }
 
 /* ========================================================
-   Editorial Utility Borders & Radii Rules
+   Editorial Utility Borders & Radii Rules (Scoped strictly to Editorial theme)
    ======================================================== */
 
-/* Standard border radius across cards, containers, inputs, and buttons restricted to 2pxâ€“4px */
-button,
-input,
-select,
-textarea,
-article,
-section,
-table,
-th,
-td,
-.rounded,
-.rounded-sm,
-.rounded-md,
-.rounded-lg,
-.rounded-xl,
-.rounded-2xl,
-.rounded-3xl,
-.rounded-full,
-[class*="card"],
-[class*="Card"],
-[class*="panel"],
-[class*="Panel"],
-[class*="box"],
-[class*="Box"],
-[class*="badge"],
-[class*="Badge"],
-[class*="chip"],
-[class*="Chip"],
-[class*="tag"],
-[class*="Tag"],
-[class*="pill"],
-[class*="Pill"],
-[class*="modal"],
-[class*="Modal"],
-[class*="rounded-sm"],
-[class*="rounded-md"],
-[class*="rounded-lg"],
-[class*="rounded-xl"],
-[class*="rounded-2xl"],
-[class*="rounded-3xl"],
-[class*="rounded-full"]:not(.avatar-circle):not(.rounded-circle) {
+/* Standard border radius across cards, containers, inputs, and buttons restricted to 2px–4px in Editorial */
+[data-style='editorial'] button,
+[data-style='editorial'] input,
+[data-style='editorial'] select,
+[data-style='editorial'] textarea,
+[data-style='editorial'] article,
+[data-style='editorial'] section,
+[data-style='editorial'] table,
+[data-style='editorial'] th,
+[data-style='editorial'] td,
+[data-style='editorial'] .rounded,
+[data-style='editorial'] .rounded-sm,
+[data-style='editorial'] .rounded-md,
+[data-style='editorial'] .rounded-lg,
+[data-style='editorial'] .rounded-xl,
+[data-style='editorial'] .rounded-2xl,
+[data-style='editorial'] .rounded-3xl,
+[data-style='editorial'] .rounded-full,
+[data-style='editorial'] [class*="card"],
+[data-style='editorial'] [class*="Card"],
+[data-style='editorial'] [class*="panel"],
+[data-style='editorial'] [class*="Panel"],
+[data-style='editorial'] [class*="box"],
+[data-style='editorial'] [class*="Box"],
+[data-style='editorial'] [class*="badge"],
+[data-style='editorial'] [class*="Badge"],
+[data-style='editorial'] [class*="chip"],
+[data-style='editorial'] [class*="Chip"],
+[data-style='editorial'] [class*="tag"],
+[data-style='editorial'] [class*="Tag"],
+[data-style='editorial'] [class*="pill"],
+[data-style='editorial'] [class*="Pill"],
+[data-style='editorial'] [class*="modal"],
+[data-style='editorial'] [class*="Modal"],
+[data-style='editorial'] [class*="rounded-sm"],
+[data-style='editorial'] [class*="rounded-md"],
+[data-style='editorial'] [class*="rounded-lg"],
+[data-style='editorial'] [class*="rounded-xl"],
+[data-style='editorial'] [class*="rounded-2xl"],
+[data-style='editorial'] [class*="rounded-3xl"],
+[data-style='editorial'] [class*="rounded-full"]:not(.avatar-circle):not(.rounded-circle) {
   border-radius: var(--border-radius-md, 3px) !important;
 }
 
-.rounded-xs,
-.rounded-sm,
-[class*="rounded-sm"] {
+[data-style='editorial'] .rounded-xs,
+[data-style='editorial'] .rounded-sm,
+[data-style='editorial'] [class*="rounded-sm"] {
   border-radius: var(--border-radius-sm, 2px) !important;
 }
 
@@ -215,35 +215,186 @@ td,
   border-radius: 9999px !important;
 }
 
-/* Drop Shadows Elimination: Replace drop shadows with crisp hairline 1px borders */
-.shadow-none,
-.shadow-2xs,
-.shadow-xs,
-.shadow-sm,
-.shadow,
-.shadow-md,
-.shadow-lg,
-.shadow-xl,
-.shadow-2xl,
-[class*="shadow-sm"],
-[class*="shadow-md"],
-[class*="shadow-lg"],
-[class*="shadow-xl"],
-[class*="shadow-2xl"] {
+/* Drop Shadows Elimination: Editorial uses crisp hairline 1px borders */
+[data-style='editorial'] .shadow-none,
+[data-style='editorial'] .shadow-2xs,
+[data-style='editorial'] .shadow-xs,
+[data-style='editorial'] .shadow-sm,
+[data-style='editorial'] .shadow,
+[data-style='editorial'] .shadow-md,
+[data-style='editorial'] .shadow-lg,
+[data-style='editorial'] .shadow-xl,
+[data-style='editorial'] .shadow-2xl,
+[data-style='editorial'] [class*="shadow-sm"],
+[data-style='editorial'] [class*="shadow-md"],
+[data-style='editorial'] [class*="shadow-lg"],
+[data-style='editorial'] [class*="shadow-xl"],
+[data-style='editorial'] [class*="shadow-2xl"] {
   box-shadow: none !important;
 }
 
-/* Hairline 1px border standard across cards and panels */
-.hairline-card,
-.editorial-card,
-[class*="card"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]),
-[class*="Card"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]),
-[class*="panel"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]),
-[class*="Panel"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]) {
+/* Hairline 1px border standard across cards and panels in Editorial */
+[data-style='editorial'] .hairline-card,
+[data-style='editorial'] .editorial-card,
+[data-style='editorial'] [class*="card"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]),
+[data-style='editorial'] [class*="Card"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]),
+[data-style='editorial'] [class*="panel"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]),
+[data-style='editorial'] [class*="Panel"]:not([style*="border: none"]):not([style*="border:none"]):not([class*="no-border"]) {
   border-width: 1px;
   border-style: solid;
   border-color: var(--color-border, #E2E8F0);
   box-shadow: none !important;
+}
+
+/* ========================================================
+   Soft Ceramic (Warm Neumorphic) Surface Engine
+   ======================================================== */
+:root:not([data-style]) .s2s-card,
+:root:not([data-style]) .s2v-page-header-card,
+:root:not([data-style]) .s2v-page-metric-strip,
+:root:not([data-style]) .financial-allocation-strip,
+:root:not([data-style]) .hub-hero-section,
+:root:not([data-style]) .hub-master-pass-banner,
+:root:not([data-style]) .hub-sovereignty-section,
+:root:not([data-style]) .activation-content-card,
+[data-style='soft-ceramic'] .s2s-card,
+[data-style='soft-ceramic'] .s2v-page-header-card,
+[data-style='soft-ceramic'] .s2v-page-metric-strip,
+[data-style='soft-ceramic'] .financial-allocation-strip,
+[data-style='soft-ceramic'] .hub-hero-section,
+[data-style='soft-ceramic'] .hub-master-pass-banner,
+[data-style='soft-ceramic'] .hub-sovereignty-section,
+[data-style='soft-ceramic'] .activation-content-card {
+  background-color: var(--color-surface, #F0EFEA) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.045)) !important;
+  border-radius: var(--border-radius-lg, 24px) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+}
+
+/* Raised ceramic buttons & pills */
+:root:not([data-style]) .s2s-btn-primary,
+:root:not([data-style]) .hub-primary-cta,
+:root:not([data-style]) .hub-master-pass-btn,
+[data-style='soft-ceramic'] .s2s-btn-primary,
+[data-style='soft-ceramic'] .hub-primary-cta,
+[data-style='soft-ceramic'] .hub-master-pass-btn {
+  background-color: var(--color-accent, #E05A47) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  box-shadow: var(--neu-shadow-raised-sm) !important;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), filter 0.16s ease !important;
+}
+
+:root:not([data-style]) .s2s-btn-primary:hover,
+:root:not([data-style]) .hub-primary-cta:hover,
+:root:not([data-style]) .hub-master-pass-btn:hover,
+[data-style='soft-ceramic'] .s2s-btn-primary:hover,
+[data-style='soft-ceramic'] .hub-primary-cta:hover,
+[data-style='soft-ceramic'] .hub-master-pass-btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+:root:not([data-style]) .hub-secondary-cta,
+:root:not([data-style]) .hub-action-btn,
+[data-style='soft-ceramic'] .hub-secondary-cta,
+[data-style='soft-ceramic'] .hub-action-btn {
+  background-color: var(--color-surface, #F0EFEA) !important;
+  color: var(--color-primary, #1C1C1E) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+  border-radius: 9999px !important;
+  box-shadow: var(--neu-shadow-raised-sm) !important;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+:root:not([data-style]) .hub-secondary-cta:active,
+:root:not([data-style]) .hub-action-btn:active,
+[data-style='soft-ceramic'] .hub-secondary-cta:active,
+[data-style='soft-ceramic'] .hub-action-btn:active {
+  box-shadow: var(--neu-shadow-inset-sm) !important;
+  transform: translateY(0);
+}
+
+/* Inset inputs, selects, and textareas */
+:root:not([data-style]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+:root:not([data-style]) select,
+[data-style='soft-ceramic'] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+[data-style='soft-ceramic'] select {
+  background-color: var(--color-input-bg, #EAE8E3);
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05));
+  border-radius: 9999px;
+  box-shadow: var(--neu-shadow-inset-sm);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+:root:not([data-style]) textarea,
+[data-style='soft-ceramic'] textarea {
+  background-color: var(--color-input-bg, #EAE8E3);
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05));
+  border-radius: var(--border-radius-md, 18px);
+  box-shadow: var(--neu-shadow-inset-sm);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+:root:not([data-style]) input:focus-visible,
+:root:not([data-style]) select:focus-visible,
+:root:not([data-style]) textarea:focus-visible,
+:root:not([data-style]) button:focus-visible,
+[data-style='soft-ceramic'] input:focus-visible,
+[data-style='soft-ceramic'] select:focus-visible,
+[data-style='soft-ceramic'] textarea:focus-visible,
+[data-style='soft-ceramic'] button:focus-visible {
+  outline: 2px solid var(--color-accent, #E05A47);
+  outline-offset: 2px;
+}
+
+/* Soft Ceramic metric cards & active indicator */
+[data-style='soft-ceramic'] .s2v-metric-card,
+:root:not([data-style]) .s2v-metric-card {
+  border-radius: var(--border-radius-sm, 12px);
+  padding: 0.45rem 0.6rem;
+}
+
+[data-style='soft-ceramic'] .s2v-metric-card.is-active,
+:root:not([data-style]) .s2v-metric-card.is-active {
+  background-color: var(--color-bg-pane, #EAE8E3);
+  box-shadow: var(--neu-shadow-inset-sm);
+  outline: 2px solid var(--color-accent, #E05A47);
+}
+
+/* Soft Ceramic extruded circular icon buttons */
+[data-style='soft-ceramic'] .fitts-icon-btn,
+:root:not([data-style]) .fitts-icon-btn {
+  border-radius: 9999px;
+}
+
+/* Soft Ceramic explicit surface utility helpers */
+.neu-raised {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border, transparent);
+  border-radius: var(--border-radius-lg, 24px);
+  box-shadow: var(--neu-shadow-raised);
+}
+
+.neu-raised-sm {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border, transparent);
+  border-radius: var(--border-radius-md, 18px);
+  box-shadow: var(--neu-shadow-raised-sm);
+}
+
+.neu-inset {
+  background-color: var(--color-bg-pane);
+  border: 1px solid var(--color-card-border, transparent);
+  border-radius: var(--border-radius-full, 9999px);
+  box-shadow: var(--neu-shadow-inset-sm);
+}
+
+/* Soft Ceramic Hub Header border soften */
+:root:not([data-style]) .hub-header,
+[data-style='soft-ceramic'] .hub-header {
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* ========================================================

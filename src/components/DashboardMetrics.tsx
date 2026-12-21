@@ -88,7 +88,7 @@ export default function DashboardMetrics({
   onDismissWelcomeGuide,
   weddingName = 'Our Wedding',
   spreadsheetId,
-  styleTheme = 'editorial',
+  styleTheme = 'soft-ceramic',
   colorTheme = 'light',
   showTopNav = false,
   onSelectStyleTheme,
@@ -176,6 +176,23 @@ export default function DashboardMetrics({
   // Distinct theme styling for Planning Progress card/bar in Editorial & Botanical Romance themes
   const planningStatusStyles = useMemo(() => {
     const isDark = colorTheme === 'dark';
+
+    if (styleTheme === 'soft-ceramic') {
+      return {
+        bg: 'var(--color-surface, #F0EFEA)',
+        border: '1px solid var(--color-card-border, rgba(28, 28, 30, 0.045))',
+        borderLeft: '1px solid var(--color-card-border, rgba(28, 28, 30, 0.045))',
+        labelBg: isDark ? 'rgba(240, 113, 94, 0.16)' : 'rgba(224, 90, 71, 0.11)',
+        labelBorder: 'none',
+        labelColor: isDark ? '#F0715E' : '#E05A47',
+        textColor: 'var(--color-primary, #1C1C1E)',
+        mutedColor: 'var(--color-muted, #7A7874)',
+        dotColor: hasExceptions ? (isDark ? '#F0715E' : '#E05A47') : (isDark ? '#58B88C' : '#2F7D5B'),
+        progressBarTrack: 'var(--color-bg-pane, #EAE8E3)',
+        progressBarFill: isDark ? '#F0715E' : '#E05A47',
+        accentColor: isDark ? '#F0715E' : '#E05A47',
+      };
+    }
 
     if (styleTheme === 'botanical-romance') {
       return {
@@ -1144,10 +1161,12 @@ export default function DashboardMetrics({
           backgroundColor: planningStatusStyles.bg,
           border: planningStatusStyles.border,
           borderLeft: planningStatusStyles.borderLeft,
-          borderRadius: styleTheme === 'botanical-romance' ? '6px' : (styleTheme === 'editorial' ? '3px' : '2px'),
-          boxShadow: styleTheme === 'editorial'
-            ? '0 1px 4px rgba(79, 70, 229, 0.06)'
-            : (styleTheme === 'botanical-romance' ? '0 1px 4px rgba(27, 67, 50, 0.06)' : 'none'),
+          borderRadius: styleTheme === 'soft-ceramic' ? '22px' : (styleTheme === 'botanical-romance' ? '6px' : (styleTheme === 'editorial' ? '3px' : '2px')),
+          boxShadow: styleTheme === 'soft-ceramic'
+            ? 'var(--neu-shadow-raised)'
+            : styleTheme === 'editorial'
+              ? '0 1px 4px rgba(79, 70, 229, 0.06)'
+              : (styleTheme === 'botanical-romance' ? '0 1px 4px rgba(27, 67, 50, 0.06)' : 'none'),
           boxSizing: 'border-box',
           width: '100%',
         }}

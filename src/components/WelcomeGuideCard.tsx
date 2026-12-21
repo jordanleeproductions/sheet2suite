@@ -50,6 +50,7 @@ const STYLE_OPTIONS: Array<{
   swatchA: string;
   swatchB: string;
 }> = [
+  { id: 'soft-ceramic', label: 'Soft Ceramic', swatchA: '#F0EFEA', swatchB: '#E05A47' },
   { id: 'editorial', label: 'Editorial', swatchA: '#0F172A', swatchB: '#D4AF37' },
   { id: 'botanical-romance', label: 'Botanical', swatchA: '#2D5A43', swatchB: '#D4A373' },
   { id: 'midnight-tuxedo', label: 'Formal', swatchA: '#111111', swatchB: '#ECC94B' },

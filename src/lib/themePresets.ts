@@ -4,10 +4,24 @@ export interface ColorPreset {
   desc: string;
 }
 
-export type StyleTheme = 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
+export type StyleTheme = 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
 export type ColorMode = 'light' | 'dark';
 
 export const COLOR_PRESETS: Record<StyleTheme, Record<ColorMode, ColorPreset[]>> = {
+  'soft-ceramic': {
+    light: [
+      { name: 'Deep Charcoal', hex: '#1C1C1E', desc: 'Tactile Warm Ceramic Ink & Terracotta Accent' },
+      { name: 'Warm Terracotta', hex: '#E05A47', desc: 'Sun-Baked Clay & Coral Accent' },
+      { name: 'Ceramic Sage', hex: '#2F7D5B', desc: 'Muted Botanical Ceramic Green' },
+      { name: 'Warm Ochre', hex: '#B47B2B', desc: 'Restrained Golden Clay' },
+    ],
+    dark: [
+      { name: 'Ceramic Ivory', hex: '#F2F0EB', desc: 'Warm Matte Charcoal & Ivory Ink' },
+      { name: 'Luminous Coral', hex: '#F0715E', desc: 'Warm Terracotta Dark Accent' },
+      { name: 'Sage Mist', hex: '#58B88C', desc: 'Soft Luminous Ceramic Sage' },
+      { name: 'Warm Gold', hex: '#E0B25A', desc: 'Muted Matte Ochre' },
+    ],
+  },
   editorial: {
     light: [
       { name: 'Deep Slate Ink', hex: '#0F172A', desc: 'High-Contrast Editorial Slate' },
@@ -50,5 +64,5 @@ export const COLOR_PRESETS: Record<StyleTheme, Record<ColorMode, ColorPreset[]>>
 };
 
 export function getColorPresets(style: StyleTheme, mode: ColorMode): ColorPreset[] {
-  return COLOR_PRESETS[style]?.[mode] || COLOR_PRESETS.editorial.light;
+  return COLOR_PRESETS[style]?.[mode] || COLOR_PRESETS['soft-ceramic'].light;
 }

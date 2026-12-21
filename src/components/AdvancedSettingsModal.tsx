@@ -47,7 +47,7 @@ interface AdvancedSettingsModalProps {
   driveFolder: string;
   enabledModules: ModuleConfig;
   isMockMode: boolean;
-  styleTheme: 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
+  styleTheme: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
   theme: 'light' | 'dark';
   primaryColor?: string;
   timeFormat: '12h' | '24h';
@@ -55,7 +55,7 @@ interface AdvancedSettingsModalProps {
   showTopNav?: boolean;
   onUpdateWeddingDetails: (name: string, date: string, location?: string, budget?: number) => Promise<void>;
   onToggleModule: (moduleKey: keyof ModuleConfig) => void;
-  onUpdateStyleTheme: (style: 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => void;
+  onUpdateStyleTheme: (style: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => void;
   onUpdateTheme: (theme: 'light' | 'dark') => void;
   onUpdatePrimaryColor?: (color: string) => void;
   onUpdateTimeFormat: (format: '12h' | '24h') => void;
@@ -357,6 +357,25 @@ export default function AdvancedSettingsModal({
                 <div style={styles.formGroup}>
                   <label style={styles.label}>THEME</label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
+                    <button
+                      type="button"
+                      onClick={() => onUpdateStyleTheme('soft-ceramic')}
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.75rem',
+                        padding: '0.75rem',
+                        border: styleTheme === 'soft-ceramic' ? '2px solid var(--color-accent, var(--color-primary))' : '1px solid var(--color-border)',
+                        backgroundColor: styleTheme === 'soft-ceramic' ? 'var(--color-bg)' : 'transparent',
+                        color: 'var(--color-text)',
+                        borderRadius: 'var(--border-radius-sm)',
+                        cursor: 'pointer',
+                        textAlign: 'left'
+                      }}
+                    >
+                      <div style={{ fontWeight: 700, marginBottom: '0.2rem' }}>SOFT CERAMIC</div>
+                      <span style={{ fontSize: '0.65rem', color: 'var(--color-muted)', fontWeight: 400 }}>Tactile warm stone surfaces & soft depth</span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => onUpdateStyleTheme('editorial')}

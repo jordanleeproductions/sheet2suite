@@ -524,12 +524,12 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     setTheme: setContextTheme,
     setPrimaryColor: setContextPrimaryColor,
   } = useSheet2Theme();
-  const [styleTheme, setStyleTheme] = useState<'editorial' | 'botanical-romance' | 'midnight-tuxedo'>('editorial');
+  const [styleTheme, setStyleTheme] = useState<'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo'>('soft-ceramic');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [themePreference, setThemePreference] = useState<'light' | 'dark' | 'system'>('light');
   const [primaryColor, setPrimaryColor] = useState<string>('');
 
-  const handleStyleThemeChange = (newStyle: 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => {
+  const handleStyleThemeChange = (newStyle: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => {
     setStyleTheme(newStyle);
     setContextStyleTheme(newStyle);
     const presets = getColorPresets(newStyle, theme);
@@ -1118,7 +1118,7 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     if (savedDate) setWeddingDate(savedDate);
     if (savedLocation) setLocationDetails(savedLocation);
     if (savedBudget && !isNaN(Number(savedBudget))) setBudgetThreshold(Number(savedBudget));
-    const activeStyle = (savedStyleTheme === 'botanical-romance' || savedStyleTheme === 'midnight-tuxedo') ? savedStyleTheme : 'editorial';
+    const activeStyle = (savedStyleTheme === 'soft-ceramic' || savedStyleTheme === 'editorial' || savedStyleTheme === 'botanical-romance' || savedStyleTheme === 'midnight-tuxedo') ? savedStyleTheme : 'soft-ceramic';
     const resolvedThemePref: 'light' | 'dark' | 'system' =
       savedThemePref === 'system' || savedThemePref === 'light' || savedThemePref === 'dark'
         ? savedThemePref

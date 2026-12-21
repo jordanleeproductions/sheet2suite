@@ -39,7 +39,7 @@ export interface VowSidebarProps {
   onOpenCommandPalette?: () => void;
   onExportCSV: () => void;
   theme?: 'light' | 'dark';
-  styleTheme?: 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
+  styleTheme?: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
   planningToolsOrder?: string[];
 }
 
@@ -75,7 +75,7 @@ export default function VowSidebar({
   onOpenCommandPalette,
   onExportCSV,
   theme = 'light',
-  styleTheme = 'editorial',
+  styleTheme = 'soft-ceramic',
   planningToolsOrder,
 }: VowSidebarProps) {
   const [toolsOrder, setToolsOrder] = useState<string[]>(() => planningToolsOrder || loadPlanningToolsOrder());
@@ -99,26 +99,73 @@ export default function VowSidebar({
     return () => window.removeEventListener('s2v:tools-order-updated', handleOrderChange);
   }, []);
 
+  const isSoftCeramic = styleTheme === 'soft-ceramic';
   const isBotanical = styleTheme === 'botanical-romance';
-  const isDarkTheme = styleTheme === 'editorial' || theme === 'dark';
+  const isDarkTheme = (!isSoftCeramic && styleTheme === 'editorial') || theme === 'dark';
   const isDarkSidebar = isBotanical || isDarkTheme;
 
-  // Botanical & Dark Theme Palette
-  const sidebarBg = isBotanical ? '#1B4332' : (isDarkTheme ? '#090D16' : 'var(--color-surface, #FFFFFF)');
-  const sidebarBorder = isBotanical ? '#25583E' : (isDarkTheme ? '#1E293B' : 'var(--color-border, #E2E8F0)');
-  const buttonBorder = isBotanical ? 'rgba(255, 255, 255, 0.16)' : (isDarkTheme ? '#334155' : 'var(--color-border, #E2E8F0)');
-  const activeItemBg = isBotanical ? '#2D6A4F' : (isDarkTheme ? '#1E293B' : 'var(--color-primary, #0F172A)');
-  const activeItemBorder = isBotanical
-    ? '1px solid rgba(255, 255, 255, 0.22)'
-    : (isDarkTheme ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid transparent');
-  const textPrimary = isDarkSidebar ? '#FFFFFF' : 'var(--color-primary, #0F172A)';
-  const textMuted = isBotanical ? '#A3C9A8' : (isDarkTheme ? '#94A3B8' : 'var(--color-muted, #64748B)');
-  const textSecondary = isBotanical ? '#D8E8DC' : (isDarkTheme ? '#CBD5E1' : 'var(--color-text, #0F172A)');
-  const logoBg = isBotanical ? '#2D6A4F' : (isDarkTheme ? '#1E293B' : 'var(--color-primary, #0F172A)');
-  const logoColor = isDarkSidebar ? '#FFFFFF' : 'var(--color-on-primary, #FFFFFF)';
-  const logoBorder = isBotanical ? '1px solid rgba(255, 255, 255, 0.2)' : (isDarkTheme ? '1px solid #334155' : 'none');
-  const searchBg = isBotanical ? 'rgba(255, 255, 255, 0.08)' : (isDarkTheme ? 'rgba(255, 255, 255, 0.05)' : 'var(--color-background-subtle, #F1F5F9)');
-  const searchBorder = isBotanical ? '1px solid rgba(255, 255, 255, 0.14)' : (isDarkTheme ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid var(--color-border, #E2E8F0)');
+  // Theme-Specific Sidebar Palette
+  const sidebarBg = isSoftCeramic
+    ? 'var(--color-bg-pane, #EAE8E3)'
+    : isBotanical
+      ? '#1B4332'
+      : (isDarkTheme ? '#090D16' : 'var(--color-surface, #FFFFFF)');
+  const sidebarBorder = isSoftCeramic
+    ? 'var(--color-border, rgba(28, 28, 30, 0.08))'
+    : isBotanical
+      ? '#25583E'
+      : (isDarkTheme ? '#1E293B' : 'var(--color-border, #E2E8F0)');
+  const buttonBorder = isSoftCeramic
+    ? 'var(--color-card-border, rgba(28, 28, 30, 0.05))'
+    : isBotanical
+      ? 'rgba(255, 255, 255, 0.16)'
+      : (isDarkTheme ? '#334155' : 'var(--color-border, #E2E8F0)');
+  const activeItemBg = isSoftCeramic
+    ? 'var(--color-surface, #F0EFEA)'
+    : isBotanical
+      ? '#2D6A4F'
+      : (isDarkTheme ? '#1E293B' : 'var(--color-primary, #0F172A)');
+  const activeItemBorder = isSoftCeramic
+    ? '1px solid var(--color-card-border, rgba(28, 28, 30, 0.05))'
+    : isBotanical
+      ? '1px solid rgba(255, 255, 255, 0.22)'
+      : (isDarkTheme ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid transparent');
+  const textPrimary = isSoftCeramic
+    ? 'var(--color-primary, #1C1C1E)'
+    : (isDarkSidebar ? '#FFFFFF' : 'var(--color-primary, #0F172A)');
+  const textMuted = isSoftCeramic
+    ? 'var(--color-muted, #7A7874)'
+    : isBotanical
+      ? '#A3C9A8'
+      : (isDarkTheme ? '#94A3B8' : 'var(--color-muted, #64748B)');
+  const textSecondary = isSoftCeramic
+    ? 'var(--color-text-secondary, #484642)'
+    : isBotanical
+      ? '#D8E8DC'
+      : (isDarkTheme ? '#CBD5E1' : 'var(--color-text, #0F172A)');
+  const logoBg = isSoftCeramic
+    ? 'var(--color-surface, #F0EFEA)'
+    : isBotanical
+      ? '#2D6A4F'
+      : (isDarkTheme ? '#1E293B' : 'var(--color-primary, #0F172A)');
+  const logoColor = isSoftCeramic
+    ? 'var(--color-primary, #1C1C1E)'
+    : (isDarkSidebar ? '#FFFFFF' : 'var(--color-on-primary, #FFFFFF)');
+  const logoBorder = isSoftCeramic
+    ? '1px solid var(--color-card-border, rgba(28, 28, 30, 0.05))'
+    : isBotanical
+      ? '1px solid rgba(255, 255, 255, 0.2)'
+      : (isDarkTheme ? '1px solid #334155' : 'none');
+  const searchBg = isSoftCeramic
+    ? 'var(--color-input-bg, #EAE8E3)'
+    : isBotanical
+      ? 'rgba(255, 255, 255, 0.08)'
+      : (isDarkTheme ? 'rgba(255, 255, 255, 0.05)' : 'var(--color-background-subtle, #F1F5F9)');
+  const searchBorder = isSoftCeramic
+    ? '1px solid var(--color-card-border, rgba(28, 28, 30, 0.05))'
+    : isBotanical
+      ? '1px solid rgba(255, 255, 255, 0.14)'
+      : (isDarkTheme ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid var(--color-border, #E2E8F0)');
 
   const orderedNavItems = useMemo(() => {
     const homeItem = NAV_ITEMS.find((item) => item.id === 'home');
@@ -237,9 +284,10 @@ export default function VowSidebar({
               justifyContent: 'flex-start',
               gap: isSidebarCollapsed ? '0px' : '0.5rem',
               padding: isSidebarCollapsed ? '0.5rem 0 0.5rem 0.9rem' : '0.45rem 0.6rem',
-              borderRadius: '4px',
+              borderRadius: isSoftCeramic ? '9999px' : '4px',
               backgroundColor: searchBg,
               border: searchBorder,
+              boxShadow: isSoftCeramic ? 'var(--neu-shadow-inset-sm)' : 'none',
               color: textMuted,
               cursor: 'pointer',
               fontSize: '0.75rem',
@@ -325,14 +373,15 @@ export default function VowSidebar({
                       alignItems: 'center',
                       gap: isSidebarCollapsed ? '0px' : '0.55rem',
                       padding: isSidebarCollapsed ? '0.48rem 0 0.48rem 0.85rem' : '0.45rem 0.55rem',
-                      borderRadius: '3px',
+                      borderRadius: isSoftCeramic ? '9999px' : '3px',
                       backgroundColor: isActive
                         ? activeItemBg
                         : 'transparent',
                       color: isActive
-                        ? '#FFFFFF'
+                        ? (isSoftCeramic ? 'var(--color-accent, #E05A47)' : '#FFFFFF')
                         : textSecondary,
-                      border: isActive && isDarkSidebar ? activeItemBorder : '1px solid transparent',
+                      border: isActive && (isDarkSidebar || isSoftCeramic) ? activeItemBorder : '1px solid transparent',
+                      boxShadow: isSoftCeramic && isActive ? 'var(--neu-shadow-raised-sm)' : 'none',
                       cursor: 'pointer',
                       fontFamily: 'var(--font-technical-mono, var(--font-mono))',
                       fontSize: '0.72rem',

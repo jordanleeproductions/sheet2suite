@@ -24,7 +24,7 @@ export interface QuickSettingsPopoverProps {
   themePreference?: 'light' | 'dark' | 'system';
   onUpdateTheme: (theme: 'light' | 'dark') => void;
   onSelectThemePreference?: (pref: 'light' | 'dark' | 'system') => void;
-  styleTheme: 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
+  styleTheme: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
   onNavigateSettings: (section?: string) => void;
 }
 
@@ -92,6 +92,7 @@ export default function QuickSettingsPopover({
   if (!isOpen) return null;
 
   const styleNames: Record<string, string> = {
+    'soft-ceramic': 'Soft Ceramic',
     editorial: 'Editorial',
     'botanical-romance': 'Botanical',
     'midnight-tuxedo': 'Midnight',

@@ -43,6 +43,12 @@ Sheet2Suite employs a three-font typographic architecture:
 
 Themes are declared via root HTML attributes `data-style` and `data-theme` and defined in `src/app/theme.css` and `src/lib/themePresets.ts`:
 
+### 4.0 Soft Ceramic (`data-style="soft-ceramic"` — Default Suite, Admin & Vow Theme)
+- **Palette & Surfaces:** Warm monochromatic matte stone canvas (`#F0EFEA` to `#EAE8E3` in light mode; warm matte charcoal `#1E1D1B` to `#22201E` in dark mode) with deep charcoal primary ink (`#1C1C1E`), muted warm gray secondary labels (`#7A7874`), and restrained warm terracotta/coral (`#E05A47` / `#F0715E`) strictly for active states, progress bars, and focus rings.
+- **Tactile Depth & Radii:** Eliminates hard 1px borders on primary cards and controls in favor of diffused dual-shadows (`--neu-shadow-raised`, `--neu-shadow-raised-sm`, `--neu-shadow-inset`, `--neu-shadow-inset-sm`) paired with generous radii (`18px–24px` cards, `9999px` pill inputs/toggles/buttons) and whisper-thin WCAG edges (`--color-card-border`).
+- **Desktop Sidebar:** Monochromatic warm stone surface (`#EAE8E3` in light mode, `#191816` in dark mode) with inset pill search trigger and extruded terracotta-accented active navigation pills.
+- **Dense Tables Guardrail:** Table rows inside `.s2v-table` remain flat with subtle warm hairline dividers (`--color-border`) to preserve scannability and mobile performance.
+
 ### 4.1 Editorial Minimalist (`data-style="editorial"`)
 - **Desktop Sidebar:** Contrasting ink slate background (`#090D16`), hairline borders (`#1E293B`), white text, crisp muted labels (`#94A3B8`), and dark elevated active nav highlights.
 - **Content Area:** Crisp paper white background, Playfair Display serif headers, and subtle dark slate hairline rules.

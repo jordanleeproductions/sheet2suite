@@ -15,11 +15,28 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.29.0',
+    product: 'suite',
+    title: 'Introducing Soft Ceramic: Tactile Warm Stone Theme',
+    date: 'Dec 21, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'New Soft Ceramic Theme (Default): A tactile, warm off-white stone aesthetic inspired by matte paper and ceramic surfaces, now available as the default look across Sheet2Suite, Sheet2Vow, and the Admin Console.',
+      'Sculpted Depth & Warm Terracotta Accents: Primary cards, pills, and navigation controls rise gently from the canvas with soft dual-shadows, while inputs and toggle tracks sit recessed with warm terracotta highlights for active states and focus.',
+      'Monochromatic Warm Stone Sidebar & Dark Mode: The desktop sidebar now blends seamlessly into the warm stone surface in Light mode and transitions to warm matte charcoal in Dark mode.',
+      'All Classic Themes Preserved: Editorial, Botanical, and Formal remain available anytime in Appearance settings and the Getting Started Guide.',
+    ],
+    details: 'Launches Phase 1 of the Soft Ceramic visual experience across the suite shell, sidebar, dashboard overview, page headers, metric strips, and forms while keeping all existing themes selectable.',
+  },
+  {
     version: 'v1.28.3',
     product: 'suite',
     title: 'Refined Tables, Aligned Financials & Smoother Interactions',
     date: 'Dec 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'enhancement',
     audience: 'public',

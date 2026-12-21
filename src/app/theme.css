@@ -1,13 +1,154 @@
 /* ==========================================
-   Sheet2Vow Theme System
-   Supported Styles: 'editorial' | 'botanical-romance' | 'midnight-tuxedo'
+   Sheet2Vow & Sheet2Suite Theme System
+   Supported Styles: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo'
    Supported Modes:  'light' | 'dark'
    ========================================== */
 
 /* ------------------------------------------
-   1. Editorial Minimalist (Default - Light)
+   0. Soft Ceramic (Default - Warm Neumorphic Light)
+   Matte paper & ceramic surfaces (#F0EFEA – #EAE8E3) with terracotta accent (#E05A47)
    ------------------------------------------ */
-:root, [data-style='editorial'] {
+:root, [data-style='soft-ceramic'] {
+  --style-name: 'soft-ceramic';
+
+  /* Warm Monochromatic Stone Palette */
+  --color-bg: #F0EFEA; /* Warm off-white matte stone canvas */
+  --color-bg-pane: #EAE8E3; /* Soft recessed ceramic pane */
+  --color-surface: #F0EFEA; /* Monochromatic extruded surface */
+  --color-input-bg: #EAE8E3; /* Recessed inset field background */
+  --color-primary: #1C1C1E; /* Deep charcoal headers & primary ink */
+  --color-on-primary: #FAF9F6;
+  --color-accent: #E05A47; /* Warm terracotta/coral strictly for active, progress & focus */
+  --color-accent-muted: rgba(224, 90, 71, 0.12);
+  --color-text: #1C1C1E;
+  --color-muted: #7A7874; /* Muted warm gray secondary labels */
+  --color-white: #FFFFFF;
+
+  /* Status Tokens (Harmonized with Warm Ceramic) */
+  --color-green: #2F7D5B;
+  --color-green-muted: rgba(47, 125, 91, 0.12);
+  --color-gold: #C4933F;
+  --color-gold-muted: rgba(196, 147, 63, 0.14);
+  --color-gold-dark: #8F6825;
+  --color-highlight: #E05A47;
+  --color-red: #D1493A;
+  --color-red-muted: rgba(209, 73, 58, 0.12);
+  --color-amber: #C97A2B;
+  --color-amber-muted: rgba(201, 122, 43, 0.14);
+  --color-amber-dark: #8E5419;
+  --color-purple: #7B679E;
+  --color-purple-muted: rgba(123, 103, 158, 0.13);
+  --color-sweetheart: #E05A47;
+
+  /* Extended Surface & Subtle Edge Tokens */
+  --color-text-secondary: #484642;
+  --color-text-tertiary: #7A7874;
+  --color-bg-subtle: #EAE8E3;
+  --color-bg-hover: #E5E2DC;
+  --color-border: rgba(28, 28, 30, 0.09); /* Subtle warm hairline for table rows & dividers */
+  --color-border-hairline: rgba(28, 28, 30, 0.06);
+  --color-card-border: rgba(28, 28, 30, 0.045); /* Whisper-thin WCAG edge on extruded surfaces */
+  --color-on-dark: #FAF9F6;
+  --color-on-light: #1C1C1E;
+
+  /* Interactive Button & Header Tokens */
+  --color-btn-selected-bg: #E05A47;
+  --color-btn-selected-text: #FFFFFF;
+
+  /* Fonts */
+  --font-editorial-serif: var(--font-newsreader-google, var(--font-serif-google)), 'Newsreader', 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+  --font-technical-mono: var(--font-jetbrains-google, var(--font-geist-mono-google)), 'JetBrains Mono', 'Geist Mono', 'Roboto Mono', monospace;
+  --font-interface-sans: var(--font-sans-google), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-editorial-serif);
+  --font-mono: var(--font-technical-mono);
+  --font-sans: var(--font-interface-sans);
+  --font-header: var(--font-editorial-serif);
+
+  /* Generous Ceramic Radii */
+  --border-radius-xs: 8px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 18px;
+  --border-radius-lg: 24px;
+  --border-radius-xl: 28px;
+  --border-radius-2xl: 32px;
+  --border-radius-full: 9999px;
+  --border-width: 0px;
+  --border-hairline: 1px solid var(--color-border);
+  --transition-smooth: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Dual Diffused Neumorphic Shadows (Top-Left Highlight + Warm Bottom-Right Drop) */
+  --neu-shadow-raised: 7px 7px 16px rgba(166, 161, 150, 0.42), -7px -7px 16px rgba(255, 255, 255, 0.9);
+  --neu-shadow-raised-sm: 4px 4px 9px rgba(166, 161, 150, 0.36), -4px -4px 9px rgba(255, 255, 255, 0.86);
+  --neu-shadow-inset: inset 4px 4px 9px rgba(166, 161, 150, 0.4), inset -4px -4px 9px rgba(255, 255, 255, 0.88);
+  --neu-shadow-inset-sm: inset 2px 2px 5px rgba(166, 161, 150, 0.35), inset -2px -2px 5px rgba(255, 255, 255, 0.82);
+  --box-shadow-subtle: var(--neu-shadow-raised-sm);
+  --box-shadow-hover: var(--neu-shadow-raised);
+}
+
+/* Soft Ceramic (Warm Matte Charcoal Dark Mode) */
+[data-style='soft-ceramic'][data-theme='dark'] {
+  --color-bg: #1E1D1B;
+  --color-bg-pane: #191816;
+  --color-surface: #22201E;
+  --color-input-bg: #181715;
+  --color-primary: #F2F0EB;
+  --color-on-primary: #1C1C1E;
+  --color-accent: #F0715E; /* Luminous warm terracotta */
+  --color-accent-muted: rgba(240, 113, 94, 0.16);
+  --color-text: #F2F0EB;
+  --color-muted: #9C9890;
+  --color-white: #FFFFFF;
+
+  --color-green: #58B88C;
+  --color-green-muted: rgba(88, 184, 140, 0.16);
+  --color-gold: #E0B25A;
+  --color-gold-muted: rgba(224, 178, 90, 0.16);
+  --color-gold-dark: #F0C97A;
+  --color-highlight: #F0715E;
+  --color-red: #F0715E;
+  --color-red-muted: rgba(240, 113, 94, 0.16);
+  --color-amber: #E8A252;
+  --color-amber-muted: rgba(232, 162, 82, 0.16);
+  --color-amber-dark: #F2BA75;
+  --color-purple: #B09ED4;
+  --color-purple-muted: rgba(176, 158, 212, 0.16);
+  --color-sweetheart: #F0715E;
+
+  --color-text-secondary: #CFCBC3;
+  --color-text-tertiary: #9C9890;
+  --color-bg-subtle: #282623;
+  --color-bg-hover: #2E2B28;
+  --color-border: rgba(242, 240, 235, 0.1);
+  --color-border-hairline: rgba(242, 240, 235, 0.07);
+  --color-card-border: rgba(242, 240, 235, 0.05);
+  --color-on-dark: #F2F0EB;
+  --color-on-light: #1C1C1E;
+
+  --color-btn-selected-bg: #F0715E;
+  --color-btn-selected-text: #1C1C1E;
+
+  --border-radius-xs: 8px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 18px;
+  --border-radius-lg: 24px;
+  --border-radius-xl: 28px;
+  --border-radius-2xl: 32px;
+  --border-radius-full: 9999px;
+  --border-width: 0px;
+  --border-hairline: 1px solid var(--color-border);
+
+  --neu-shadow-raised: 7px 7px 16px rgba(8, 8, 7, 0.65), -6px -6px 14px rgba(58, 55, 50, 0.36);
+  --neu-shadow-raised-sm: 4px 4px 10px rgba(8, 8, 7, 0.58), -3px -3px 8px rgba(58, 55, 50, 0.32);
+  --neu-shadow-inset: inset 4px 4px 9px rgba(8, 8, 7, 0.65), inset -3px -3px 8px rgba(58, 55, 50, 0.3);
+  --neu-shadow-inset-sm: inset 2px 2px 5px rgba(8, 8, 7, 0.58), inset -2px -2px 5px rgba(58, 55, 50, 0.26);
+  --box-shadow-subtle: var(--neu-shadow-raised-sm);
+  --box-shadow-hover: var(--neu-shadow-raised);
+}
+
+/* ------------------------------------------
+   1. Editorial Minimalist (Light)
+   ------------------------------------------ */
+[data-style='editorial'] {
   --style-name: 'editorial';
 
   /* Canvas & Base Tokens */

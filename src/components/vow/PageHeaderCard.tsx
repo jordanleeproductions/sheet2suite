@@ -135,6 +135,46 @@ export default function PageHeaderCard({
           color: var(--color-on-primary, #FFFFFF);
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
+        /* Soft Ceramic overrides for header buttons & inset segment tracks */
+        [data-style='soft-ceramic'] .s2v-header-btn,
+        :root:not([data-style]) .s2v-header-btn {
+          border-radius: 9999px;
+          padding: 0.5rem 1.05rem;
+        }
+        [data-style='soft-ceramic'] .s2v-header-btn-primary,
+        :root:not([data-style]) .s2v-header-btn-primary {
+          background-color: var(--color-accent, #E05A47);
+          color: #FFFFFF;
+          box-shadow: var(--neu-shadow-raised-sm);
+        }
+        [data-style='soft-ceramic'] .s2v-header-btn-secondary,
+        :root:not([data-style]) .s2v-header-btn-secondary {
+          background-color: var(--color-surface, #F0EFEA);
+          border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05));
+          box-shadow: var(--neu-shadow-raised-sm);
+        }
+        [data-style='soft-ceramic'] .s2v-header-btn-secondary:active,
+        :root:not([data-style]) .s2v-header-btn-secondary:active {
+          box-shadow: var(--neu-shadow-inset-sm);
+        }
+        [data-style='soft-ceramic'] .s2v-segment-switcher,
+        :root:not([data-style]) .s2v-segment-switcher {
+          background-color: var(--color-bg-pane, #EAE8E3) !important;
+          border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+          border-radius: 9999px !important;
+          box-shadow: var(--neu-shadow-inset-sm) !important;
+          padding: 0.25rem !important;
+        }
+        [data-style='soft-ceramic'] .s2v-segment-pill,
+        :root:not([data-style]) .s2v-segment-pill {
+          border-radius: 9999px;
+        }
+        [data-style='soft-ceramic'] .s2v-segment-pill.active,
+        :root:not([data-style]) .s2v-segment-pill.active {
+          background-color: var(--color-surface, #F0EFEA);
+          color: var(--color-accent, #E05A47);
+          box-shadow: var(--neu-shadow-raised-sm);
+        }
         @media (max-width: 768px) {
           .s2v-page-header-card {
             flex-direction: column !important;

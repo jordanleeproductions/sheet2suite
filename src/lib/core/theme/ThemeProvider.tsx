@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type StyleTheme = 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
+export type StyleTheme = 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo';
 export type ColorTheme = 'light' | 'dark';
 
 interface ThemeContextType {
@@ -19,7 +19,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function Sheet2ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [styleTheme, setStyleTheme] = useState<StyleTheme>('editorial');
+  const [styleTheme, setStyleTheme] = useState<StyleTheme>('soft-ceramic');
   const [theme, setTheme] = useState<ColorTheme>('light');
   const [primaryColor, setPrimaryColor] = useState<string>('');
   const [fontSizeScale, setFontSizeScaleState] = useState<number>(100);
@@ -30,7 +30,7 @@ export function Sheet2ThemeProvider({ children }: { children: React.ReactNode })
     const savedColor = localStorage.getItem('s2v_primary_color');
     const savedFontScale = localStorage.getItem('s2v_font_scale');
 
-    if (savedStyle === 'botanical-romance' || savedStyle === 'midnight-tuxedo') setStyleTheme(savedStyle); else setStyleTheme('editorial');
+    if (savedStyle === 'soft-ceramic' || savedStyle === 'editorial' || savedStyle === 'botanical-romance' || savedStyle === 'midnight-tuxedo') setStyleTheme(savedStyle); else setStyleTheme('soft-ceramic');
     if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
     if (savedColor) setPrimaryColor(savedColor);
     if (savedFontScale) {
