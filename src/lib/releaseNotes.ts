@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.29.5',
+    product: 'suite',
+    title: 'Collapsible Entree & Dietary Accordions on Mobile Menu',
+    date: 'Dec 21, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'enhancement',
+    audience: 'public',
+    highlights: [
+      'Smooth Collapsible Accordions: Guest Selection Entree Orders and Guest Dietary Restrictions now collapse smoothly into compact summary headers by default on mobile so you can reach your menu courses without excessive scrolling.',
+      'Compact 2-Column Mobile Grid: Expanding either section reveals a tighter, easier-to-scan card layout with live order and guest counts right in the header.',
+    ],
+    details: 'Reduces vertical scrolling on the mobile Catering & Menu screen while keeping entree order totals and dietary counts visible at a glance.',
+  },
+  {
     version: 'v1.29.4',
     product: 'suite',
     title: 'Mobile Seating Header Overflow & Badge Contrast Fix',
     date: 'Dec 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'fix',
     audience: 'public',

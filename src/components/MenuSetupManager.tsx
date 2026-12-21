@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { MenuItem, DEFAULT_MENU_ITEMS, generateNextMenuItemId } from '@/lib/menuData';
 import { Guest } from '@/lib/sheets/types';
-import { Utensils, Plus, Edit2, Trash2, Check, X, Leaf, ShieldAlert, Award, ChevronRight, RefreshCw, AlertTriangle } from 'lucide-react';
+import { Utensils, Plus, Edit2, Trash2, Check, X, Leaf, ShieldAlert, Award, ChevronRight, ChevronDown, RefreshCw, AlertTriangle } from 'lucide-react';
 import MobileFAB from '@/components/MobileFAB';
 import { calculateRelationalCateringSummary } from '@/lib/sheets/relationalSync';
 import PageHeaderCard from '@/components/vow/PageHeaderCard';
@@ -25,6 +25,16 @@ export default function MenuSetupManager({ guests, catering, onUpdateCatering, o
   const [activeCategory, setActiveCategory] = useState<'all' | 'entree' | 'appetizer' | 'dessert'>('all');
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
   const [isAdding, setIsAdding] = useState(false);
+  const [entreesExpanded, setEntreesExpanded] = useState(true);
+  const [dietaryExpanded, setDietaryExpanded] = useState(true);
+
+  // Collapse entree & dietary breakdown accordions by default on mobile to minimize scrolling
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setEntreesExpanded(false);
+      setDietaryExpanded(false);
+    }
+  }, []);
 
   // Synchronize when catering prop updates from sheets
   useEffect(() => {
@@ -280,206 +290,336 @@ export default function MenuSetupManager({ guests, catering, onUpdateCatering, o
         ]}
       />
 
-      {/* Guest Selection Entree Breakdown Cards */}
-      {guestSelectionEntrees.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem' }}>
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.7rem',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              color: 'var(--color-muted)',
+      {/* Guest Selection Entree Breakdown Accordion */}
+      {guestSelectionEntrees.length > 0 && (() => {
+        const totalEntreeOrders = guestSelectionEntrees.reduce((sum, item) => sum + getItemGuestCount(item.name), 0);
+        return (
+          <div
+            className="s2v-module-card"
+            style={{
+              backgroundColor: 'var(--color-surface, #ffffff)',
+              border: '1px solid var(--color-border, #E2E8F0)',
+              borderRadius: 'var(--border-radius-md)',
+              padding: '0.75rem 1rem',
               display: 'flex',
-              alignItems: 'center',
-              gap: '0.35rem'
-            }}>
-              GUEST SELECTION ENTREE ORDERS
-            </span>
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.65rem',
-              color: 'var(--color-muted)',
-              fontStyle: 'italic'
-            }}>
-              Click any entree card to view matching guests in Guest List
-            </span>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '0.75rem',
-          }}>
-            {guestSelectionEntrees.map((item) => {
-              const count = getItemGuestCount(item.name);
-              return (
-                <div
-                  key={item.id || item.name}
-                  onClick={() => onOpenGuestRegistry && onOpenGuestRegistry(item.name)}
-                  className="entree-kpi-card"
-                  style={{
-                    backgroundColor: 'var(--color-surface, #ffffff)',
-                    border: '1px solid var(--color-muted)',
-                    borderRadius: 'var(--border-radius-md)',
-                    padding: '0.875rem 1rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    cursor: 'pointer',
-                    boxShadow: 'var(--box-shadow-subtle)',
-                  }}
-                  title={`Click to filter Guest List for "${item.name}"`}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
-                    <span style={{
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: '0.95rem',
-                      fontWeight: 700,
-                      color: 'var(--color-text)',
-                      lineHeight: 1.3
-                    }}>
-                      {item.name}
-                    </span>
-                    <span style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: '20px',
-                      height: '20px',
-                      borderRadius: '50%',
-                      backgroundColor: 'var(--color-bg-subtle, rgba(0,0,0,0.05))',
-                      color: 'var(--color-primary)',
-                      flexShrink: 0
-                    }}>
-                      <ChevronRight size={13} />
-                    </span>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.75rem' }}>
-                    <span style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '1.5rem',
-                      fontWeight: 800,
-                      color: count > 0 ? 'var(--color-primary)' : 'var(--color-muted)',
-                      lineHeight: 1
-                    }}>
-                      {count}
-                    </span>
-                    <span style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.7rem',
-                      fontWeight: 600,
-                      color: 'var(--color-muted)'
-                    }}>
-                      {count === 1 ? 'Guest Order' : 'Guest Orders'}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Guest Dietary Restrictions Breakdown Cards */}
-      {dietaryBreakdown.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem' }}>
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.7rem',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              color: 'var(--color-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.35rem'
-            }}>
-              GUEST DIETARY RESTRICTIONS
-            </span>
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.65rem',
-              color: 'var(--color-muted)',
-              fontStyle: 'italic'
-            }}>
-              Click any restriction card to view matching guests in Guest List
-            </span>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '0.75rem',
-          }}>
-            {dietaryBreakdown.map((item) => (
-              <div
-                key={item.restriction}
-                onClick={() => onOpenGuestRegistry && onOpenGuestRegistry(undefined, item.restriction)}
-                className="entree-kpi-card"
+              flexDirection: 'column',
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={entreesExpanded}
+              onClick={() => setEntreesExpanded((prev) => !prev)}
+              className="btn-pressable"
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.65rem',
+                background: 'transparent',
+                border: 'none',
+                padding: '0.2rem 0',
+                minHeight: '36px',
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', minWidth: 0 }}>
+                <span style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  color: 'var(--color-primary)',
+                }}>
+                  GUEST SELECTION ENTREE ORDERS
+                </span>
+                <span style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.62rem',
+                  fontWeight: 700,
+                  padding: '0.12rem 0.5rem',
+                  borderRadius: '9999px',
+                  backgroundColor: 'var(--color-bg-subtle, rgba(0,0,0,0.05))',
+                  color: 'var(--color-muted)',
+                  whiteSpace: 'nowrap',
+                }}>
+                  {guestSelectionEntrees.length} {guestSelectionEntrees.length === 1 ? 'entree' : 'entrees'} · {totalEntreeOrders} {totalEntreeOrders === 1 ? 'order' : 'orders'}
+                </span>
+              </div>
+              <span
                 style={{
-                  backgroundColor: 'var(--color-surface, #ffffff)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
-                  borderRadius: 'var(--border-radius-md)',
-                  padding: '0.875rem 1rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  cursor: 'pointer',
-                  boxShadow: 'var(--box-shadow-subtle)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'var(--color-bg-subtle, rgba(0,0,0,0.05))',
+                  color: 'var(--color-muted)',
+                  flexShrink: 0,
+                  transition: 'transform 0.24s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: entreesExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
                 }}
-                title={`Click to filter Guest List for "${item.restriction}"`}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
-                  <span style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: '0.95rem',
-                    fontWeight: 700,
-                    color: 'var(--color-text)',
-                    lineHeight: 1.3
-                  }}>
-                    ⚠️ {item.restriction.toUpperCase()}
-                  </span>
-                  <span style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '20px',
-                    height: '20px',
-                    borderRadius: '50%',
-                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                    color: 'var(--color-red, #ef4444)',
-                    flexShrink: 0
-                  }}>
-                    <ChevronRight size={13} />
-                  </span>
-                </div>
+                <ChevronDown size={15} />
+              </span>
+            </button>
 
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.75rem' }}>
+            <div className="s2v-accordion-grid" data-open={entreesExpanded ? 'true' : 'false'}>
+              <div className="s2v-accordion-inner">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', padding: '0.5rem 0.25rem 0.35rem' }}>
                   <span style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '1.5rem',
-                    fontWeight: 800,
-                    color: 'var(--color-red, #ef4444)',
-                    lineHeight: 1
+                    fontSize: '0.64rem',
+                    color: 'var(--color-muted)',
+                    fontStyle: 'italic'
                   }}>
-                    {item.count}
+                    Tap any entree to view matching guests in Guest List
                   </span>
-                  <span style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.7rem',
-                    fontWeight: 600,
-                    color: 'var(--color-muted)'
+
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
+                    gap: '0.6rem',
                   }}>
-                    {item.count === 1 ? 'Guest Tag' : 'Guest Tags'}
-                  </span>
+                    {guestSelectionEntrees.map((item) => {
+                      const count = getItemGuestCount(item.name);
+                      return (
+                        <div
+                          key={item.id || item.name}
+                          onClick={() => onOpenGuestRegistry && onOpenGuestRegistry(item.name)}
+                          className="entree-kpi-card s2v-card-hover"
+                          style={{
+                            backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
+                            border: '1px solid var(--color-border, #E2E8F0)',
+                            borderRadius: 'var(--border-radius-sm)',
+                            padding: '0.7rem 0.85rem',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            cursor: 'pointer',
+                          }}
+                          title={`Click to filter Guest List for "${item.name}"`}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.4rem' }}>
+                            <span style={{
+                              fontFamily: 'var(--font-serif)',
+                              fontSize: '0.84rem',
+                              fontWeight: 700,
+                              color: 'var(--color-text)',
+                              lineHeight: 1.25
+                            }}>
+                              {item.name}
+                            </span>
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              width: '18px',
+                              height: '18px',
+                              borderRadius: '50%',
+                              backgroundColor: 'var(--color-bg-subtle, rgba(0,0,0,0.05))',
+                              color: 'var(--color-primary)',
+                              flexShrink: 0
+                            }}>
+                              <ChevronRight size={12} />
+                            </span>
+                          </div>
+
+                          <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.3rem', marginTop: '0.5rem' }}>
+                            <span style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '1.25rem',
+                              fontWeight: 800,
+                              color: count > 0 ? 'var(--color-primary)' : 'var(--color-muted)',
+                              lineHeight: 1
+                            }}>
+                              {count}
+                            </span>
+                            <span style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '0.64rem',
+                              fontWeight: 600,
+                              color: 'var(--color-muted)'
+                            }}>
+                              {count === 1 ? 'Order' : 'Orders'}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
+
+      {/* Guest Dietary Restrictions Breakdown Accordion */}
+      {dietaryBreakdown.length > 0 && (() => {
+        const totalDietaryTags = dietaryBreakdown.reduce((sum, item) => sum + item.count, 0);
+        return (
+          <div
+            className="s2v-module-card"
+            style={{
+              backgroundColor: 'var(--color-surface, #ffffff)',
+              border: '1px solid var(--color-border, #E2E8F0)',
+              borderRadius: 'var(--border-radius-md)',
+              padding: '0.75rem 1rem',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={dietaryExpanded}
+              onClick={() => setDietaryExpanded((prev) => !prev)}
+              className="btn-pressable"
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.65rem',
+                background: 'transparent',
+                border: 'none',
+                padding: '0.2rem 0',
+                minHeight: '36px',
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', minWidth: 0 }}>
+                <span style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  color: 'var(--color-primary)',
+                }}>
+                  GUEST DIETARY RESTRICTIONS
+                </span>
+                <span style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.62rem',
+                  fontWeight: 700,
+                  padding: '0.12rem 0.5rem',
+                  borderRadius: '9999px',
+                  backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                  color: 'var(--color-red, #ef4444)',
+                  whiteSpace: 'nowrap',
+                }}>
+                  {dietaryBreakdown.length} {dietaryBreakdown.length === 1 ? 'type' : 'types'} · {totalDietaryTags} {totalDietaryTags === 1 ? 'guest' : 'guests'}
+                </span>
+              </div>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'var(--color-bg-subtle, rgba(0,0,0,0.05))',
+                  color: 'var(--color-muted)',
+                  flexShrink: 0,
+                  transition: 'transform 0.24s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: dietaryExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                }}
+              >
+                <ChevronDown size={15} />
+              </span>
+            </button>
+
+            <div className="s2v-accordion-grid" data-open={dietaryExpanded ? 'true' : 'false'}>
+              <div className="s2v-accordion-inner">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', padding: '0.5rem 0.25rem 0.35rem' }}>
+                  <span style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.64rem',
+                    color: 'var(--color-muted)',
+                    fontStyle: 'italic'
+                  }}>
+                    Tap any restriction to view matching guests in Guest List
+                  </span>
+
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
+                    gap: '0.6rem',
+                  }}>
+                    {dietaryBreakdown.map((item) => (
+                      <div
+                        key={item.restriction}
+                        onClick={() => onOpenGuestRegistry && onOpenGuestRegistry(undefined, item.restriction)}
+                        className="entree-kpi-card s2v-card-hover"
+                        style={{
+                          backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
+                          border: '1px solid rgba(239, 68, 68, 0.28)',
+                          borderRadius: 'var(--border-radius-sm)',
+                          padding: '0.7rem 0.85rem',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          cursor: 'pointer',
+                        }}
+                        title={`Click to filter Guest List for "${item.restriction}"`}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.4rem' }}>
+                          <span style={{
+                            fontFamily: 'var(--font-serif)',
+                            fontSize: '0.84rem',
+                            fontWeight: 700,
+                            color: 'var(--color-text)',
+                            lineHeight: 1.25
+                          }}>
+                            ⚠️ {item.restriction.toUpperCase()}
+                          </span>
+                          <span style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: '18px',
+                            height: '18px',
+                            borderRadius: '50%',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            color: 'var(--color-red, #ef4444)',
+                            flexShrink: 0
+                          }}>
+                            <ChevronRight size={12} />
+                          </span>
+                        </div>
+
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.3rem', marginTop: '0.5rem' }}>
+                          <span style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '1.25rem',
+                            fontWeight: 800,
+                            color: 'var(--color-red, #ef4444)',
+                            lineHeight: 1
+                          }}>
+                            {item.count}
+                          </span>
+                          <span style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.64rem',
+                            fontWeight: 600,
+                            color: 'var(--color-muted)'
+                          }}>
+                            {item.count === 1 ? 'Guest' : 'Guests'}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Filter Tabs */}
       <div style={styles.filterBar}>
