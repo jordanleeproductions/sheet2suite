@@ -610,7 +610,7 @@ export default function GuestListManager({
   // Render reusable compact Guest List Table [GUEST-6]
   const renderGuestListTable = (targetGuests: Guest[]) => {
     return (
-      <div className="s2v-view-fade" style={{ overflowX: 'auto', backgroundColor: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-md)', marginTop: '0.5rem' }}>
+      <div className="s2v-table-card s2v-view-fade" style={{ overflowX: 'auto', backgroundColor: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-md)', marginTop: '0.5rem' }}>
         <table className="s2v-table" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)' }}>
           <thead>
             <tr>

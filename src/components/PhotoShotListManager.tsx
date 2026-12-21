@@ -1521,7 +1521,7 @@ export default function PhotoShotListManager({
             </div>
           ) : (
             /* Table / List View */
-            <div className="s2v-view-fade" style={styles.tableWrapper}>
+            <div className="s2v-table-card s2v-view-fade" style={styles.tableWrapper}>
               <table className="s2v-table" style={styles.table}>
                 <thead>
                   <tr>

@@ -749,6 +749,7 @@ export default function DashboardMetrics({
   const renderGuests = () => (
     <div
       key="sec-guests"
+      className="s2v-module-card"
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
@@ -831,6 +832,7 @@ export default function DashboardMetrics({
   const renderTasks = () => (
     <div
       key="sec-tasks"
+      className="s2v-module-card"
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
@@ -906,6 +908,7 @@ export default function DashboardMetrics({
   const renderTables = () => (
     <div
       key="sec-tables"
+      className="s2v-module-card"
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
@@ -981,6 +984,7 @@ export default function DashboardMetrics({
   const renderMusic = () => (
     <div
       key="sec-music"
+      className="s2v-module-card"
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
@@ -1056,6 +1060,7 @@ export default function DashboardMetrics({
   const renderPhotos = () => (
     <div
       key="sec-photos"
+      className="s2v-module-card"
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',

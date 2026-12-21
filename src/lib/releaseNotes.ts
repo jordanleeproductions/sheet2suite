@@ -15,11 +15,27 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.29.1',
+    product: 'suite',
+    title: 'Soft Ceramic Phase 2: Modules, Kanban, Tables & Drawers',
+    date: 'Dec 21, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'enhancement',
+    audience: 'public',
+    highlights: [
+      'Complete Dashboard & Module Depth: Overview summary cards, budget category tiles, vendor cards, and table shells now feature matching Soft Ceramic elevation and generous rounded corners.',
+      'Recessed Kanban Channels: Task columns sit softly recessed into the warm stone canvas while individual task cards float cleanly above them.',
+      'Sculpted Drawers & Pill Chips: Slide-over editing drawers, priority selectors, quick-date pickers, and overflow menus now share tactile pill geometry and terracotta active highlights.',
+    ],
+    details: 'Extends the Soft Ceramic aesthetic into every planning module, data table container, Kanban board, and editing drawer with balanced spacing and crisp readability.',
+  },
+  {
     version: 'v1.29.0',
     product: 'suite',
     title: 'Introducing Soft Ceramic: Tactile Warm Stone Theme',
     date: 'Dec 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'feature',
     audience: 'public',

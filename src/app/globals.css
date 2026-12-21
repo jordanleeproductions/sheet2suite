@@ -398,6 +398,138 @@ input[placeholder*="Spreadsheet ID"] {
 }
 
 /* ========================================================
+   Soft Ceramic Phase 2: Inner Modules, Tables, Kanban & Drawers
+   ======================================================== */
+
+/* Extruded module overview cards, drawer sections, and table shells */
+:root:not([data-style]) .action-center-panel,
+:root:not([data-style]) .s2v-module-card,
+:root:not([data-style]) .monarch-drawer-section,
+:root:not([data-style]) .s2v-table-card,
+:root:not([data-style]) .budget-desktop-table,
+:root:not([data-style]) .music-table-container,
+[data-style='soft-ceramic'] .action-center-panel,
+[data-style='soft-ceramic'] .s2v-module-card,
+[data-style='soft-ceramic'] .monarch-drawer-section,
+[data-style='soft-ceramic'] .s2v-table-card,
+[data-style='soft-ceramic'] .budget-desktop-table,
+[data-style='soft-ceramic'] .music-table-container {
+  background-color: var(--color-surface, #F0EFEA) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.045)) !important;
+  border-radius: var(--border-radius-lg, 22px) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+}
+
+/* Photo shot cards & list-item cards (lighter raised elevation for scroll performance) */
+:root:not([data-style]) .photo-shot-card,
+:root:not([data-style]) .s2v-budget-cat-card,
+[data-style='soft-ceramic'] .photo-shot-card,
+[data-style='soft-ceramic'] .s2v-budget-cat-card {
+  background-color: var(--color-surface, #F0EFEA) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+  border-radius: var(--border-radius-md, 16px) !important;
+  box-shadow: var(--neu-shadow-raised-sm) !important;
+}
+
+:root:not([data-style]) .s2v-budget-cat-card[data-selected='true'],
+[data-style='soft-ceramic'] .s2v-budget-cat-card[data-selected='true'] {
+  background-color: var(--color-bg-pane, #EAE8E3) !important;
+  box-shadow: var(--neu-shadow-inset-sm) !important;
+  outline: 2px solid var(--color-accent, #E05A47);
+  outline-offset: -1px;
+}
+
+/* Kanban Board: Recessed ceramic columns with floating extruded task cards */
+:root:not([data-style]) .kanban-column,
+[data-style='soft-ceramic'] .kanban-column {
+  background-color: var(--color-bg-pane, #EAE8E3) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+  border-radius: var(--border-radius-lg, 22px) !important;
+  box-shadow: var(--neu-shadow-inset-sm) !important;
+  padding: 0.85rem !important;
+}
+
+:root:not([data-style]) .kanban-task-card,
+[data-style='soft-ceramic'] .kanban-task-card {
+  background-color: var(--color-surface, #F0EFEA) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+  border-radius: var(--border-radius-md, 16px) !important;
+  box-shadow: var(--neu-shadow-raised-sm) !important;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root:not([data-style]) .kanban-task-card:hover,
+  [data-style='soft-ceramic'] .kanban-task-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+:root:not([data-style]) .kanban-column-bottom-add-btn,
+[data-style='soft-ceramic'] .kanban-column-bottom-add-btn {
+  border-radius: 9999px !important;
+  background-color: var(--color-surface, #F0EFEA) !important;
+  box-shadow: var(--neu-shadow-raised-sm) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+}
+
+/* Slide-Over Drawer: Warm ceramic surfaces with generous shadow breathing room */
+:root:not([data-style]) .slide-over-header,
+[data-style='soft-ceramic'] .slide-over-header {
+  background-color: var(--color-surface, #F0EFEA) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+:root:not([data-style]) .slide-over-body,
+[data-style='soft-ceramic'] .slide-over-body {
+  background-color: var(--color-bg, #F0EFEA) !important;
+  padding: 1.35rem !important;
+  gap: 1.15rem !important;
+}
+
+:root:not([data-style]) .slide-over-footer,
+[data-style='soft-ceramic'] .slide-over-footer {
+  background-color: var(--color-bg-pane, #EAE8E3) !important;
+  border-top: 1px solid var(--color-border) !important;
+}
+
+/* Pill chips (Priority, Quick Date, Quick Assign) */
+:root:not([data-style]) .s2v-pill-chip,
+[data-style='soft-ceramic'] .s2v-pill-chip {
+  border-radius: 9999px !important;
+  box-shadow: var(--neu-shadow-raised-sm);
+  border-color: var(--color-card-border, rgba(28, 28, 30, 0.06)) !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease !important;
+}
+
+:root:not([data-style]) .s2v-pill-chip[data-active='true'],
+[data-style='soft-ceramic'] .s2v-pill-chip[data-active='true'] {
+  box-shadow: var(--neu-shadow-inset-sm) !important;
+  outline: 1.5px solid var(--color-accent, #E05A47);
+}
+
+/* Portal RowActionMenu Popover in Soft Ceramic */
+:root:not([data-style]) .s2v-menu-pop,
+[data-style='soft-ceramic'] .s2v-menu-pop {
+  border-radius: var(--border-radius-md, 16px) !important;
+  border: 1px solid var(--color-card-border, rgba(28, 28, 30, 0.06)) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  padding: 0.35rem !important;
+}
+
+:root:not([data-style]) .s2v-menu-pop [role='menuitem'],
+[data-style='soft-ceramic'] .s2v-menu-pop [role='menuitem'] {
+  border-radius: var(--border-radius-sm, 10px) !important;
+}
+
+/* Soft Ceramic Table Headers: Warm ceramic tint without heavy borders */
+:root:not([data-style]) .s2v-table thead tr,
+[data-style='soft-ceramic'] .s2v-table thead tr {
+  background-color: var(--color-bg-pane, #EAE8E3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ========================================================
    Editorial Utility Color Restraint & Semantic Utilities
    ======================================================== */
 

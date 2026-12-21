@@ -923,7 +923,7 @@ export default function VendorManager({
       </div>
 
       {viewMode === 'table' ? (
-        <div className="s2v-view-fade" style={styles.tableWrapper}>
+        <div className="s2v-table-card s2v-view-fade" style={styles.tableWrapper}>
           <table className="s2v-table" style={styles.table}>
             <thead>
               <tr>
@@ -1015,7 +1015,7 @@ export default function VendorManager({
               ? item.vendorId
               : `vendor-${item.vendorName ? item.vendorName.replace(/\s+/g, '_') : 'item'}-${idx}`;
             return (
-              <div key={itemKey} style={styles.card}>
+              <div key={itemKey} className="s2v-module-card" style={styles.card}>
               <div className="vendor-card-header" style={styles.cardHeader}>
                 <div>
                   <h3 style={styles.cardTitle}>{item.vendorName}</h3>

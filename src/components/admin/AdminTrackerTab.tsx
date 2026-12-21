@@ -559,7 +559,7 @@ export default function AdminTrackerTab({
             </p>
           </div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
+          <div className="s2v-table-card" style={{ overflowX: 'auto' }}>
             <table className="s2v-table" style={{
               textAlign: 'left',
               fontSize: '0.78rem',

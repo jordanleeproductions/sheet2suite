@@ -225,6 +225,8 @@ export function PriorityPills({ value, onChange, options: customOptions }: Prior
           <button
             key={optVal}
             type="button"
+            className="s2v-pill-chip btn-pressable"
+            data-active={isSelected ? 'true' : 'false'}
             onClick={() => onChange(optVal)}
             style={{
               display: 'inline-flex',
@@ -305,6 +307,8 @@ export function QuickDateChips({ onSelectDate, onClear, currentDate }: QuickDate
           <button
             key={chip.label}
             type="button"
+            className="s2v-pill-chip btn-pressable"
+            data-active={isMatch ? 'true' : 'false'}
             onClick={() => onSelectDate(chip.date)}
             style={{
               padding: '0.2rem 0.45rem',
@@ -371,6 +375,8 @@ export function QuickAssignChips({ p1, p2, currentAssignee, onSelectAssignee }: 
           <button
             key={opt.value}
             type="button"
+            className="s2v-pill-chip btn-pressable"
+            data-active={isSelected ? 'true' : 'false'}
             onClick={() => onSelectAssignee(isSelected ? '' : opt.value)}
             style={{
               padding: '0.28rem 0.6rem',

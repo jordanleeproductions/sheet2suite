@@ -1153,7 +1153,8 @@ export default function BudgetLedgerManager({
                 return (
                   <div
                     key={row.category}
-                    className="s2v-card-hover"
+                    className="s2v-card-hover s2v-budget-cat-card"
+                    data-selected={isSelected ? 'true' : 'false'}
                     onClick={() => setSelectedCategoryId(isSelected ? '' : row.category)}
                     style={{
                       border: isSelected ? '1px solid var(--color-primary, #0F172A)' : '1px solid var(--color-border, #E2E8F0)',
