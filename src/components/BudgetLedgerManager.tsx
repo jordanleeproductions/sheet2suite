@@ -679,7 +679,7 @@ export default function BudgetLedgerManager({
           padding: '0.75rem 1rem',
           backgroundColor: horizonMilestones.some(m => m.urgency === 'overdue') ? 'rgba(239, 68, 68, 0.04)' : 'var(--color-surface, #FFFFFF)',
           border: `1px solid ${horizonMilestones.some(m => m.urgency === 'overdue') ? '#FCA5A5' : 'var(--color-border, #E2E8F0)'}`,
-          borderRadius: '4px',
+          borderRadius: 'var(--border-radius-sm, 4px)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -688,7 +688,7 @@ export default function BudgetLedgerManager({
               style={{
                 width: '24px',
                 height: '24px',
-                borderRadius: '4px',
+                borderRadius: 'var(--border-radius-sm, 4px)',
                 backgroundColor: horizonMilestones.length > 0 ? 'rgba(2, 132, 199, 0.1)' : 'rgba(16, 185, 129, 0.1)',
                 color: horizonMilestones.length > 0 ? 'var(--color-primary, #0284C7)' : 'var(--color-green, #10B981)',
                 display: 'flex',
@@ -766,7 +766,7 @@ export default function BudgetLedgerManager({
                     ? 'rgba(239, 68, 68, 0.05)'
                     : 'var(--color-background-subtle, #F8FAFC)',
                   border: `1px solid ${m.urgency === 'overdue' ? '#FCA5A5' : 'var(--color-border, #E2E8F0)'}`,
-                  borderRadius: '4px',
+                  borderRadius: 'var(--border-radius-sm, 4px)',
                   gap: '0.6rem',
                 }}
               >
@@ -778,7 +778,7 @@ export default function BudgetLedgerManager({
                         fontSize: '0.58rem',
                         fontWeight: 700,
                         padding: '0.1rem 0.3rem',
-                        borderRadius: '3px',
+                        borderRadius: 'var(--border-radius-md, 3px)',
                         backgroundColor: m.urgency === 'overdue' ? '#EF4444' : (m.urgency === 'critical' ? '#F59E0B' : '#0284C7'),
                         color: '#FFFFFF',
                       }}
@@ -818,7 +818,7 @@ export default function BudgetLedgerManager({
                       fontSize: '0.62rem',
                       fontWeight: 700,
                       padding: '0.2rem 0.45rem',
-                      borderRadius: '3px',
+                      borderRadius: 'var(--border-radius-md, 3px)',
                       backgroundColor: 'var(--color-surface, #FFFFFF)',
                       border: '1px solid var(--color-border, #CBD5E1)',
                       color: 'var(--color-primary, #0284C7)',
@@ -849,7 +849,7 @@ export default function BudgetLedgerManager({
             style={{
               padding: '0.4rem 0.5rem',
               backgroundColor: 'var(--color-background-subtle, #F8FAFC)',
-              borderRadius: '3px',
+              borderRadius: 'var(--border-radius-md, 3px)',
               fontFamily: 'var(--font-technical-mono, monospace)',
               fontSize: '0.68rem',
               color: 'var(--color-muted, #64748B)',
@@ -873,7 +873,7 @@ export default function BudgetLedgerManager({
           gap: '0.65rem',
           backgroundColor: 'var(--color-surface, #FFFFFF)',
           border: '1px solid var(--color-border, #E2E8F0)',
-          borderRadius: '4px',
+          borderRadius: 'var(--border-radius-sm, 4px)',
           padding: '0.85rem 1rem',
         }}
       >
@@ -905,13 +905,13 @@ export default function BudgetLedgerManager({
           </div>
 
           {/* Monarch Color-Graded Progress Bar */}
-          <div style={{ width: '100%', height: '4px', backgroundColor: 'var(--color-border, #E2E8F0)', borderRadius: '2px', overflow: 'hidden', marginTop: '0.1rem' }}>
+          <div style={{ width: '100%', height: '4px', backgroundColor: 'var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', overflow: 'hidden', marginTop: '0.1rem' }}>
             <div
               style={{
                 height: '100%',
                 width: `${Math.min(100, percentUtilized)}%`,
                 backgroundColor: isOverallOverBudget ? '#EF4444' : (percentUtilized >= 85 ? '#F59E0B' : '#10B981'),
-                borderRadius: '2px',
+                borderRadius: 'var(--border-radius-xs, 2px)',
                 transition: 'width 0.3s ease',
               }}
             />
@@ -983,7 +983,7 @@ export default function BudgetLedgerManager({
                   fontFamily: 'var(--font-technical-mono, monospace)',
                   fontSize: '0.85rem',
                   border: '1px solid var(--color-primary, #0F172A)',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--border-radius-xs, 2px)',
                 }}
                 autoFocus
               />
@@ -994,7 +994,7 @@ export default function BudgetLedgerManager({
                   backgroundColor: 'var(--color-primary, #0F172A)',
                   color: '#FFFFFF',
                   border: 'none',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--border-radius-xs, 2px)',
                   padding: '0.2rem 0.45rem',
                   fontSize: '0.65rem',
                   fontFamily: 'var(--font-technical-mono, monospace)',
@@ -1036,7 +1036,7 @@ export default function BudgetLedgerManager({
             gap: '0.65rem',
             backgroundColor: 'var(--color-surface, #FFFFFF)',
             border: '1px solid var(--color-border, #E2E8F0)',
-            borderRadius: '3px',
+            borderRadius: 'var(--border-radius-md, 3px)',
             padding: '0.85rem 1rem',
             boxSizing: 'border-box',
             minWidth: 0,
@@ -1067,7 +1067,7 @@ export default function BudgetLedgerManager({
                 backgroundColor: 'transparent',
                 color: 'var(--color-primary, #0F172A)',
                 border: '1px solid var(--color-border, #E2E8F0)',
-                borderRadius: '2px',
+                borderRadius: 'var(--border-radius-xs, 2px)',
                 cursor: 'pointer',
               }}
               title="Add New Budget Category"
@@ -1101,7 +1101,7 @@ export default function BudgetLedgerManager({
                     backgroundColor: statusFilter === st ? 'var(--color-primary, #0F172A)' : 'transparent',
                     color: statusFilter === st ? '#FFFFFF' : 'var(--color-muted, #64748B)',
                     border: '1px solid var(--color-border, #E2E8F0)',
-                    borderRadius: '2px',
+                    borderRadius: 'var(--border-radius-xs, 2px)',
                     cursor: 'pointer',
                     textTransform: 'uppercase',
                   }}
@@ -1160,7 +1160,7 @@ export default function BudgetLedgerManager({
                       border: isSelected ? '1px solid var(--color-primary, #0F172A)' : '1px solid var(--color-border, #E2E8F0)',
                       borderLeft: isSelected ? '3px solid var(--color-primary, #0F172A)' : '1px solid var(--color-border, #E2E8F0)',
                       backgroundColor: isSelected ? 'rgba(15, 23, 42, 0.04)' : 'transparent',
-                      borderRadius: '2px',
+                      borderRadius: 'var(--border-radius-xs, 2px)',
                       padding: '0.5rem 0.65rem',
                       cursor: 'pointer',
                       display: 'flex',
@@ -1189,7 +1189,7 @@ export default function BudgetLedgerManager({
                             color: 'var(--color-muted, #64748B)',
                             backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
                             padding: '0.05rem 0.3rem',
-                            borderRadius: '2px',
+                            borderRadius: 'var(--border-radius-xs, 2px)',
                             border: '1px solid var(--color-border, #E2E8F0)',
                             flexShrink: 0,
                           }}>
@@ -1210,7 +1210,7 @@ export default function BudgetLedgerManager({
                           style={{
                             background: 'none',
                             border: '1px solid var(--color-border, #E2E8F0)',
-                            borderRadius: '2px',
+                            borderRadius: 'var(--border-radius-xs, 2px)',
                             padding: '0.15rem 0.25rem',
                             cursor: 'pointer',
                             color: 'var(--color-text, #0F172A)',
@@ -1225,7 +1225,7 @@ export default function BudgetLedgerManager({
                           style={{
                             background: 'none',
                             border: '1px solid var(--color-border, #E2E8F0)',
-                            borderRadius: '2px',
+                            borderRadius: 'var(--border-radius-xs, 2px)',
                             padding: '0.15rem 0.25rem',
                             cursor: 'pointer',
                             color: 'var(--color-primary, #0F172A)',
@@ -1259,13 +1259,13 @@ export default function BudgetLedgerManager({
 
                     {/* Monarch-Style Category Budget Progress Bar */}
                     {row.projected > 0 && (
-                      <div style={{ width: '100%', height: '3px', backgroundColor: 'var(--color-border, #E2E8F0)', borderRadius: '2px', overflow: 'hidden' }}>
+                      <div style={{ width: '100%', height: '3px', backgroundColor: 'var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', overflow: 'hidden' }}>
                         <div
                           style={{
                             height: '100%',
                             width: `${Math.min(100, Math.round((row.actual / row.projected) * 100))}%`,
                             backgroundColor: row.isOver ? '#EF4444' : ((row.actual / row.projected) >= 0.85 ? '#F59E0B' : '#10B981'),
-                            borderRadius: '2px',
+                            borderRadius: 'var(--border-radius-xs, 2px)',
                             transition: 'width 0.2s ease',
                           }}
                         />
@@ -1280,7 +1280,7 @@ export default function BudgetLedgerManager({
                           fontSize: '0.55rem',
                           fontWeight: 700,
                           padding: '0.1rem 0.35rem',
-                          borderRadius: '2px',
+                          borderRadius: 'var(--border-radius-xs, 2px)',
                           display: 'inline-block',
                           backgroundColor: row.isOver ? '#FEE2E2' : (row.isOverdue ? '#FEF3C7' : 'var(--color-bg-pane, #F8FAFC)'),
                           color: row.isOver ? '#991B1B' : (row.isOverdue ? '#92400E' : 'var(--color-text, #0F172A)'),
@@ -1343,7 +1343,7 @@ export default function BudgetLedgerManager({
             style={{
               backgroundColor: 'var(--color-surface, #FFFFFF)',
               border: '1px solid var(--color-border, #E2E8F0)',
-              borderRadius: '3px',
+              borderRadius: 'var(--border-radius-md, 3px)',
               padding: '0.85rem 1rem',
               display: 'flex',
               flexDirection: 'column',
@@ -1374,7 +1374,7 @@ export default function BudgetLedgerManager({
                   backgroundColor: 'var(--color-primary, #0F172A)',
                   color: '#FFFFFF',
                   border: 'none',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--border-radius-xs, 2px)',
                   cursor: 'pointer',
                 }}
               >
@@ -1395,7 +1395,7 @@ export default function BudgetLedgerManager({
                   padding: '0.45rem 0.65rem',
                   backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
                   border: '1px solid var(--color-border, #E2E8F0)',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--border-radius-xs, 2px)',
                   fontFamily: 'var(--font-technical-mono, monospace)',
                   fontSize: '0.68rem',
                 }}
@@ -1453,7 +1453,7 @@ export default function BudgetLedgerManager({
                 padding: '0.55rem 0.75rem',
                 backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
                 border: '1px solid var(--color-border, #E2E8F0)',
-                borderRadius: '3px',
+                borderRadius: 'var(--border-radius-md, 3px)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -1500,7 +1500,7 @@ export default function BudgetLedgerManager({
                     alignItems: 'center',
                     gap: '0.3rem',
                     padding: '0.25rem 0.55rem',
-                    borderRadius: '3px',
+                    borderRadius: 'var(--border-radius-md, 3px)',
                     fontFamily: 'var(--font-technical-mono, monospace)',
                     fontSize: '0.68rem',
                     fontWeight: 700,
@@ -1531,7 +1531,7 @@ export default function BudgetLedgerManager({
                         alignItems: 'center',
                         gap: '0.35rem',
                         padding: '0.25rem 0.55rem',
-                        borderRadius: '3px',
+                        borderRadius: 'var(--border-radius-md, 3px)',
                         fontFamily: 'var(--font-technical-mono, monospace)',
                         fontSize: '0.68rem',
                         fontWeight: 700,
@@ -1563,7 +1563,7 @@ export default function BudgetLedgerManager({
             style={{
               backgroundColor: 'var(--color-surface, #FFFFFF)',
               border: '1px solid var(--color-border, #E2E8F0)',
-              borderRadius: '3px',
+              borderRadius: 'var(--border-radius-md, 3px)',
               overflow: 'hidden',
             }}
           >
@@ -1622,7 +1622,7 @@ export default function BudgetLedgerManager({
                                     alignItems: 'center',
                                     gap: '0.25rem',
                                     padding: '0.15rem 0.45rem',
-                                    borderRadius: '3px',
+                                    borderRadius: 'var(--border-radius-md, 3px)',
                                     fontSize: '0.65rem',
                                     fontFamily: 'var(--font-technical-mono, monospace)',
                                     fontWeight: 700,
@@ -1651,7 +1651,7 @@ export default function BudgetLedgerManager({
                                 className="s2v-btn-ghost btn-pressable"
                                 onClick={() => startEditExpense(exp)}
                                 title="Edit purchase"
-                                style={{ background: 'none', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', padding: '0.2rem', cursor: 'pointer', color: 'var(--color-text, #0F172A)' }}
+                                style={{ background: 'none', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', padding: '0.2rem', cursor: 'pointer', color: 'var(--color-text, #0F172A)' }}
                               >
                                 <Edit2 size={11} />
                               </button>
@@ -1660,7 +1660,7 @@ export default function BudgetLedgerManager({
                                 className="s2v-btn-ghost btn-pressable"
                                 onClick={() => setExpenseToDelete(exp)}
                                 title="Delete purchase"
-                                style={{ background: 'none', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', padding: '0.2rem', cursor: 'pointer', color: '#B91C1C' }}
+                                style={{ background: 'none', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', padding: '0.2rem', cursor: 'pointer', color: '#B91C1C' }}
                               >
                                 <Trash2 size={11} />
                               </button>
@@ -1695,7 +1695,7 @@ export default function BudgetLedgerManager({
                   color: 'var(--color-muted, #64748B)',
                   backgroundColor: 'var(--color-surface, #FFFFFF)',
                   border: '1px solid var(--color-border, #E2E8F0)',
-                  borderRadius: '3px',
+                  borderRadius: 'var(--border-radius-md, 3px)',
                 }}
               >
                 No expense items recorded yet. Tap below to log a payment.
@@ -1717,7 +1717,7 @@ export default function BudgetLedgerManager({
                       padding: '0.75rem 0.85rem',
                       backgroundColor: 'var(--color-surface, #FFFFFF)',
                       border: '1px solid var(--color-border, #E2E8F0)',
-                      borderRadius: '3px',
+                      borderRadius: 'var(--border-radius-md, 3px)',
                       minHeight: '52px',
                       cursor: 'pointer',
                       boxSizing: 'border-box',
@@ -1745,7 +1745,7 @@ export default function BudgetLedgerManager({
                                 alignItems: 'center',
                                 gap: '0.2rem',
                                 padding: '0.1rem 0.35rem',
-                                borderRadius: '2px',
+                                borderRadius: 'var(--border-radius-xs, 2px)',
                                 fontSize: '0.62rem',
                                 fontWeight: 700,
                                 backgroundColor: colors.bg,
@@ -1771,7 +1771,7 @@ export default function BudgetLedgerManager({
                           fontSize: '0.62rem',
                           fontWeight: 700,
                           padding: '0.1rem 0.35rem',
-                          borderRadius: '2px',
+                          borderRadius: 'var(--border-radius-xs, 2px)',
                           backgroundColor: isPaidFull ? 'rgba(16, 185, 129, 0.12)' : 'rgba(217, 119, 6, 0.12)',
                           color: isPaidFull ? 'var(--color-green, #10B981)' : 'var(--color-amber, #D97706)',
                         }}
@@ -1826,7 +1826,7 @@ export default function BudgetLedgerManager({
             const isDisabled = !isBudgetFormValid || Boolean(isSyncing);
             return (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '0.75rem' }}>
-                <button type="button" onClick={closeModal} style={{ padding: '0.35rem 0.75rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', background: 'transparent', cursor: 'pointer' }}>
+                <button type="button" onClick={closeModal} style={{ padding: '0.35rem 0.75rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', background: 'transparent', cursor: 'pointer' }}>
                   CANCEL
                 </button>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -1841,7 +1841,7 @@ export default function BudgetLedgerManager({
                       fontSize: '0.7rem',
                       border: `1px solid ${isDisabled ? 'var(--color-border, #CBD5E1)' : 'var(--color-primary, #0F172A)'}`,
                       color: isDisabled ? 'var(--color-muted, #94A3B8)' : 'var(--color-primary, #0F172A)',
-                      borderRadius: '2px',
+                      borderRadius: 'var(--border-radius-xs, 2px)',
                       background: 'transparent',
                       cursor: isDisabled ? 'not-allowed' : 'pointer',
                       opacity: isDisabled ? 0.45 : 1,
@@ -1862,7 +1862,7 @@ export default function BudgetLedgerManager({
                       backgroundColor: isDisabled ? 'var(--color-muted, #94A3B8)' : 'var(--color-primary, #0F172A)',
                       color: '#FFFFFF',
                       border: 'none',
-                      borderRadius: '2px',
+                      borderRadius: 'var(--border-radius-xs, 2px)',
                       cursor: isDisabled ? 'not-allowed' : 'pointer',
                       opacity: isDisabled ? 0.45 : 1,
                     }}
@@ -1886,7 +1886,7 @@ export default function BudgetLedgerManager({
               value={formState.category || ''}
               onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))}
               placeholder="e.g. Venue & Catering"
-              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
               required
             />
             <datalist id="standard-categories">
@@ -1904,7 +1904,7 @@ export default function BudgetLedgerManager({
               value={formState.estimatedCost ?? ''}
               onChange={(e) => setFormState(prev => ({ ...prev, estimatedCost: e.target.value as any }))}
               placeholder="e.g. 15000"
-              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
               required
             />
           </div>
@@ -1917,7 +1917,7 @@ export default function BudgetLedgerManager({
               type="date"
               value={formState.dueDate || ''}
               onChange={(e) => setFormState(prev => ({ ...prev, dueDate: e.target.value }))}
-              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
             />
           </div>
         </form>
@@ -1946,7 +1946,7 @@ export default function BudgetLedgerManager({
             const isDisabled = !isExpenseFormValid || Boolean(isSyncing);
             return (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '0.75rem' }}>
-                <button type="button" onClick={closeExpenseModal} style={{ padding: '0.35rem 0.75rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', background: 'transparent', cursor: 'pointer' }}>
+                <button type="button" onClick={closeExpenseModal} style={{ padding: '0.35rem 0.75rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', background: 'transparent', cursor: 'pointer' }}>
                   CANCEL
                 </button>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -1961,7 +1961,7 @@ export default function BudgetLedgerManager({
                       fontSize: '0.7rem',
                       border: `1px solid ${isDisabled ? 'var(--color-border, #CBD5E1)' : 'var(--color-primary, #0F172A)'}`,
                       color: isDisabled ? 'var(--color-muted, #94A3B8)' : 'var(--color-primary, #0F172A)',
-                      borderRadius: '2px',
+                      borderRadius: 'var(--border-radius-xs, 2px)',
                       background: 'transparent',
                       cursor: isDisabled ? 'not-allowed' : 'pointer',
                       opacity: isDisabled ? 0.45 : 1,
@@ -1982,7 +1982,7 @@ export default function BudgetLedgerManager({
                       backgroundColor: isDisabled ? 'var(--color-muted, #94A3B8)' : 'var(--color-primary, #0F172A)',
                       color: '#FFFFFF',
                       border: 'none',
-                      borderRadius: '2px',
+                      borderRadius: 'var(--border-radius-xs, 2px)',
                       cursor: isDisabled ? 'not-allowed' : 'pointer',
                       opacity: isDisabled ? 0.45 : 1,
                     }}
@@ -2005,7 +2005,7 @@ export default function BudgetLedgerManager({
               value={expenseFormState.description || ''}
               onChange={(e) => setExpenseFormState(prev => ({ ...prev, description: e.target.value }))}
               placeholder="e.g. Caterer Deposit"
-              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
               required
             />
           </div>
@@ -2017,7 +2017,7 @@ export default function BudgetLedgerManager({
             <select
               value={expenseFormState.category || selectedCategoryId || allCategories[0] || ''}
               onChange={(e) => setExpenseFormState(prev => ({ ...prev, category: e.target.value }))}
-              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
               required
             >
               {allCategories.map(c => <option key={c} value={c}>{c}</option>)}
@@ -2035,7 +2035,7 @@ export default function BudgetLedgerManager({
                 value={expenseFormState.amount ?? ''}
                 onChange={(e) => setExpenseFormState(prev => ({ ...prev, amount: e.target.value as any, actualCost: Number(e.target.value), amountPaid: Number(e.target.value) }))}
                 placeholder="e.g. 3500"
-                style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+                style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
                 required
               />
             </div>
@@ -2048,7 +2048,7 @@ export default function BudgetLedgerManager({
                 type="date"
                 value={expenseFormState.purchaseDate || ''}
                 onChange={(e) => setExpenseFormState(prev => ({ ...prev, purchaseDate: e.target.value }))}
-                style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+                style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
               />
             </div>
           </div>
@@ -2079,7 +2079,7 @@ export default function BudgetLedgerManager({
                       alignItems: 'center',
                       gap: '0.25rem',
                       padding: '0.25rem 0.5rem',
-                      borderRadius: '3px',
+                      borderRadius: 'var(--border-radius-md, 3px)',
                       fontSize: '0.68rem',
                       fontFamily: 'var(--font-technical-mono, monospace)',
                       fontWeight: 700,
@@ -2106,7 +2106,7 @@ export default function BudgetLedgerManager({
               style={{
                 padding: '0.45rem 0.55rem',
                 border: '1px solid var(--color-border, #E2E8F0)',
-                borderRadius: '2px',
+                borderRadius: 'var(--border-radius-xs, 2px)',
                 fontFamily: 'var(--font-technical-mono, monospace)',
                 fontSize: '0.75rem',
                 marginTop: '0.2rem',
@@ -2129,7 +2129,7 @@ export default function BudgetLedgerManager({
               value={expenseFormState.notes || ''}
               onChange={(e) => setExpenseFormState(prev => ({ ...prev, notes: e.target.value }))}
               placeholder="e.g. Receipt #1049, paid via Visa"
-              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
+              style={{ padding: '0.45rem 0.55rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem' }}
             />
           </div>
         </form>
@@ -2154,7 +2154,7 @@ export default function BudgetLedgerManager({
             style={{
               backgroundColor: 'var(--color-surface, #FFFFFF)',
               border: '1px solid var(--color-border, #E2E8F0)',
-              borderRadius: '3px',
+              borderRadius: 'var(--border-radius-md, 3px)',
               maxWidth: '380px',
               width: '100%',
               padding: '1.25rem',
@@ -2173,7 +2173,7 @@ export default function BudgetLedgerManager({
               <button
                 type="button"
                 onClick={() => { setItemToDelete(null); setExpenseToDelete(null); }}
-                style={{ padding: '0.35rem 0.75rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', background: 'transparent', cursor: 'pointer' }}
+                style={{ padding: '0.35rem 0.75rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', background: 'transparent', cursor: 'pointer' }}
               >
                 CANCEL
               </button>
@@ -2183,7 +2183,7 @@ export default function BudgetLedgerManager({
                   if (itemToDelete) deleteBudget(itemToDelete.itemId);
                   if (expenseToDelete) deleteExpense(expenseToDelete.itemId);
                 }}
-                style={{ padding: '0.35rem 0.85rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', fontWeight: 700, backgroundColor: '#B91C1C', color: '#FFFFFF', border: 'none', borderRadius: '2px', cursor: 'pointer' }}
+                style={{ padding: '0.35rem 0.85rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.7rem', fontWeight: 700, backgroundColor: '#B91C1C', color: '#FFFFFF', border: 'none', borderRadius: 'var(--border-radius-xs, 2px)', cursor: 'pointer' }}
               >
                 CONFIRM DELETE
               </button>

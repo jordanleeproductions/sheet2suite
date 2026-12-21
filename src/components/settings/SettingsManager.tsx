@@ -948,7 +948,7 @@ export default function SettingsManager({
                             style={{
                               width: '38px',
                               height: '38px',
-                              borderRadius: '8px',
+                              borderRadius: 'var(--border-radius-md, 8px)',
                               backgroundColor: item.swatchBg,
                               border: '1.5px solid #E2E8F0',
                               display: 'flex',
@@ -1179,7 +1179,7 @@ export default function SettingsManager({
                       justifyContent: 'space-between',
                       padding: '0.55rem 0.65rem',
                       minHeight: '52px',
-                      borderRadius: '8px',
+                      borderRadius: 'var(--border-radius-md, 8px)',
                       backgroundColor: 'var(--color-bg, #F8FAFC)',
                       border: '1px solid var(--color-border, #E2E8F0)',
                       gap: '0.65rem',
@@ -1264,7 +1264,7 @@ export default function SettingsManager({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '0.55rem 0.75rem',
-                        borderRadius: '8px',
+                        borderRadius: 'var(--border-radius-md, 8px)',
                         backgroundColor: 'var(--color-bg, #F8FAFC)',
                         border: '1px solid var(--color-border, #E2E8F0)',
                         minHeight: '44px',
@@ -1373,7 +1373,7 @@ export default function SettingsManager({
                           <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-text, #0F172A)', wordBreak: 'break-all' }}>
                             {primaryUserEmail || googleUserEmail || 'Primary Account'}
                           </span>
-                          <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px', backgroundColor: 'var(--color-primary, #0F172A)', color: 'var(--color-on-primary, #FFFFFF)', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
+                          <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: 'var(--border-radius-sm, 4px)', backgroundColor: 'var(--color-primary, #0F172A)', color: 'var(--color-on-primary, #FFFFFF)', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
                             Owner · Primary
                           </span>
                         </div>
@@ -1423,7 +1423,7 @@ export default function SettingsManager({
                               <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-text, #0F172A)', wordBreak: 'break-all' }}>
                                 {email}
                               </span>
-                              <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px', backgroundColor: 'rgba(16, 185, 129, 0.12)', color: '#059669', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
+                              <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: 'var(--border-radius-sm, 4px)', backgroundColor: 'rgba(16, 185, 129, 0.12)', color: '#059669', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
                                 Co-Planner · Secondary
                               </span>
                             </div>
@@ -1494,7 +1494,7 @@ export default function SettingsManager({
                   <div
                     style={{
                       padding: '0.5rem 0.75rem',
-                      borderRadius: '6px',
+                      borderRadius: 'var(--border-radius-sm, 6px)',
                       fontSize: '0.74rem',
                       marginBottom: '0.75rem',
                       backgroundColor: partnerMsg.isError ? 'rgba(239, 68, 68, 0.08)' : 'rgba(16, 185, 129, 0.08)',
@@ -1540,7 +1540,7 @@ export default function SettingsManager({
                       onClick={() => setIsProModalOpen(true)}
                       style={{
                         padding: '0.35rem 0.75rem',
-                        borderRadius: '6px',
+                        borderRadius: 'var(--border-radius-sm, 6px)',
                         backgroundColor: '#D97706',
                         color: '#FFFFFF',
                         border: 'none',
@@ -1619,7 +1619,7 @@ export default function SettingsManager({
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '0.65rem 0.85rem',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--border-radius-md, 8px)',
                     backgroundColor: 'var(--color-bg, #F8FAFC)',
                     border: '1px solid var(--color-border, #E2E8F0)',
                     marginTop: '0.35rem',
@@ -1668,7 +1668,7 @@ export default function SettingsManager({
                 <p style={{ fontSize: '0.72rem', color: 'var(--color-muted, #64748B)', margin: '0.15rem 0 0.35rem 0' }}>
                   Designated Google Drive album folder where guest photos and vendor contracts are stored.
                 </p>
-                <div style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: '0.78rem', padding: '0.5rem 0.75rem', backgroundColor: 'var(--color-bg, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--color-border, #E2E8F0)' }}>
+                <div style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: '0.78rem', padding: '0.5rem 0.75rem', backgroundColor: 'var(--color-bg, #F8FAFC)', borderRadius: 'var(--border-radius-sm, 6px)', border: '1px solid var(--color-border, #E2E8F0)' }}>
                   {driveFolder || 'My Drive / Sheet2Vow'}
                 </div>
               </div>
@@ -2579,7 +2579,7 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'center',
     width: '32px',
     height: '32px',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: 'none',
     backgroundColor: 'transparent',
     color: 'var(--color-text, #0F172A)',
@@ -2661,7 +2661,7 @@ const styles: Record<string, React.CSSProperties> = {
   mobileIconBadge: {
     width: '32px',
     height: '32px',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -2706,7 +2706,7 @@ const styles: Record<string, React.CSSProperties> = {
   reassuranceNoticeBox: {
     padding: '0.75rem 0.95rem',
     backgroundColor: 'var(--color-bg, #F8FAFC)',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: '1px solid var(--color-border, #E2E8F0)',
     marginBottom: '1rem',
   },
@@ -2756,7 +2756,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.45rem 0.75rem',
     backgroundColor: 'var(--color-surface, #FFFFFF)',
     border: '1px solid var(--color-border, #E2E8F0)',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     color: 'var(--color-text, #0F172A)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
@@ -2802,7 +2802,7 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'flex-start',
     gap: '0.65rem',
     padding: '0.55rem 0.65rem',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: 'none',
     cursor: 'pointer',
     transition: 'all 0.12s ease',
@@ -2893,7 +2893,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   textInput: {
     padding: '0.625rem 0.8rem',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: '1px solid var(--color-border, #CBD5E1)',
     backgroundColor: 'var(--color-bg, #F8FAFC)',
     color: 'var(--color-text, #0F172A)',
@@ -2905,7 +2905,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   selectInput: {
     padding: '0.625rem 0.8rem',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: '1px solid var(--color-border, #CBD5E1)',
     backgroundColor: 'var(--color-bg, #F8FAFC)',
     color: 'var(--color-text, #0F172A)',
@@ -2917,7 +2917,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   textAreaInput: {
     padding: '0.625rem 0.8rem',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: '1px solid var(--color-border, #CBD5E1)',
     backgroundColor: 'var(--color-bg, #F8FAFC)',
     color: 'var(--color-text, #0F172A)',
@@ -2942,7 +2942,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     backgroundColor: 'var(--color-bg, #F8FAFC)',
     padding: '3px',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: '1px solid var(--color-border, #E2E8F0)',
     gap: '0.25rem',
   },
@@ -2953,7 +2953,7 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'center',
     gap: '0.35rem',
     padding: '0.45rem 0.5rem',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     border: 'none',
     cursor: 'pointer',
     fontFamily: 'var(--font-sans, system-ui)',
@@ -2990,7 +2990,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'inline-flex',
     alignItems: 'center',
     backgroundColor: 'var(--color-bg, #F8FAFC)',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: '1px solid var(--color-border, #E2E8F0)',
     padding: '2px',
   },
@@ -3000,7 +3000,7 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'center',
     width: '32px',
     height: '30px',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     border: 'none',
     backgroundColor: 'transparent',
     color: 'var(--color-text, #0F172A)',
@@ -3067,7 +3067,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.45rem 0.85rem',
     backgroundColor: 'transparent',
     border: '1px solid var(--color-border, #CBD5E1)',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
     fontWeight: 600,
@@ -3081,7 +3081,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.45rem 0.95rem',
     backgroundColor: 'var(--color-primary, #0284C7)',
     border: 'none',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
     fontWeight: 700,
@@ -3097,7 +3097,7 @@ const styles: Record<string, React.CSSProperties> = {
     backgroundColor: 'var(--color-primary, #0284C7)',
     color: '#FFFFFF',
     border: 'none',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
     fontWeight: 700,
@@ -3110,7 +3110,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.5rem 0.85rem',
     backgroundColor: 'var(--color-surface, #FFFFFF)',
     border: '1px solid var(--color-border, #CBD5E1)',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
     fontWeight: 600,
@@ -3125,7 +3125,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.55rem 0.95rem',
     backgroundColor: 'rgba(239, 68, 68, 0.08)',
     border: '1px solid rgba(239, 68, 68, 0.3)',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     color: '#DC2626',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
@@ -3147,7 +3147,7 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'center',
     width: '30px',
     height: '30px',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     border: '1px solid var(--color-border, #CBD5E1)',
     backgroundColor: 'var(--color-surface, #FFFFFF)',
     cursor: 'pointer',
@@ -3169,7 +3169,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   emptyNoticeBox: {
     padding: '0.85rem',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     backgroundColor: 'var(--color-bg, #F8FAFC)',
     border: '1px dashed var(--color-border, #CBD5E1)',
     fontSize: '0.72rem',
@@ -3182,7 +3182,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: '0.65rem',
     padding: '0.75rem 0.95rem',
     backgroundColor: 'rgba(16, 185, 129, 0.05)',
-    borderRadius: '8px',
+    borderRadius: 'var(--border-radius-md, 8px)',
     border: '1px solid rgba(16, 185, 129, 0.18)',
   },
   reorderBtn: {
@@ -3191,7 +3191,7 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'center',
     width: '26px',
     height: '26px',
-    borderRadius: '4px',
+    borderRadius: 'var(--border-radius-sm, 4px)',
     border: '1px solid var(--color-border, #CBD5E1)',
     backgroundColor: 'var(--color-surface, #FFFFFF)',
     cursor: 'pointer',
@@ -3204,7 +3204,7 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'center',
     width: '24px',
     height: '18px',
-    borderRadius: '4px',
+    borderRadius: 'var(--border-radius-sm, 4px)',
     border: '1px solid var(--color-border, #CBD5E1)',
     backgroundColor: 'var(--color-surface, #FFFFFF)',
     fontSize: '0.55rem',
@@ -3276,7 +3276,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.5rem 0.85rem',
     backgroundColor: 'transparent',
     border: '1px solid var(--color-border, #CBD5E1)',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
     fontWeight: 600,
@@ -3287,7 +3287,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.5rem 0.85rem',
     backgroundColor: 'rgba(239, 68, 68, 0.08)',
     border: '1px solid rgba(239, 68, 68, 0.25)',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
     fontWeight: 600,
@@ -3298,7 +3298,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.5rem 0.95rem',
     backgroundColor: 'var(--color-primary, #0284C7)',
     border: 'none',
-    borderRadius: '6px',
+    borderRadius: 'var(--border-radius-sm, 6px)',
     fontFamily: 'var(--font-sans, system-ui)',
     fontSize: '0.75rem',
     fontWeight: 700,

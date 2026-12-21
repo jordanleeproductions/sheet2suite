@@ -375,7 +375,7 @@ export default function DashboardMetrics({
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
-        borderRadius: '4px',
+        borderRadius: 'var(--border-radius-sm, 4px)',
         padding: '0.85rem 1.15rem',
         display: 'flex',
         flexDirection: 'column',
@@ -443,7 +443,7 @@ export default function DashboardMetrics({
                   padding: '0.2rem 0.5rem',
                   fontSize: '0.65rem',
                   fontFamily: 'var(--font-technical-mono, monospace)',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--border-radius-xs, 2px)',
                   border: `1px solid ${isActive ? 'var(--color-primary, #0F172A)' : 'var(--color-border, #CBD5E1)'}`,
                   backgroundColor: isActive ? 'var(--color-primary, #0F172A)' : 'transparent',
                   color: isActive ? '#FFFFFF' : 'var(--color-muted, #64748B)',
@@ -468,7 +468,7 @@ export default function DashboardMetrics({
             padding: '0.85rem 1rem',
             backgroundColor: 'rgba(16, 185, 129, 0.05)',
             border: '1px solid rgba(16, 185, 129, 0.2)',
-            borderRadius: '3px',
+            borderRadius: 'var(--border-radius-md, 3px)',
           }}
         >
           <CheckCircle2 size={18} style={{ color: '#10B981', flexShrink: 0 }} />
@@ -504,7 +504,7 @@ export default function DashboardMetrics({
                 style={{
                   backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
                   border: `1px solid ${item.isOverdue ? '#FCA5A5' : 'var(--color-border, #E2E8F0)'}`,
-                  borderRadius: '3px',
+                  borderRadius: 'var(--border-radius-md, 3px)',
                   padding: '0.65rem 0.85rem',
                   display: 'flex',
                   flexDirection: 'column',
@@ -540,7 +540,7 @@ export default function DashboardMetrics({
                       fontSize: '0.6rem',
                       fontWeight: 700,
                       padding: '0.12rem 0.45rem',
-                      borderRadius: '2px',
+                      borderRadius: 'var(--border-radius-xs, 2px)',
                       backgroundColor: item.isOverdue
                         ? '#FEE2E2'
                         : (item.isDueToday ? '#FEF3C7' : 'rgba(15, 23, 42, 0.06)'),
@@ -614,7 +614,7 @@ export default function DashboardMetrics({
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
-        borderRadius: '3px',
+        borderRadius: 'var(--border-radius-md, 3px)',
         padding: '0.85rem 1rem',
         display: 'flex',
         flexDirection: 'column',
@@ -674,7 +674,7 @@ export default function DashboardMetrics({
           padding: '0.5rem 0.75rem',
           backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
           border: '1px solid var(--color-border, #E2E8F0)',
-          borderRadius: '2px',
+          borderRadius: 'var(--border-radius-xs, 2px)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
@@ -721,7 +721,7 @@ export default function DashboardMetrics({
             height: '8px',
             backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
             border: '1px solid var(--color-border, #E2E8F0)',
-            borderRadius: '2px',
+            borderRadius: 'var(--border-radius-xs, 2px)',
             overflow: 'hidden',
           }}
         >
@@ -753,7 +753,7 @@ export default function DashboardMetrics({
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
-        borderRadius: '3px',
+        borderRadius: 'var(--border-radius-md, 3px)',
         padding: '0.85rem 1rem',
         display: 'flex',
         flexDirection: 'column',
@@ -794,7 +794,7 @@ export default function DashboardMetrics({
         backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
         border: '1px solid var(--color-border, #E2E8F0)',
         padding: '0.5rem 0.4rem',
-        borderRadius: '2px',
+        borderRadius: 'var(--border-radius-xs, 2px)',
         textAlign: 'center',
       }}>
         <div>
@@ -836,7 +836,7 @@ export default function DashboardMetrics({
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
-        borderRadius: '3px',
+        borderRadius: 'var(--border-radius-md, 3px)',
         padding: '0.85rem 1rem',
         display: 'flex',
         flexDirection: 'column',
@@ -876,7 +876,7 @@ export default function DashboardMetrics({
         backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
         border: '1px solid var(--color-border, #E2E8F0)',
         padding: '0.5rem 0.4rem',
-        borderRadius: '2px',
+        borderRadius: 'var(--border-radius-xs, 2px)',
         textAlign: 'center',
       }}>
         <div>
@@ -912,7 +912,7 @@ export default function DashboardMetrics({
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
-        borderRadius: '3px',
+        borderRadius: 'var(--border-radius-md, 3px)',
         padding: '0.85rem 1rem',
         display: 'flex',
         flexDirection: 'column',
@@ -952,7 +952,7 @@ export default function DashboardMetrics({
         backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
         border: '1px solid var(--color-border, #E2E8F0)',
         padding: '0.5rem 0.4rem',
-        borderRadius: '2px',
+        borderRadius: 'var(--border-radius-xs, 2px)',
         textAlign: 'center',
       }}>
         <div>
@@ -988,7 +988,7 @@ export default function DashboardMetrics({
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
-        borderRadius: '3px',
+        borderRadius: 'var(--border-radius-md, 3px)',
         padding: '0.85rem 1rem',
         display: 'flex',
         flexDirection: 'column',
@@ -1028,7 +1028,7 @@ export default function DashboardMetrics({
         backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
         border: '1px solid var(--color-border, #E2E8F0)',
         padding: '0.5rem 0.4rem',
-        borderRadius: '2px',
+        borderRadius: 'var(--border-radius-xs, 2px)',
         textAlign: 'center',
       }}>
         <div>
@@ -1064,7 +1064,7 @@ export default function DashboardMetrics({
       style={{
         backgroundColor: 'var(--color-surface, #FFFFFF)',
         border: '1px solid var(--color-border, #E2E8F0)',
-        borderRadius: '3px',
+        borderRadius: 'var(--border-radius-md, 3px)',
         padding: '0.85rem 1rem',
         display: 'flex',
         flexDirection: 'column',
@@ -1104,7 +1104,7 @@ export default function DashboardMetrics({
         backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
         border: '1px solid var(--color-border, #E2E8F0)',
         padding: '0.5rem 0.4rem',
-        borderRadius: '2px',
+        borderRadius: 'var(--border-radius-xs, 2px)',
         textAlign: 'center',
       }}>
         <div>
@@ -1195,7 +1195,7 @@ export default function DashboardMetrics({
                 backgroundColor: planningStatusStyles.labelBg,
                 border: planningStatusStyles.labelBorder,
                 padding: '0.15rem 0.45rem',
-                borderRadius: '3px',
+                borderRadius: 'var(--border-radius-md, 3px)',
               }}
             >
               <span
@@ -1279,7 +1279,7 @@ export default function DashboardMetrics({
             width: '100%',
             height: '3px',
             backgroundColor: planningStatusStyles.progressBarTrack,
-            borderRadius: '2px',
+            borderRadius: 'var(--border-radius-xs, 2px)',
             overflow: 'hidden',
           }}
           title={`Overall Planning Completion: ${overallPlanningPercent}%`}
@@ -1289,7 +1289,7 @@ export default function DashboardMetrics({
               height: '100%',
               width: `${Math.min(Math.max(overallPlanningPercent, 0), 100)}%`,
               backgroundColor: planningStatusStyles.progressBarFill,
-              borderRadius: '2px',
+              borderRadius: 'var(--border-radius-xs, 2px)',
               transition: 'width 0.4s ease-out',
             }}
           />
@@ -1312,7 +1312,7 @@ export default function DashboardMetrics({
           style={{
             backgroundColor: 'var(--color-surface, #FFFFFF)',
             border: '1px solid var(--color-border, #E2E8F0)',
-            borderRadius: '4px',
+            borderRadius: 'var(--border-radius-sm, 4px)',
             padding: '1rem 1.15rem',
             display: 'flex',
             flexDirection: 'column',
@@ -1431,7 +1431,7 @@ export default function DashboardMetrics({
           style={{
             backgroundColor: 'var(--color-surface, #FFFFFF)',
             border: '1px solid var(--color-border, #E2E8F0)',
-            borderRadius: '4px',
+            borderRadius: 'var(--border-radius-sm, 4px)',
             padding: '1rem 1.15rem',
             display: 'flex',
             flexDirection: 'column',
@@ -1505,7 +1505,7 @@ export default function DashboardMetrics({
                 position: 'relative',
                 height: '6px',
                 backgroundColor: 'var(--color-bg-pane, #F1F5F9)',
-                borderRadius: '3px',
+                borderRadius: 'var(--border-radius-md, 3px)',
                 overflow: 'hidden',
               }}
             >
@@ -1533,7 +1533,7 @@ export default function DashboardMetrics({
           style={{
             backgroundColor: 'var(--color-surface, #FFFFFF)',
             border: '1px solid var(--color-border, #E2E8F0)',
-            borderRadius: '4px',
+            borderRadius: 'var(--border-radius-sm, 4px)',
             padding: '1rem 1.15rem',
             display: 'flex',
             flexDirection: 'column',
@@ -1606,7 +1606,7 @@ export default function DashboardMetrics({
                   fontSize: '0.65rem',
                   fontFamily: 'var(--font-technical-mono, monospace)',
                   padding: '0.15rem 0.4rem',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--border-radius-xs, 2px)',
                   backgroundColor: pendingCount > 0 ? 'rgba(245, 158, 11, 0.12)' : 'var(--color-bg-pane, #F1F5F9)',
                   color: pendingCount > 0 ? '#B45309' : 'var(--color-muted, #64748B)',
                   fontWeight: 600,
@@ -1619,7 +1619,7 @@ export default function DashboardMetrics({
                   fontSize: '0.65rem',
                   fontFamily: 'var(--font-technical-mono, monospace)',
                   padding: '0.15rem 0.4rem',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--border-radius-xs, 2px)',
                   backgroundColor: 'var(--color-bg-pane, #F1F5F9)',
                   color: 'var(--color-muted, #64748B)',
                 }}

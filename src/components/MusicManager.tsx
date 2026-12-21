@@ -676,7 +676,7 @@ export default function MusicManager({
             alignItems: 'center',
             gap: '0.35rem',
             padding: compact ? '0.25rem 0.5rem' : '0.32rem 0.65rem',
-            borderRadius: '6px',
+            borderRadius: 'var(--border-radius-sm, 6px)',
             backgroundColor: '#1DB95415',
             color: '#1DB954',
             border: '1px solid #1DB95440',
@@ -704,7 +704,7 @@ export default function MusicManager({
             alignItems: 'center',
             gap: '0.35rem',
             padding: compact ? '0.25rem 0.5rem' : '0.32rem 0.65rem',
-            borderRadius: '6px',
+            borderRadius: 'var(--border-radius-sm, 6px)',
             backgroundColor: '#FF000012',
             color: '#DC2626',
             border: '1px solid #FF000030',
@@ -758,7 +758,7 @@ export default function MusicManager({
         textTransform: 'uppercase',
         letterSpacing: '0.04em',
         padding: '0.18rem 0.45rem',
-        borderRadius: '4px',
+        borderRadius: 'var(--border-radius-sm, 4px)',
         backgroundColor: bg,
         color: color,
         border: `1px solid ${border}`,
@@ -801,7 +801,7 @@ export default function MusicManager({
         fontWeight: 800,
         letterSpacing: '0.04em',
         padding: '0.18rem 0.45rem',
-        borderRadius: '4px',
+        borderRadius: 'var(--border-radius-sm, 4px)',
         backgroundColor: bg,
         color: color,
         border: `1px solid ${border}`,
@@ -1165,7 +1165,7 @@ export default function MusicManager({
                 backgroundColor: 'var(--color-bg-subtle, #f1f5f9)',
                 color: 'var(--color-primary, #0f172a)',
                 padding: '0.15rem 0.45rem',
-                borderRadius: '4px',
+                borderRadius: 'var(--border-radius-sm, 4px)',
                 border: '1px solid var(--color-border, #e2e8f0)',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -1187,7 +1187,7 @@ export default function MusicManager({
                 backgroundColor: 'var(--color-bg-subtle, #f1f5f9)',
                 color: 'var(--color-primary, #0f172a)',
                 padding: '0.15rem 0.45rem',
-                borderRadius: '4px',
+                borderRadius: 'var(--border-radius-sm, 4px)',
                 border: '1px solid var(--color-border, #e2e8f0)',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -1209,7 +1209,7 @@ export default function MusicManager({
                 backgroundColor: 'var(--color-bg-subtle, #f1f5f9)',
                 color: 'var(--color-primary, #0f172a)',
                 padding: '0.15rem 0.45rem',
-                borderRadius: '4px',
+                borderRadius: 'var(--border-radius-sm, 4px)',
                 border: '1px solid var(--color-border, #e2e8f0)',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -1282,7 +1282,7 @@ export default function MusicManager({
                         color: '#8B5CF6',
                         border: '1px solid #8B5CF630',
                         padding: '0.15rem 0.4rem',
-                        borderRadius: '4px',
+                        borderRadius: 'var(--border-radius-sm, 4px)',
                       }}>
                         🔥 {item.requestCount} REQUESTS
                       </span>
@@ -1302,7 +1302,7 @@ export default function MusicManager({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        borderRadius: '4px',
+                        borderRadius: 'var(--border-radius-sm, 4px)',
                       }}
                       title="Edit Track Details"
                     >
@@ -1320,7 +1320,7 @@ export default function MusicManager({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        borderRadius: '4px',
+                        borderRadius: 'var(--border-radius-sm, 4px)',
                       }}
                       title="Delete Track"
                     >
@@ -1365,7 +1365,7 @@ export default function MusicManager({
                     padding: '0.5rem 0.65rem',
                     backgroundColor: 'var(--color-bg-subtle, #f8fafc)',
                     border: '1px solid var(--color-border, #f1f5f9)',
-                    borderRadius: '6px',
+                    borderRadius: 'var(--border-radius-sm, 6px)',
                     fontSize: '0.74rem',
                     fontStyle: 'italic',
                     color: isBanned ? 'var(--color-red, #ef4444)' : 'var(--color-text, #334155)',
@@ -1491,7 +1491,7 @@ export default function MusicManager({
                             color: 'var(--color-muted, #64748b)',
                             cursor: 'pointer',
                             padding: '4px',
-                            borderRadius: '4px',
+                            borderRadius: 'var(--border-radius-sm, 4px)',
                           }}
                           title="Edit"
                         >
@@ -1507,7 +1507,7 @@ export default function MusicManager({
                             color: 'var(--color-red, #ef4444)',
                             cursor: 'pointer',
                             padding: '4px',
-                            borderRadius: '4px',
+                            borderRadius: 'var(--border-radius-sm, 4px)',
                           }}
                           title="Delete"
                         >
@@ -1557,7 +1557,7 @@ export default function MusicManager({
               style={{
                 marginTop: '0.5rem',
                 padding: '0.45rem 1rem',
-                borderRadius: '6px',
+                borderRadius: 'var(--border-radius-sm, 6px)',
                 border: '1px solid var(--color-border, #cbd5e1)',
                 backgroundColor: 'var(--color-surface, #ffffff)',
                 color: 'var(--color-primary, #0f172a)',
@@ -1576,7 +1576,7 @@ export default function MusicManager({
               style={{
                 marginTop: '0.5rem',
                 padding: '0.5rem 1.25rem',
-                borderRadius: '6px',
+                borderRadius: 'var(--border-radius-sm, 6px)',
                 border: 'none',
                 backgroundColor: 'var(--color-primary, #0f172a)',
                 color: 'var(--color-on-primary, #ffffff)',
@@ -1632,7 +1632,7 @@ export default function MusicManager({
               style={{
                 width: '100%',
                 height: '6px',
-                borderRadius: '3px',
+                borderRadius: 'var(--border-radius-md, 3px)',
                 backgroundColor: 'var(--color-border, rgba(15, 23, 42, 0.12))',
                 cursor: 'pointer',
                 position: 'relative',
@@ -1647,7 +1647,7 @@ export default function MusicManager({
                 bottom: 0,
                 width: `${audioProgress}%`,
                 backgroundColor: 'var(--color-primary, #0f172a)',
-                borderRadius: '3px',
+                borderRadius: 'var(--border-radius-md, 3px)',
                 transition: 'width 0.1s linear',
               }} />
             </div>
@@ -1810,7 +1810,7 @@ export default function MusicManager({
                       fontWeight: 600,
                       cursor: 'pointer',
                       padding: '6px 8px',
-                      borderRadius: '6px',
+                      borderRadius: 'var(--border-radius-sm, 6px)',
                     }}
                   >
                     <Trash2 size={15} />
@@ -1824,7 +1824,7 @@ export default function MusicManager({
                     onClick={closeModal}
                     style={{
                       padding: '9px 16px',
-                      borderRadius: '8px',
+                      borderRadius: 'var(--border-radius-md, 8px)',
                       border: '1px solid var(--color-border, #e2e8f0)',
                       backgroundColor: 'var(--color-surface, #ffffff)',
                       color: 'var(--color-text, #1a202c)',
@@ -1845,7 +1845,7 @@ export default function MusicManager({
                       onClick={(e) => saveItem(e, true)}
                       style={{
                         padding: '9px 16px',
-                        borderRadius: '8px',
+                        borderRadius: 'var(--border-radius-md, 8px)',
                         border: `1.5px solid ${isDisabled ? 'var(--color-border, #cbd5e1)' : 'var(--color-primary, #0F172A)'}`,
                         backgroundColor: 'var(--color-surface, #ffffff)',
                         color: isDisabled ? 'var(--color-muted, #94a3b8)' : 'var(--color-primary, #0F172A)',
@@ -1867,7 +1867,7 @@ export default function MusicManager({
                     title={!isTrackFormValid ? 'Enter Song Title and Artist to enable saving' : undefined}
                     style={{
                       padding: '9px 20px',
-                      borderRadius: '8px',
+                      borderRadius: 'var(--border-radius-md, 8px)',
                       border: 'none',
                       backgroundColor: isDisabled ? 'var(--color-muted, #94a3b8)' : 'var(--color-primary, #0F172A)',
                       color: isDisabled ? '#ffffff' : 'var(--color-on-primary, #ffffff)',
@@ -1900,7 +1900,7 @@ export default function MusicManager({
                   style={{
                     width: '100%',
                     padding: '10px 36px 10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--border-radius-md, 8px)',
                     border: '1px solid var(--color-border, #e2e8f0)',
                     backgroundColor: 'var(--color-surface, #ffffff)',
                     color: 'var(--color-text, #1a202c)',
@@ -1941,7 +1941,7 @@ export default function MusicManager({
                     right: 0,
                     backgroundColor: 'var(--color-surface, #ffffff)',
                     border: '2px solid var(--color-primary, #0F172A)',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--border-radius-md, 8px)',
                     boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
                     zIndex: 9999,
                     maxHeight: '220px',
@@ -1965,7 +1965,7 @@ export default function MusicManager({
                         }}
                       >
                         {track.artworkUrl60 && (
-                          <img src={track.artworkUrl60} alt="" style={{ width: '32px', height: '32px', borderRadius: '4px', objectFit: 'cover' }} />
+                          <img src={track.artworkUrl60} alt="" style={{ width: '32px', height: '32px', borderRadius: 'var(--border-radius-sm, 4px)', objectFit: 'cover' }} />
                         )}
                         <div style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
                           <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text, #0f172a)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{track.trackName}</div>
@@ -1995,7 +1995,7 @@ export default function MusicManager({
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--border-radius-md, 8px)',
                     border: '1px solid var(--color-border, #e2e8f0)',
                     backgroundColor: 'var(--color-surface, #ffffff)',
                     color: 'var(--color-text, #1a202c)',
@@ -2017,7 +2017,7 @@ export default function MusicManager({
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--border-radius-md, 8px)',
                     border: '1px solid var(--color-border, #e2e8f0)',
                     backgroundColor: 'var(--color-surface, #ffffff)',
                     color: 'var(--color-text, #1a202c)',
@@ -2041,7 +2041,7 @@ export default function MusicManager({
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--border-radius-md, 8px)',
                     border: '1px solid var(--color-border, #e2e8f0)',
                     backgroundColor: 'var(--color-surface, #ffffff)',
                     color: 'var(--color-text, #1a202c)',
@@ -2069,7 +2069,7 @@ export default function MusicManager({
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: 'var(--border-radius-md, 8px)',
                     border: '1px solid var(--color-border, #e2e8f0)',
                     backgroundColor: 'var(--color-surface, #ffffff)',
                     color: 'var(--color-text, #1a202c)',
@@ -2107,7 +2107,7 @@ export default function MusicManager({
                 style={{
                   width: '100%',
                   padding: '10px 12px',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--border-radius-md, 8px)',
                   border: '1px solid var(--color-border, #e2e8f0)',
                   backgroundColor: 'var(--color-surface, #ffffff)',
                   color: 'var(--color-text, #1a202c)',
@@ -2128,7 +2128,7 @@ export default function MusicManager({
                 style={{
                   width: '100%',
                   padding: '10px 12px',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--border-radius-md, 8px)',
                   border: '1px solid var(--color-border, #e2e8f0)',
                   backgroundColor: 'var(--color-surface, #ffffff)',
                   color: 'var(--color-text, #1a202c)',
@@ -2212,7 +2212,7 @@ export default function MusicManager({
                     backgroundColor: 'transparent',
                     color: 'var(--color-text, #0f172a)',
                     border: '1px solid var(--color-border, #cbd5e1)',
-                    borderRadius: '6px',
+                    borderRadius: 'var(--border-radius-sm, 6px)',
                     padding: '0.5rem 1rem',
                     cursor: 'pointer',
                     minHeight: '38px',
@@ -2232,7 +2232,7 @@ export default function MusicManager({
                     backgroundColor: 'var(--color-red, #dc2626)',
                     color: '#ffffff',
                     border: 'none',
-                    borderRadius: '6px',
+                    borderRadius: 'var(--border-radius-sm, 6px)',
                     padding: '0.5rem 1.25rem',
                     cursor: 'pointer',
                     minHeight: '38px',

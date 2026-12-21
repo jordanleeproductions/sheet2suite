@@ -457,7 +457,7 @@ export default function AdminDashboardTab({
               fontFamily: 'var(--font-mono)',
               backgroundColor: 'rgba(99, 102, 241, 0.08)',
               padding: '1px 6px',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               All Accounts
             </span>
@@ -494,7 +494,7 @@ export default function AdminDashboardTab({
               fontWeight: 700,
               backgroundColor: 'rgba(99, 102, 241, 0.08)',
               padding: '1px 6px',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               {coUserAttachmentRate}% attached
             </span>
@@ -531,7 +531,7 @@ export default function AdminDashboardTab({
               fontWeight: 700,
               backgroundColor: 'rgba(139, 92, 246, 0.1)',
               padding: '1px 6px',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               {multiProductRate}% cross-suite
             </span>
@@ -590,7 +590,7 @@ export default function AdminDashboardTab({
               width: '100%',
               height: '8px',
               backgroundColor: 'var(--color-bg-subtle)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
               overflow: 'hidden',
               display: 'flex',
               border: '1px solid var(--color-border)',
@@ -615,7 +615,7 @@ export default function AdminDashboardTab({
               padding: '0.65rem 0.75rem',
               backgroundColor: 'var(--color-bg-subtle)',
               border: '1px solid var(--color-border)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               <div style={{ fontSize: '0.65rem', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>SOLO INSTANCES</div>
               <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: 'var(--color-text)', marginTop: '2px' }}>
@@ -631,7 +631,7 @@ export default function AdminDashboardTab({
               padding: '0.65rem 0.75rem',
               backgroundColor: 'rgba(99, 102, 241, 0.05)',
               border: '1px solid rgba(99, 102, 241, 0.25)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               <div style={{ fontSize: '0.65rem', color: 'var(--color-primary)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>2-USER PAIRS</div>
               <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: 'var(--color-primary)', marginTop: '2px' }}>
@@ -647,7 +647,7 @@ export default function AdminDashboardTab({
               padding: '0.65rem 0.75rem',
               backgroundColor: 'rgba(5, 150, 105, 0.05)',
               border: '1px solid rgba(5, 150, 105, 0.25)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               <div style={{ fontSize: '0.65rem', color: '#059669', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>PRO MULTI-TEAMS</div>
               <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: '#059669', marginTop: '2px' }}>
@@ -667,7 +667,7 @@ export default function AdminDashboardTab({
             padding: '0.65rem 0.85rem',
             backgroundColor: 'var(--color-bg-subtle)',
             border: '1px solid var(--color-border)',
-            borderRadius: '4px',
+            borderRadius: 'var(--border-radius-sm, 4px)',
             fontSize: '0.75rem',
           }}>
             <span style={{ color: 'var(--color-muted)' }}>Total Secondary Seats Attached:</span>
@@ -686,7 +686,7 @@ export default function AdminDashboardTab({
               padding: '0.55rem 0.85rem',
               backgroundColor: 'transparent',
               border: '1px solid var(--color-border)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
               fontSize: '0.75rem',
               fontFamily: 'var(--font-mono)',
               fontWeight: 700,
@@ -738,7 +738,7 @@ export default function AdminDashboardTab({
               padding: '0.65rem 0.75rem',
               backgroundColor: 'rgba(5, 150, 105, 0.05)',
               border: '1px solid rgba(5, 150, 105, 0.25)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               <div style={{ fontSize: '0.65rem', color: '#059669', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>SHEET2VOW</div>
               <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: '#059669', marginTop: '2px' }}>
@@ -753,7 +753,7 @@ export default function AdminDashboardTab({
               padding: '0.65rem 0.75rem',
               backgroundColor: 'rgba(59, 130, 246, 0.05)',
               border: '1px solid rgba(59, 130, 246, 0.25)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               <div style={{ fontSize: '0.65rem', color: '#3B82F6', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>SHEET2VAULT</div>
               <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: '#3B82F6', marginTop: '2px' }}>
@@ -768,7 +768,7 @@ export default function AdminDashboardTab({
               padding: '0.65rem 0.75rem',
               backgroundColor: 'rgba(139, 92, 246, 0.05)',
               border: '1px solid rgba(139, 92, 246, 0.25)',
-              borderRadius: '4px',
+              borderRadius: 'var(--border-radius-sm, 4px)',
             }}>
               <div style={{ fontSize: '0.65rem', color: '#8B5CF6', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>BOTH VOW + VAULT</div>
               <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: '#8B5CF6', marginTop: '2px' }}>
@@ -820,7 +820,7 @@ export default function AdminDashboardTab({
                   padding: '0.35rem 0.5rem 0.35rem 1.7rem',
                   fontSize: '0.75rem',
                   fontFamily: 'var(--font-sans)',
-                  borderRadius: '4px',
+                  borderRadius: 'var(--border-radius-sm, 4px)',
                   border: '1px solid var(--color-border)',
                   backgroundColor: 'var(--color-bg-subtle)',
                   color: 'var(--color-text)',
@@ -829,14 +829,14 @@ export default function AdminDashboardTab({
                 }}
               />
             </div>
-            <div style={{ display: 'inline-flex', backgroundColor: 'var(--color-bg-subtle)', padding: '2px', borderRadius: '4px', border: '1px solid var(--color-border)' }}>
+            <div style={{ display: 'inline-flex', backgroundColor: 'var(--color-bg-subtle)', padding: '2px', borderRadius: 'var(--border-radius-sm, 4px)', border: '1px solid var(--color-border)' }}>
               <button
                 type="button"
                 onClick={() => setUserRosterFilter('multi')}
                 style={{
                   padding: '3px 8px',
                   border: 'none',
-                  borderRadius: '3px',
+                  borderRadius: 'var(--border-radius-md, 3px)',
                   fontSize: '0.6875rem',
                   fontFamily: 'var(--font-mono)',
                   fontWeight: 700,
@@ -853,7 +853,7 @@ export default function AdminDashboardTab({
                 style={{
                   padding: '3px 8px',
                   border: 'none',
-                  borderRadius: '3px',
+                  borderRadius: 'var(--border-radius-md, 3px)',
                   fontSize: '0.6875rem',
                   fontFamily: 'var(--font-mono)',
                   fontWeight: 700,
@@ -872,7 +872,7 @@ export default function AdminDashboardTab({
             maxHeight: '180px',
             overflowY: 'auto',
             border: '1px solid var(--color-border)',
-            borderRadius: '4px',
+            borderRadius: 'var(--border-radius-sm, 4px)',
             backgroundColor: 'var(--color-bg-subtle)',
             display: 'flex',
             flexDirection: 'column',
@@ -923,7 +923,7 @@ export default function AdminDashboardTab({
                             fontFamily: 'var(--font-mono)',
                             fontWeight: 800,
                             padding: '1px 5px',
-                            borderRadius: '3px',
+                            borderRadius: 'var(--border-radius-md, 3px)',
                             backgroundColor: isVow ? 'rgba(5, 150, 105, 0.1)' : isVault ? 'rgba(59, 130, 246, 0.1)' : 'var(--color-surface)',
                             color: isVow ? '#059669' : isVault ? '#3B82F6' : 'var(--color-text)',
                             border: `1px solid ${isVow ? 'rgba(5, 150, 105, 0.3)' : isVault ? 'rgba(59, 130, 246, 0.3)' : 'var(--color-border)'}`,
@@ -941,7 +941,7 @@ export default function AdminDashboardTab({
                         backgroundColor: '#8B5CF6',
                         color: '#ffffff',
                         padding: '1px 4px',
-                        borderRadius: '2px',
+                        borderRadius: 'var(--border-radius-xs, 2px)',
                       }}>
                         MULTI
                       </span>
@@ -1019,7 +1019,7 @@ export default function AdminDashboardTab({
                         fontFamily: 'var(--font-mono)',
                         fontWeight: 800,
                         padding: '1px 5px',
-                        borderRadius: '4px',
+                        borderRadius: 'var(--border-radius-sm, 4px)',
                         backgroundColor: ws.productName === 'Sheet2Vault' ? 'rgba(59, 130, 246, 0.1)' : 'var(--color-bg-subtle)',
                         color: ws.productName === 'Sheet2Vault' ? '#3B82F6' : 'var(--color-primary)',
                         border: '1px solid var(--color-border)',
@@ -1046,7 +1046,7 @@ export default function AdminDashboardTab({
                         padding: '4px 8px',
                         backgroundColor: 'var(--color-bg-subtle)',
                         border: '1px solid var(--color-border)',
-                        borderRadius: '4px',
+                        borderRadius: 'var(--border-radius-sm, 4px)',
                         fontSize: '0.6875rem',
                         fontWeight: 700,
                         fontFamily: 'var(--font-mono)',
@@ -1066,7 +1066,7 @@ export default function AdminDashboardTab({
                           padding: '4px 8px',
                           backgroundColor: 'var(--color-green-muted, #ECFDF5)',
                           border: '1px solid rgba(5, 150, 105, 0.3)',
-                          borderRadius: '4px',
+                          borderRadius: 'var(--border-radius-sm, 4px)',
                           fontSize: '0.6875rem',
                           fontWeight: 700,
                           fontFamily: 'var(--font-mono)',
@@ -1111,11 +1111,11 @@ export default function AdminDashboardTab({
               Workspace documents and license records persist reliably in production with real-time replication.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-              <div style={{ padding: '0.5rem 0.75rem', backgroundColor: 'var(--color-bg-subtle)', border: '1px solid var(--color-border)', borderRadius: '4px' }}>
+              <div style={{ padding: '0.5rem 0.75rem', backgroundColor: 'var(--color-bg-subtle)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-sm, 4px)' }}>
                 <div style={{ fontSize: '0.65rem', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}>AUTH SCOPE</div>
                 <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-text)', marginTop: '2px' }}>drive.file + email</div>
               </div>
-              <div style={{ padding: '0.5rem 0.75rem', backgroundColor: 'var(--color-bg-subtle)', border: '1px solid var(--color-border)', borderRadius: '4px' }}>
+              <div style={{ padding: '0.5rem 0.75rem', backgroundColor: 'var(--color-bg-subtle)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-sm, 4px)' }}>
                 <div style={{ fontSize: '0.65rem', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}>OAUTH CLIENT</div>
                 <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-text)', marginTop: '2px' }}>Connected</div>
               </div>

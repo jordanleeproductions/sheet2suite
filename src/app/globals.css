@@ -247,6 +247,85 @@ input[placeholder*="Spreadsheet ID"] {
 }
 
 /* ========================================================
+   Soft Ceramic Layer 1: Platform-Wide Radius & Surface Consistency
+   Normalizes legacy hardcoded 2px–8px inline radii & card classes
+   across Vow, Admin, and Hub (excluding print previews & circular avatars)
+   ======================================================== */
+:root:not([data-style]) [class*="card"]:not(.avatar-circle):not(.rounded-circle):not([data-circle="true"]):not([class*="print"]),
+:root:not([data-style]) [class*="Card"]:not(.avatar-circle):not(.rounded-circle):not([data-circle="true"]):not([class*="print"]),
+:root:not([data-style]) [class*="panel"]:not(.avatar-circle):not(.rounded-circle):not([class*="print"]),
+:root:not([data-style]) [class*="Panel"]:not(.avatar-circle):not(.rounded-circle):not([class*="print"]),
+:root:not([data-style]) [class*="modal"]:not([class*="overlay"]):not([class*="Overlay"]):not([class*="print"]),
+:root:not([data-style]) [class*="Modal"]:not([class*="overlay"]):not([class*="Overlay"]):not([class*="print"]),
+:root:not([data-style]) [class*="popover"],
+:root:not([data-style]) [class*="Popover"],
+[data-style='soft-ceramic'] [class*="card"]:not(.avatar-circle):not(.rounded-circle):not([data-circle="true"]):not([class*="print"]),
+[data-style='soft-ceramic'] [class*="Card"]:not(.avatar-circle):not(.rounded-circle):not([data-circle="true"]):not([class*="print"]),
+[data-style='soft-ceramic'] [class*="panel"]:not(.avatar-circle):not(.rounded-circle):not([class*="print"]),
+[data-style='soft-ceramic'] [class*="Panel"]:not(.avatar-circle):not(.rounded-circle):not([class*="print"]),
+[data-style='soft-ceramic'] [class*="modal"]:not([class*="overlay"]):not([class*="Overlay"]):not([class*="print"]),
+[data-style='soft-ceramic'] [class*="Modal"]:not([class*="overlay"]):not([class*="Overlay"]):not([class*="print"]),
+[data-style='soft-ceramic'] [class*="popover"],
+[data-style='soft-ceramic'] [class*="Popover"] {
+  border-radius: var(--border-radius-md, 18px) !important;
+}
+
+/* Inline-styled surface cards (div with var(--color-surface) & legacy 2px–8px radii) */
+:root:not([data-style]) div[style*="var(--color-surface"][style*="border-radius: 2px"],
+:root:not([data-style]) div[style*="var(--color-surface"][style*="border-radius: 3px"],
+:root:not([data-style]) div[style*="var(--color-surface"][style*="border-radius: 4px"],
+:root:not([data-style]) div[style*="var(--color-surface"][style*="border-radius: 6px"],
+:root:not([data-style]) div[style*="var(--color-surface"][style*="border-radius: 8px"],
+[data-style='soft-ceramic'] div[style*="var(--color-surface"][style*="border-radius: 2px"],
+[data-style='soft-ceramic'] div[style*="var(--color-surface"][style*="border-radius: 3px"],
+[data-style='soft-ceramic'] div[style*="var(--color-surface"][style*="border-radius: 4px"],
+[data-style='soft-ceramic'] div[style*="var(--color-surface"][style*="border-radius: 6px"],
+[data-style='soft-ceramic'] div[style*="var(--color-surface"][style*="border-radius: 8px"] {
+  border-radius: var(--border-radius-md, 18px) !important;
+  border-color: var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+  box-shadow: var(--neu-shadow-raised-sm);
+}
+
+/* Inline-styled recessed sub-panes (var(--color-bg-pane) / var(--color-bg-subtle)) */
+:root:not([data-style]) div[style*="var(--color-bg-pane"][style*="border-radius: 2px"],
+:root:not([data-style]) div[style*="var(--color-bg-pane"][style*="border-radius: 3px"],
+:root:not([data-style]) div[style*="var(--color-bg-pane"][style*="border-radius: 4px"],
+:root:not([data-style]) div[style*="var(--color-bg-pane"][style*="border-radius: 6px"],
+:root:not([data-style]) div[style*="var(--color-bg-subtle"][style*="border-radius: 2px"],
+:root:not([data-style]) div[style*="var(--color-bg-subtle"][style*="border-radius: 3px"],
+:root:not([data-style]) div[style*="var(--color-bg-subtle"][style*="border-radius: 4px"],
+:root:not([data-style]) div[style*="var(--color-bg-subtle"][style*="border-radius: 6px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-pane"][style*="border-radius: 2px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-pane"][style*="border-radius: 3px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-pane"][style*="border-radius: 4px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-pane"][style*="border-radius: 6px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-subtle"][style*="border-radius: 2px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-subtle"][style*="border-radius: 3px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-subtle"][style*="border-radius: 4px"],
+[data-style='soft-ceramic'] div[style*="var(--color-bg-subtle"][style*="border-radius: 6px"] {
+  border-radius: var(--border-radius-sm, 12px) !important;
+  border-color: var(--color-card-border, rgba(28, 28, 30, 0.05)) !important;
+}
+
+/* Inline buttons & small badges normalized to tactile pills */
+:root:not([data-style]) button[style*="border-radius: 2px"],
+:root:not([data-style]) button[style*="border-radius: 3px"],
+:root:not([data-style]) button[style*="border-radius: 4px"],
+:root:not([data-style]) button[style*="border-radius: 6px"],
+:root:not([data-style]) span[style*="border-radius: 2px"],
+:root:not([data-style]) span[style*="border-radius: 3px"],
+:root:not([data-style]) span[style*="border-radius: 4px"],
+[data-style='soft-ceramic'] button[style*="border-radius: 2px"],
+[data-style='soft-ceramic'] button[style*="border-radius: 3px"],
+[data-style='soft-ceramic'] button[style*="border-radius: 4px"],
+[data-style='soft-ceramic'] button[style*="border-radius: 6px"],
+[data-style='soft-ceramic'] span[style*="border-radius: 2px"],
+[data-style='soft-ceramic'] span[style*="border-radius: 3px"],
+[data-style='soft-ceramic'] span[style*="border-radius: 4px"] {
+  border-radius: 9999px !important;
+}
+
+/* ========================================================
    Soft Ceramic (Warm Neumorphic) Surface Engine
    ======================================================== */
 :root:not([data-style]) .s2s-card,

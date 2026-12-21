@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.29.2',
+    product: 'suite',
+    title: 'Consistent Rounded Corners Across All Soft Ceramic Cards',
+    date: 'Dec 21, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'fix',
+    audience: 'public',
+    highlights: [
+      'Uniform Card & Panel Corners: Harmonized corner radii across all cards, panels, modals, popovers, sub-panes, buttons, and badges so no stray square corners appear in Soft Ceramic.',
+      'Theme-Aware Radius Tokens: Replaced hardcoded corner sizes across the Dashboard, Budget, Music, Seating, Settings, and Admin screens so switching between Soft Ceramic, Editorial, Botanical, and Formal feels cohesive everywhere.',
+    ],
+    details: 'Eliminates mixed square and rounded corners in Soft Ceramic and ensures consistent geometry across all four visual themes.',
+  },
+  {
     version: 'v1.29.1',
     product: 'suite',
     title: 'Soft Ceramic Phase 2: Modules, Kanban, Tables & Drawers',
     date: 'Dec 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'enhancement',
     audience: 'public',

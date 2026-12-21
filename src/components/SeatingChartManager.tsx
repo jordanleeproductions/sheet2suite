@@ -969,7 +969,7 @@ export default function SeatingChartManager({
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.45rem 0.75rem',
-                    borderRadius: '4px',
+                    borderRadius: 'var(--border-radius-sm, 4px)',
                     border: 'none',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.75rem',
@@ -990,7 +990,7 @@ export default function SeatingChartManager({
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.45rem 0.75rem',
-                    borderRadius: '4px',
+                    borderRadius: 'var(--border-radius-sm, 4px)',
                     border: 'none',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.75rem',
@@ -1391,7 +1391,7 @@ export default function SeatingChartManager({
                                   style={{
                                     width: '34px',
                                     height: '34px',
-                                    borderRadius: '6px',
+                                    borderRadius: 'var(--border-radius-sm, 6px)',
                                     backgroundColor: guest ? 'var(--color-primary)' : 'var(--color-bg)',
                                     color: guest ? 'var(--color-on-primary, #ffffff)' : 'var(--color-muted)',
                                     border: guest ? '1px solid var(--color-primary)' : '1px dashed var(--color-muted)',
@@ -1438,7 +1438,7 @@ export default function SeatingChartManager({
                   borderLeft: '2px dashed var(--color-muted)',
                   borderRight: '2px dashed var(--color-muted)',
                   backgroundColor: 'var(--color-bg)',
-                  borderRadius: '4px',
+                  borderRadius: 'var(--border-radius-sm, 4px)',
                   padding: '0.5rem',
                 }}>
                   <span style={{
@@ -1488,7 +1488,7 @@ export default function SeatingChartManager({
                                   style={{
                                     width: '34px',
                                     height: '34px',
-                                    borderRadius: '6px',
+                                    borderRadius: 'var(--border-radius-sm, 6px)',
                                     backgroundColor: guest ? 'var(--color-primary)' : 'var(--color-bg)',
                                     color: guest ? 'var(--color-on-primary, #ffffff)' : 'var(--color-muted)',
                                     border: guest ? '1px solid var(--color-primary)' : '1px dashed var(--color-muted)',
@@ -1578,7 +1578,7 @@ export default function SeatingChartManager({
                                 backgroundColor: 'var(--color-gold-muted, #fef3c7)',
                                 color: 'var(--color-gold-dark, #b45309)',
                                 padding: '0.15rem 0.45rem',
-                                borderRadius: '4px',
+                                borderRadius: 'var(--border-radius-sm, 4px)',
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '0.25rem',
@@ -1643,7 +1643,7 @@ export default function SeatingChartManager({
                                   style={{
                                     width: '42px',
                                     height: '42px',
-                                    borderRadius: '8px',
+                                    borderRadius: 'var(--border-radius-md, 8px)',
                                     backgroundColor: isOccupied ? 'var(--color-primary)' : 'var(--color-surface)',
                                     color: isOccupied ? 'var(--color-on-primary, #ffffff)' : 'var(--color-muted)',
                                     border: isOccupied ? '1.5px solid var(--color-primary)' : '1.5px dashed var(--color-muted)',
@@ -1692,7 +1692,7 @@ export default function SeatingChartManager({
                             backgroundColor: 'var(--color-bg)',
                             borderLeft: '2px dashed var(--color-muted)',
                             borderRight: '2px dashed var(--color-muted)',
-                            borderRadius: '3px',
+                            borderRadius: 'var(--border-radius-md, 3px)',
                             flexShrink: 0,
                             padding: '0 2px',
                           }}>
@@ -1714,7 +1714,7 @@ export default function SeatingChartManager({
                                   style={{
                                     width: '42px',
                                     height: '42px',
-                                    borderRadius: '8px',
+                                    borderRadius: 'var(--border-radius-md, 8px)',
                                     backgroundColor: isOccupied ? 'var(--color-primary)' : 'var(--color-surface)',
                                     color: isOccupied ? 'var(--color-on-primary, #ffffff)' : 'var(--color-muted)',
                                     border: isOccupied ? '1.5px solid var(--color-primary)' : '1.5px dashed var(--color-muted)',
@@ -1857,7 +1857,7 @@ export default function SeatingChartManager({
                               backgroundColor: 'var(--color-gold-muted, #fef3c7)',
                               color: 'var(--color-gold-dark, #b45309)',
                               padding: '0.15rem 0.45rem',
-                              borderRadius: '4px',
+                              borderRadius: 'var(--border-radius-sm, 4px)',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '0.25rem',
@@ -1936,7 +1936,7 @@ export default function SeatingChartManager({
                                     onClick={() => setSelectedGuest(guest)}
                                     style={{
                                       padding: '0.35rem 0.65rem',
-                                      borderRadius: '4px',
+                                      borderRadius: 'var(--border-radius-sm, 4px)',
                                       border: '1px solid var(--color-muted)',
                                       backgroundColor: 'var(--color-surface)',
                                       fontSize: '0.7rem',
@@ -1956,7 +1956,7 @@ export default function SeatingChartManager({
                                     }}
                                     style={{
                                       padding: '0.35rem 0.5rem',
-                                      borderRadius: '4px',
+                                      borderRadius: 'var(--border-radius-sm, 4px)',
                                       border: '1px solid var(--color-red-muted, #fecaca)',
                                       backgroundColor: 'var(--color-red-muted, #fee2e2)',
                                       color: 'var(--color-red, #dc2626)',
@@ -2132,7 +2132,7 @@ export default function SeatingChartManager({
               style={{
                 marginBottom: '1.25rem',
                 padding: '0.85rem 1.15rem',
-                borderRadius: '4px',
+                borderRadius: 'var(--border-radius-sm, 4px)',
                 backgroundColor: '#2563EB',
                 color: '#ffffff',
                 display: 'flex',
@@ -2162,7 +2162,7 @@ export default function SeatingChartManager({
                   backgroundColor: '#ffffff',
                   color: '#1D4ED8',
                   padding: '0.4rem 0.85rem',
-                  borderRadius: '3px',
+                  borderRadius: 'var(--border-radius-md, 3px)',
                   fontWeight: 800,
                   fontSize: '0.75rem',
                   fontFamily: 'var(--font-mono)',
@@ -2557,7 +2557,7 @@ export default function SeatingChartManager({
                 </select>
 
                 {selectedGuest.tableAssignment && selectedGuest.tableAssignment !== 'Unassigned' && (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.45rem', padding: '0.35rem 0.5rem', backgroundColor: 'var(--color-bg)', borderRadius: '4px', border: '1px solid var(--color-border)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.45rem', padding: '0.35rem 0.5rem', backgroundColor: 'var(--color-bg)', borderRadius: 'var(--border-radius-sm, 4px)', border: '1px solid var(--color-border)' }}>
                     <span style={{ fontSize: '0.7rem', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}>PHYSICAL SEAT:</span>
                     <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary)', fontFamily: 'var(--font-mono)' }}>
                       {selectedGuest.seatNumber ? `Seat #${selectedGuest.seatNumber}` : 'Assigned (Open Seat)'}
@@ -2787,7 +2787,7 @@ export default function SeatingChartManager({
                               backgroundColor: '#10b981',
                               color: '#ffffff',
                               padding: '0.2rem 0.5rem',
-                              borderRadius: '4px'
+                              borderRadius: 'var(--border-radius-sm, 4px)'
                             }}>
                               🎉 SAME PARTY ({guest.partyGroup})
                             </span>
@@ -2799,7 +2799,7 @@ export default function SeatingChartManager({
                               backgroundColor: 'var(--color-gold-muted)',
                               color: 'var(--color-gold-dark, #b45309)',
                               padding: '0.2rem 0.5rem',
-                              borderRadius: '4px'
+                              borderRadius: 'var(--border-radius-sm, 4px)'
                             }}>
                               UNASSIGNED
                             </span>
@@ -2810,7 +2810,7 @@ export default function SeatingChartManager({
                               color: 'var(--color-muted)',
                               backgroundColor: 'var(--color-bg)',
                               padding: '0.2rem 0.5rem',
-                              borderRadius: '4px',
+                              borderRadius: 'var(--border-radius-sm, 4px)',
                               border: '1px solid var(--color-muted)'
                             }}>
                               Seated at {getTableForGuest(guest)?.tableName || guest.tableAssignment}
