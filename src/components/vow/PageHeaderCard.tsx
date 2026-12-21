@@ -175,12 +175,24 @@ export default function PageHeaderCard({
           color: var(--color-accent, #E05A47);
           box-shadow: var(--neu-shadow-raised-sm);
         }
+        [data-style='soft-ceramic'] .s2v-segment-pill.active .s2v-segment-count,
+        :root:not([data-style]) .s2v-segment-pill.active .s2v-segment-count {
+          background-color: var(--color-accent-muted, rgba(224, 90, 71, 0.14)) !important;
+          color: var(--color-accent, #E05A47) !important;
+        }
         @media (max-width: 768px) {
           .s2v-page-header-card {
             flex-direction: column !important;
             align-items: stretch !important;
             padding: 1rem !important;
             gap: 0.85rem !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+          }
+          .s2v-page-header-left {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
           }
           .s2v-page-header-actions {
             display: flex !important;
@@ -196,15 +208,27 @@ export default function PageHeaderCard({
           }
           .s2v-segment-switcher-container {
             width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
           }
           .s2v-segment-switcher {
             width: 100% !important;
+            max-width: 100% !important;
             display: flex !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            scrollbar-width: none !important;
+            box-sizing: border-box !important;
+          }
+          .s2v-segment-switcher::-webkit-scrollbar {
+            display: none;
           }
           .s2v-segment-switcher > .s2v-segment-pill {
-            flex: 1 1 0 !important;
+            flex: 1 0 auto !important;
             justify-content: center !important;
-            min-height: 40px !important;
+            min-height: 38px !important;
+            font-size: 0.66rem !important;
+            padding: 0.35rem 0.65rem !important;
           }
         }
       `}</style>
@@ -299,6 +323,7 @@ export default function PageHeaderCard({
                     <span>{opt.label}</span>
                     {opt.count !== undefined && (
                       <span
+                        className="s2v-segment-count"
                         style={{
                           fontSize: '0.62rem',
                           padding: '0.05rem 0.3rem',

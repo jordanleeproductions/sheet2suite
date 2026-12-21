@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.29.4',
+    product: 'suite',
+    title: 'Mobile Seating Header Overflow & Badge Contrast Fix',
+    date: 'Dec 21, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'fix',
+    audience: 'public',
+    highlights: [
+      'Contained Mobile View Switcher: Fixed the Seating & Tables view selector bar so it stays cleanly inside the header card with smooth horizontal scrolling on narrow mobile screens instead of bleeding past the edge.',
+      'Readable Active Count Badges: Improved contrast on count badges inside active Soft Ceramic selector pills so numbers stay crisp and easy to read.',
+    ],
+    details: 'Resolves horizontal overflow on mobile header view switchers and improves active badge readability in Soft Ceramic.',
+  },
+  {
     version: 'v1.29.3',
     product: 'suite',
     title: 'Polished Soft Ceramic Search Bars & Logo-Matched Headers',
     date: 'Dec 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'fix',
     audience: 'public',
