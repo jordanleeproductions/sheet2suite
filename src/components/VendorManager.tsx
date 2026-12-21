@@ -923,8 +923,8 @@ export default function VendorManager({
       </div>
 
       {viewMode === 'table' ? (
-        <div style={styles.tableWrapper}>
-          <table style={styles.table}>
+        <div className="s2v-view-fade" style={styles.tableWrapper}>
+          <table className="s2v-table" style={styles.table}>
             <thead>
               <tr>
                 <th style={styles.th}>VENDOR / CATEGORY</th>
@@ -952,10 +952,10 @@ export default function VendorManager({
                       <div>{item.contactName}</div>
                       {item.emailAddress && <a href={`mailto:${item.emailAddress}`} style={styles.link}>{item.emailAddress}</a>}
                     </td>
-                    <td style={{ ...styles.td, textAlign: 'right' }}>{formatCurrency(item.totalContractValue, currency)}</td>
-                    <td style={{ ...styles.td, textAlign: 'right' }}>{formatCurrency(item.depositPaid, currency)}</td>
-                    <td style={{ ...styles.td, textAlign: 'right', fontWeight: 700, color: item.balanceOwing > 0 ? 'var(--color-red, #ef4444)' : 'var(--color-text)' }}>
-                      {formatCurrency(item.balanceOwing, currency)}
+                    <td className="s2v-num" style={styles.td}>{formatCurrency(item.totalContractValue, currency, true)}</td>
+                    <td className="s2v-num" style={styles.td}>{formatCurrency(item.depositPaid, currency, true)}</td>
+                    <td className="s2v-num" style={{ ...styles.td, fontWeight: 700, color: item.balanceOwing > 0 ? 'var(--color-red, #ef4444)' : 'var(--color-text)' }}>
+                      {formatCurrency(item.balanceOwing, currency, true)}
                     </td>
                     <td style={styles.td}>
                       {(() => {
@@ -988,12 +988,14 @@ export default function VendorManager({
                       {item.staffMealsRequired === 'Yes' && <span style={styles.pill}>Meals</span>}
                     </td>
                     <td style={{ ...styles.td, textAlign: 'center' }}>
-                      <button style={styles.actionBtn} onClick={() => startEdit(item, vendors.indexOf(item))} title="Edit Vendor">
-                        <Edit2 size={16} />
-                      </button>
-                      <button style={styles.actionBtn} onClick={() => promptDeleteVendor(item)} title="Delete">
-                        <Trash2 size={16} />
-                      </button>
+                      <div className="s2v-row-actions">
+                        <button className="s2v-btn-ghost btn-pressable" style={styles.actionBtn} onClick={() => startEdit(item, vendors.indexOf(item))} title="Edit Vendor">
+                          <Edit2 size={15} />
+                        </button>
+                        <button className="s2v-btn-ghost btn-pressable" style={styles.actionBtn} onClick={() => promptDeleteVendor(item)} title="Delete">
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -1007,7 +1009,7 @@ export default function VendorManager({
           </table>
         </div>
       ) : (
-        <div style={styles.cardGrid}>
+        <div className="s2v-view-fade" style={styles.cardGrid}>
           {filteredVendors.map((item, idx) => {
             const itemKey = (item.vendorId && item.vendorId.trim() !== '')
               ? item.vendorId
@@ -1538,15 +1540,15 @@ const styles: Record<string, React.CSSProperties> = {
   },
   th: {
     textAlign: 'left',
-    padding: '1rem',
-    borderBottom: '2px solid var(--color-muted)',
-    fontSize: '0.75rem',
+    padding: '0.85rem 1rem',
+    borderBottom: '1px solid var(--color-border, #E2E8F0)',
+    fontSize: '0.72rem',
     fontFamily: 'var(--font-mono)',
     color: 'var(--color-muted)',
     textTransform: 'uppercase',
   },
   tr: {
-    borderBottom: '1px solid var(--color-muted)',
+    borderBottom: '1px solid var(--color-border, #E2E8F0)',
   },
   td: {
     padding: '1rem',

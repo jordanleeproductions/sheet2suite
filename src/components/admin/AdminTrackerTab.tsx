@@ -26,6 +26,8 @@ import {
 } from 'lucide-react';
 import { WorkspaceRecord } from '@/lib/db/licensingDb';
 import { Sheet2SuiteLicense } from '@/lib/sheets/types';
+import RowActionMenu, { RowActionItem } from '@/components/vow/RowActionMenu';
+import MorphIcon from '@/components/MorphIcon';
 
 export interface RelationalRecord {
   licenseKey: string;
@@ -558,16 +560,12 @@ export default function AdminTrackerTab({
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
-            <table style={{
-              width: '100%',
-              borderCollapse: 'collapse',
+            <table className="s2v-table" style={{
               textAlign: 'left',
               fontSize: '0.78rem',
             }}>
               <thead>
                 <tr style={{
-                  backgroundColor: 'var(--color-bg-subtle)',
-                  borderBottom: '1px solid var(--color-border)',
                   color: 'var(--color-muted)',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.6875rem',
@@ -586,12 +584,6 @@ export default function AdminTrackerTab({
                 {filteredRecords.map((item, idx) => (
                   <tr
                     key={`${item.licenseKey}-${item.spreadsheetId || idx}`}
-                    style={{
-                      borderBottom: '1px solid var(--color-border)',
-                      transition: 'background-color 0.15s ease',
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-bg-subtle)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   >
                     {/* Order & License Key */}
                     <td style={{ padding: '0.85rem 1rem', verticalAlign: 'top' }}>
@@ -607,6 +599,7 @@ export default function AdminTrackerTab({
                           </span>
                           <button
                             type="button"
+                            className="btn-pressable"
                             onClick={() => handleCopy(item.orderId, `order-${idx}`)}
                             title="Copy Order ID"
                             style={{
@@ -615,9 +608,13 @@ export default function AdminTrackerTab({
                               color: copiedId === `order-${idx}` ? '#10B981' : 'var(--color-muted)',
                               cursor: 'pointer',
                               padding: '2px',
+                              display: 'inline-flex',
+                              alignItems: 'center',
                             }}
                           >
-                            {copiedId === `order-${idx}` ? <Check size={12} /> : <Copy size={12} />}
+                            <MorphIcon iconKey={copiedId === `order-${idx}` ? 'copied' : 'copy'}>
+                              {copiedId === `order-${idx}` ? <Check size={12} /> : <Copy size={12} />}
+                            </MorphIcon>
                           </button>
                         </div>
 
@@ -833,6 +830,7 @@ export default function AdminTrackerTab({
                         {item.spreadsheetId && (
                           <button
                             type="button"
+                            className="s2v-btn-ghost btn-pressable"
                             onClick={() => onNavigateToValidator(item.spreadsheetId!, item.productName === 'Sheet2Vault' ? 'SHEET2VAULT' : 'SHEET2VOW')}
                             title="Audit this Google Sheet in Validator"
                             style={{
@@ -855,101 +853,67 @@ export default function AdminTrackerTab({
                           </button>
                         )}
 
-                        <button
-                          type="button"
-                          onClick={() => onOpenEditRecord(item.workspace || { orderId: item.orderId, licenseKey: item.licenseKey, purchaserEmail: item.purchaserEmail }, item.workspace ? 'workspace' : 'license')}
-                          title="Edit database record"
-                          style={{
-                            padding: '0.35rem',
-                            borderRadius: 'var(--border-radius-sm, 6px)',
-                            border: '1px solid var(--color-border)',
-                            backgroundColor: 'var(--color-surface, #ffffff)',
-                            color: 'var(--color-text)',
-                            cursor: 'pointer',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          <Edit size={13} />
-                        </button>
+                        {(() => {
+                          const menuItems: RowActionItem[] = [
+                            {
+                              id: 'edit',
+                              label: 'Edit Record',
+                              icon: <Edit size={13} />,
+                              onClick: () => onOpenEditRecord(item.workspace || { orderId: item.orderId, licenseKey: item.licenseKey, purchaserEmail: item.purchaserEmail }, item.workspace ? 'workspace' : 'license'),
+                            },
+                            {
+                              id: 'json',
+                              label: 'Inspect Raw JSON',
+                              icon: <Code size={13} />,
+                              onClick: () => onOpenJsonRecord(item),
+                            },
+                          ];
 
-                        <button
-                          type="button"
-                          onClick={() => onOpenJsonRecord(item)}
-                          title="Inspect raw JSON"
-                          style={{
-                            padding: '0.35rem',
-                            borderRadius: 'var(--border-radius-sm, 6px)',
-                            border: '1px solid var(--color-border)',
-                            backgroundColor: 'var(--color-surface, #ffffff)',
-                            color: 'var(--color-muted)',
-                            cursor: 'pointer',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          <Code size={13} />
-                        </button>
+                          if (onRevokeLicense && item.licenseKey && !item.licenseKey.startsWith('DIRECT-WS-') && item.licenseStatus !== 'revoked') {
+                            menuItems.push({
+                              id: 'revoke',
+                              label: 'Revoke License Key',
+                              icon: <Ban size={13} />,
+                              tone: 'warning',
+                              dividerBefore: true,
+                              onClick: () => onRevokeLicense(item.licenseKey),
+                            });
+                          }
 
-                        {onRevokeLicense && item.licenseKey && !item.licenseKey.startsWith('DIRECT-WS-') && item.licenseStatus !== 'revoked' && (
-                          <button
-                            type="button"
-                            onClick={() => onRevokeLicense(item.licenseKey)}
-                            title="Revoke / Terminate license key (keeps record as revoked)"
-                            style={{
-                              padding: '0.35rem',
-                              borderRadius: 'var(--border-radius-sm, 6px)',
-                              border: '1px solid #F59E0B',
-                              backgroundColor: 'rgba(245, 158, 11, 0.08)',
-                              color: '#B45309',
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                            }}
-                          >
-                            <Ban size={13} />
-                          </button>
-                        )}
+                          if (onDeleteRecord) {
+                            menuItems.push({
+                              id: 'delete',
+                              label: item.licenseKey.startsWith('DIRECT-WS-') ? 'Delete Workspace' : 'Delete License',
+                              icon: <Trash2 size={13} />,
+                              tone: 'danger',
+                              dividerBefore: !(onRevokeLicense && item.licenseKey && !item.licenseKey.startsWith('DIRECT-WS-') && item.licenseStatus !== 'revoked'),
+                              onClick: () => {
+                                const isDirectWs = item.licenseKey.startsWith('DIRECT-WS-') || item.orderId === 'DIRECT-PROVISION';
+                                if (!isDirectWs && item.licenseKey) {
+                                  onDeleteRecord({
+                                    id: item.licenseKey,
+                                    type: 'license',
+                                    name: `${item.licenseKey} (${item.purchaserEmail})`,
+                                  });
+                                } else if (item.workspace) {
+                                  const wsId = item.workspace.workspaceId || item.workspace.spreadsheetId;
+                                  onDeleteRecord({
+                                    id: wsId,
+                                    type: 'workspace',
+                                    name: `${item.spreadsheetName || wsId} (${item.purchaserEmail})`,
+                                  });
+                                }
+                              },
+                            });
+                          }
 
-                        {onDeleteRecord && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const isDirectWs = item.licenseKey.startsWith('DIRECT-WS-') || item.orderId === 'DIRECT-PROVISION';
-                              if (!isDirectWs && item.licenseKey) {
-                                onDeleteRecord({
-                                  id: item.licenseKey,
-                                  type: 'license',
-                                  name: `${item.licenseKey} (${item.purchaserEmail})`,
-                                });
-                              } else if (item.workspace) {
-                                const wsId = item.workspace.workspaceId || item.workspace.spreadsheetId;
-                                onDeleteRecord({
-                                  id: wsId,
-                                  type: 'workspace',
-                                  name: `${item.spreadsheetName || wsId} (${item.purchaserEmail})`,
-                                });
-                              }
-                            }}
-                            title={item.licenseKey.startsWith('DIRECT-WS-') ? 'Permanently delete workspace record' : 'Permanently delete license key from Firebase'}
-                            style={{
-                              padding: '0.35rem',
-                              borderRadius: 'var(--border-radius-sm, 6px)',
-                              border: '1px solid #EF4444',
-                              backgroundColor: 'rgba(239, 68, 68, 0.08)',
-                              color: '#DC2626',
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                            }}
-                          >
-                            <Trash2 size={13} />
-                          </button>
-                        )}
+                          return (
+                            <RowActionMenu
+                              items={menuItems}
+                              ariaLabel={`Actions for ${item.orderId || item.purchaserEmail}`}
+                            />
+                          );
+                        })()}
                       </div>
                     </td>
                   </tr>

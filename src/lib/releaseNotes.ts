@@ -15,11 +15,28 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.28.3',
+    product: 'suite',
+    title: 'Refined Tables, Aligned Financials & Smoother Interactions',
+    date: 'Dec 21, 2026',
+    badge: 'Latest',
+    badgeColor: '#4F46E5',
+    category: 'enhancement',
+    audience: 'public',
+    highlights: [
+      'Cleaner Hairline Tables: Standardized data tables across Budget, Vendors, Guests, Music, and Photos with crisp thin row dividers and subtle hover highlights.',
+      'Aligned Financial Columns: Monetary amounts in budget and vendor tables now share a consistent decimal format so every column lines up cleanly down to the cent.',
+      'Uncluttered Row Actions: Inline edit and delete controls gently fade back until hovered or focused on desktop, while high-action admin rows neatly group secondary controls into a single overflow menu.',
+      'Tactile Micro-Interactions: Added crisp press feedback, smooth icon transitions, and gentle fade-ins when switching between table and card views.',
+    ],
+    details: 'Brings calmer visual rhythm, cleaner financial scannability, and smoother everyday interactions across tables and dashboard cards.',
+  },
+  {
     version: 'v1.28.2',
     product: 'suite',
     title: 'Clearer Drawer Headers & Form Readability',
     date: 'Dec 19, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#4F46E5',
     category: 'fix',
     highlights: [

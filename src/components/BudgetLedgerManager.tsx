@@ -1153,6 +1153,7 @@ export default function BudgetLedgerManager({
                 return (
                   <div
                     key={row.category}
+                    className="s2v-card-hover"
                     onClick={() => setSelectedCategoryId(isSelected ? '' : row.category)}
                     style={{
                       border: isSelected ? '1px solid var(--color-primary, #0F172A)' : '1px solid var(--color-border, #E2E8F0)',
@@ -1161,7 +1162,6 @@ export default function BudgetLedgerManager({
                       borderRadius: '2px',
                       padding: '0.5rem 0.65rem',
                       cursor: 'pointer',
-                      transition: 'all 0.1s ease',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '0.35rem',
@@ -1567,17 +1567,17 @@ export default function BudgetLedgerManager({
             }}
           >
             <div style={{ width: '100%', overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
+              <table className="s2v-table" style={{ fontSize: '0.75rem' }}>
                 <thead>
-                  <tr style={{ backgroundColor: 'var(--color-bg-pane, #F8FAFC)', borderBottom: '1px solid var(--color-border, #E2E8F0)' }}>
-                    <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-muted, #64748B)', width: '85px' }}>DATE</th>
-                    <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)' }}>DESCRIPTION</th>
+                  <tr>
+                    <th style={{ padding: '0.5rem 0.65rem', textAlign: 'left', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-muted, #64748B)', width: '85px' }}>DATE</th>
+                    <th style={{ padding: '0.5rem 0.65rem', textAlign: 'left', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)' }}>DESCRIPTION</th>
                     {!selectedCategoryId && (
-                      <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', width: '110px' }}>CATEGORY</th>
+                      <th style={{ padding: '0.5rem 0.65rem', textAlign: 'left', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', width: '110px' }}>CATEGORY</th>
                     )}
-                    <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', width: '105px' }}>PAID BY</th>
-                    <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', textAlign: 'right', width: '100px' }}>AMOUNT PAID</th>
-                    <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', textAlign: 'right', width: '100px' }}>TOTAL COST</th>
+                    <th style={{ padding: '0.5rem 0.65rem', textAlign: 'left', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', width: '105px' }}>PAID BY</th>
+                    <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', textAlign: 'right', width: '105px' }}>AMOUNT PAID</th>
+                    <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)', textAlign: 'right', width: '105px' }}>TOTAL COST</th>
                     <th style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--color-muted, #64748B)', textAlign: 'center', width: '65px' }}>ACTIONS</th>
                   </tr>
                 </thead>
@@ -1593,7 +1593,7 @@ export default function BudgetLedgerManager({
                       const amt = exp.actualCost ?? exp.amount ?? exp.amountPaid ?? 0;
                       const paid = exp.amountPaid ?? amt;
                       return (
-                        <tr key={exp.itemId || idx} style={{ borderBottom: '1px solid var(--color-border, #E2E8F0)' }}>
+                        <tr key={exp.itemId || idx}>
                           <td style={{ padding: '0.5rem 0.65rem', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.68rem', color: 'var(--color-muted, #64748B)' }}>
                             {exp.purchaseDate || '—'}
                           </td>
@@ -1637,16 +1637,17 @@ export default function BudgetLedgerManager({
                               );
                             })()}
                           </td>
-                          <td style={{ padding: '0.5rem 0.65rem', textAlign: 'right', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text, #0F172A)' }}>
-                            {formatCurrency(paid, currency)}
+                          <td className="s2v-num" style={{ padding: '0.5rem 0.65rem', fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text, #0F172A)' }}>
+                            {formatCurrency(paid, currency, true)}
                           </td>
-                          <td style={{ padding: '0.5rem 0.65rem', textAlign: 'right', fontFamily: 'var(--font-technical-mono, monospace)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)' }}>
-                            {formatCurrency(amt, currency)}
+                          <td className="s2v-num" style={{ padding: '0.5rem 0.65rem', fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary, #0F172A)' }}>
+                            {formatCurrency(amt, currency, true)}
                           </td>
                           <td style={{ padding: '0.5rem 0.65rem', textAlign: 'center' }}>
-                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                            <div className="s2v-row-actions">
                               <button
                                 type="button"
+                                className="s2v-btn-ghost btn-pressable"
                                 onClick={() => startEditExpense(exp)}
                                 title="Edit purchase"
                                 style={{ background: 'none', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', padding: '0.2rem', cursor: 'pointer', color: 'var(--color-text, #0F172A)' }}
@@ -1655,6 +1656,7 @@ export default function BudgetLedgerManager({
                               </button>
                               <button
                                 type="button"
+                                className="s2v-btn-ghost btn-pressable"
                                 onClick={() => setExpenseToDelete(exp)}
                                 title="Delete purchase"
                                 style={{ background: 'none', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: '2px', padding: '0.2rem', cursor: 'pointer', color: '#B91C1C' }}

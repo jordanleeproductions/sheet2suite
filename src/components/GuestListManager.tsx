@@ -610,10 +610,10 @@ export default function GuestListManager({
   // Render reusable compact Guest List Table [GUEST-6]
   const renderGuestListTable = (targetGuests: Guest[]) => {
     return (
-      <div style={{ overflowX: 'auto', backgroundColor: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-muted)', borderRadius: 'var(--border-radius-md)', marginTop: '0.5rem' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', fontFamily: 'var(--font-sans)' }}>
+      <div className="s2v-view-fade" style={{ overflowX: 'auto', backgroundColor: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-md)', marginTop: '0.5rem' }}>
+        <table className="s2v-table" style={{ fontSize: '0.8rem', fontFamily: 'var(--font-sans)' }}>
           <thead>
-            <tr style={{ backgroundColor: 'var(--color-bg, #f9fafb)', borderBottom: '2px solid var(--color-muted)' }}>
+            <tr>
               <th style={{ padding: '0.6rem 0.75rem', textAlign: 'left', fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-muted)', fontWeight: 700 }}>GUEST NAME</th>
               <th style={{ padding: '0.6rem 0.75rem', textAlign: 'left', fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-muted)', fontWeight: 700 }}>PARTY GROUP</th>
               <th style={{ padding: '0.6rem 0.75rem', textAlign: 'left', fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-muted)', fontWeight: 700 }}>AGE</th>
@@ -627,7 +627,7 @@ export default function GuestListManager({
           </thead>
           <tbody>
             {targetGuests.map(guest => (
-              <tr key={guest.guestId} style={{ borderBottom: '1px solid var(--color-muted)', transition: 'background-color 0.15s ease' }}>
+              <tr key={guest.guestId}>
                 <td style={{ padding: '0.6rem 0.75rem', fontWeight: 600, color: 'var(--color-text)' }}>
                   <div>{guest.firstName} {guest.lastName}</div>
                   {guest.emailAddress && <div style={{ fontSize: '0.7rem', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}>{guest.emailAddress}</div>}
@@ -649,6 +649,7 @@ export default function GuestListManager({
                         <button
                           key={status}
                           type="button"
+                          className="btn-pressable"
                           onClick={() => handleQuickRsvp(guest, status)}
                           disabled={isSyncing}
                           style={{
@@ -693,10 +694,11 @@ export default function GuestListManager({
                 <td style={{ padding: '0.6rem 0.75rem', textAlign: 'center' }}>
                   <button
                     type="button"
+                    className="s2v-btn-ghost btn-pressable"
                     onClick={() => startEdit(guest)}
                     style={{
                       backgroundColor: 'transparent',
-                      border: '1px solid var(--color-muted)',
+                      border: '1px solid var(--color-border, #E2E8F0)',
                       borderRadius: '4px',
                       padding: '0.25rem 0.5rem',
                       cursor: 'pointer',

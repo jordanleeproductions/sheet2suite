@@ -816,6 +816,137 @@ td,
   background-size: 200% 100%;
 }
 
+/* ========================================================
+   Monarch Hairline Tables, Hover Polish & Row Actions
+   ======================================================== */
+.s2v-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.s2v-table thead tr {
+  background-color: var(--color-bg-pane, #F8FAFC);
+  border-bottom: 1px solid var(--color-border, #E2E8F0);
+}
+
+.s2v-table tbody tr {
+  border-bottom: 1px solid var(--color-border, #E2E8F0);
+  transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.s2v-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s2v-table tbody tr:hover {
+    background-color: var(--color-bg-subtle, rgba(15, 23, 42, 0.028));
+  }
+
+  [data-theme='dark'] .s2v-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.035);
+  }
+}
+
+.s2v-num {
+  text-align: right;
+  font-family: var(--font-technical-mono, var(--font-mono));
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  white-space: nowrap;
+}
+
+/* Softly dim inline row actions at rest on pointer devices; reveal smoothly on row hover or keyboard focus */
+.s2v-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: opacity 0.16s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s2v-table tbody tr .s2v-row-actions {
+    opacity: 0.38;
+  }
+
+  .s2v-table tbody tr:hover .s2v-row-actions,
+  .s2v-table tbody tr:focus-within .s2v-row-actions {
+    opacity: 1;
+  }
+}
+
+/* Hairline-restrained interactive card & row hover */
+.s2v-card-hover {
+  transition: border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease,
+              transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s2v-card-hover:hover {
+    border-color: var(--color-primary, #0F172A);
+    transform: translateY(-1px);
+  }
+}
+
+.s2v-card-hover:active {
+  transform: translateY(0);
+}
+
+.s2v-btn-ghost {
+  transition: background-color 0.15s ease,
+              color 0.15s ease,
+              border-color 0.15s ease,
+              transform 0.12s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s2v-btn-ghost:hover {
+    background-color: var(--color-bg-subtle, rgba(15, 23, 42, 0.06));
+  }
+
+  [data-theme='dark'] .s2v-btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.s2v-btn-ghost:active {
+  transform: scale(0.96);
+}
+
+/* Subtle view/tab settle fade */
+@keyframes s2vViewFade {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.s2v-view-fade {
+  animation: s2vViewFade 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Popover menu entrance */
+@keyframes s2vMenuPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.s2v-menu-pop {
+  animation: s2vMenuPop 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (max-width: 768px) {
   .fitts-icon-btn {
     min-width: 42px;
@@ -829,7 +960,9 @@ td,
   .anim-icon-blur-in,
   .anim-mask-reveal,
   .anim-spring-check,
-  .s2v-skeleton-shimmer {
+  .s2v-skeleton-shimmer,
+  .s2v-view-fade,
+  .s2v-menu-pop {
     animation: none !important;
     filter: none !important;
     clip-path: none !important;

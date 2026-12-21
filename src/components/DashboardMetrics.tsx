@@ -483,6 +483,7 @@ export default function DashboardMetrics({
             return (
               <div
                 key={item.id}
+                className="s2v-card-hover"
                 style={{
                   backgroundColor: 'var(--color-bg-pane, #F8FAFC)',
                   border: `1px solid ${item.isOverdue ? '#FCA5A5' : 'var(--color-border, #E2E8F0)'}`,
@@ -560,6 +561,7 @@ export default function DashboardMetrics({
                 <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '0.35rem', borderTop: '1px solid var(--color-border-light, #F1F5F9)' }}>
                   <button
                     type="button"
+                    className="btn-pressable"
                     onClick={() => onNavigateTab && onNavigateTab(item.targetTab)}
                     style={{
                       fontFamily: 'var(--font-technical-mono, monospace)',
@@ -623,6 +625,7 @@ export default function DashboardMetrics({
 
         <button
           type="button"
+          className="btn-pressable"
           onClick={() => onNavigateTab && onNavigateTab('budget')}
           style={{
             fontFamily: 'var(--font-technical-mono, monospace)',
@@ -750,6 +753,7 @@ export default function DashboardMetrics({
         </div>
         <button
           type="button"
+          className="btn-pressable"
           onClick={() => onNavigateTab && onNavigateTab('guests')}
           style={{
             fontFamily: 'var(--font-technical-mono, monospace)',

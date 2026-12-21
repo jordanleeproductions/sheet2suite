@@ -1406,8 +1406,8 @@ export default function MusicManager({
         </div>
       ) : (
         /* Playlist Table View Mode */
-        <div className="music-table-container">
-          <table className="music-table">
+        <div className="music-table-container s2v-view-fade">
+          <table className="music-table s2v-table">
             <thead>
               <tr>
                 <th style={{ width: '40px', textAlign: 'center' }}>#</th>
@@ -1480,9 +1480,10 @@ export default function MusicManager({
                       {renderStreamingLinks(item, true)}
                     </td>
                     <td style={{ textAlign: 'center' }}>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <div className="s2v-row-actions">
                         <button
                           type="button"
+                          className="s2v-btn-ghost btn-pressable"
                           onClick={() => startEdit(item)}
                           style={{
                             background: 'none',
@@ -1498,6 +1499,7 @@ export default function MusicManager({
                         </button>
                         <button
                           type="button"
+                          className="s2v-btn-ghost btn-pressable"
                           onClick={() => setSongToDelete(item)}
                           style={{
                             background: 'none',
