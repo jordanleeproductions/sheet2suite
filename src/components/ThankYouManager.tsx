@@ -28,6 +28,7 @@ import {
   HandHeart
 } from 'lucide-react';
 import MobileFAB from '@/components/MobileFAB';
+import MultiSelectFilter from '@/components/vow/MultiSelectFilter';
 import PageSearchInput from '@/components/PageSearchInput';
 import { formatCurrency, getCurrencySymbol } from '@/lib/currency';
 import PageHeaderCard from '@/components/vow/PageHeaderCard';
@@ -450,12 +451,15 @@ export default function ThankYouManager({
   // Active Sub-Tab: 'gifts' | 'attendance'
   const [subTab, setSubTab] = useState<'gifts' | 'attendance'>('gifts');
 
-  // Search & Filter State
+  // Search & Multi-Select Filter State (empty array === All)
   const [searchTerm, setSearchTerm] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<string>('All');
+  const [categoryFilters, setCategoryFilters] = useState<string[]>([]);
 
   const currencySymbol = getCurrencySymbol(currency);
-  const [statusFilter, setStatusFilter] = useState<ThankYouFilterOption>('All');
+  const [statusFilters, setStatusFilters] = useState<string[]>([]);
+
+  const arraysMatchExact = (a: string[], b: string[]) =>
+    a.length === b.length && b.every((v) => a.includes(v));
 
   // Distinct Categories from gifts and defaults
   const allCategories = useMemo(() => {
@@ -628,10 +632,10 @@ export default function ThankYouManager({
       ));
     
     const matchesCategory = 
-      categoryFilter === 'All' ? true :
-      (gift.category || 'General').toLowerCase() === categoryFilter.toLowerCase();
+      categoryFilters.length === 0 ? true :
+      categoryFilters.some(cat => (gift.category || 'General').toLowerCase() === cat.toLowerCase());
 
-    const matchesThanked = matchesStatusFilter(giftStatus, statusFilter);
+    const matchesThanked = statusFilters.length === 0 ? true : statusFilters.includes(giftStatus);
 
     return matchesSearch && matchesCategory && matchesThanked;
   });
@@ -642,7 +646,7 @@ export default function ThankYouManager({
     const searchTarget = `${party.groupKey} ${memberNames} ${party.status}`.toLowerCase();
     const matchesSearch = searchTarget.includes(searchTerm.toLowerCase());
     
-    const matchesThanked = matchesStatusFilter(party.status, statusFilter);
+    const matchesThanked = statusFilters.length === 0 ? true : statusFilters.includes(party.status);
 
     return matchesSearch && matchesThanked;
   });
@@ -663,7 +667,9 @@ export default function ThankYouManager({
     if (!wasCompleted && willBeCompleted) {
       const remainingUncompleted = updated.filter(g => !isThankYouCompleted(getGiftStatus(g)));
       if (remainingUncompleted.length === 0 && updated.length > 0) {
-        triggerConfetti({ particleCount: 90 });
+        triggerConfetti({ particleCount: 100, spread: 85 });
+      } else {
+        triggerConfetti({ particleCount: 38, spread: 62, origin: { x: 0.5, y: 0.58 } });
       }
     }
 
@@ -687,7 +693,9 @@ export default function ThankYouManager({
       const attendingGuestsList = updated.filter(g => (g.rsvpStatus || '').toLowerCase() === 'attending');
       const allAttendingThanked = attendingGuestsList.length > 0 && attendingGuestsList.every(g => isThankYouCompleted(getGuestStatus(g)));
       if (allAttendingThanked) {
-        triggerConfetti({ particleCount: 90 });
+        triggerConfetti({ particleCount: 100, spread: 85 });
+      } else {
+        triggerConfetti({ particleCount: 38, spread: 62, origin: { x: 0.5, y: 0.58 } });
       }
     }
 
@@ -784,7 +792,18 @@ export default function ThankYouManager({
       return;
     }
 
+    const wasCompleted = editingGift ? isThankYouCompleted(getGiftStatus(editingGift)) : false;
+
     await onUpdateGifts(updated);
+
+    if (!wasCompleted && resolvedSent) {
+      const remainingUncompleted = updated.filter(g => !isThankYouCompleted(getGiftStatus(g)));
+      if (remainingUncompleted.length === 0 && updated.length > 0) {
+        triggerConfetti({ particleCount: 100, spread: 85 });
+      } else {
+        triggerConfetti({ particleCount: 38, spread: 62, origin: { x: 0.5, y: 0.58 } });
+      }
+    }
 
     if (continueAdding) {
       setFormData({
@@ -893,8 +912,8 @@ export default function ThankYouManager({
             subtext: `${giftStatusCounts['Not Started']} not started`,
             statusBadge: `${totalGifts} Received`,
             statusColor: 'blue',
-            onClick: () => setStatusFilter('All'),
-            isActive: statusFilter === 'All',
+            onClick: () => setStatusFilters([]),
+            isActive: statusFilters.length === 0,
           },
           {
             id: 'value',
@@ -910,8 +929,8 @@ export default function ThankYouManager({
             subtext: `${giftStatusCounts.Drafted} Drafted • ${giftStatusCounts.Written} Written`,
             statusBadge: giftsInProgressCount > 0 ? `${giftsInProgressCount} Active` : 'None Active',
             statusColor: giftsInProgressCount > 0 ? 'amber' : 'blue',
-            onClick: () => setStatusFilter(statusFilter === 'In Progress' ? 'All' : 'In Progress'),
-            isActive: statusFilter === 'In Progress',
+            onClick: () => setStatusFilters(arraysMatchExact(statusFilters, ['Drafted', 'Written']) ? [] : ['Drafted', 'Written']),
+            isActive: arraysMatchExact(statusFilters, ['Drafted', 'Written']),
           },
           {
             id: 'gift-completed',
@@ -921,8 +940,8 @@ export default function ThankYouManager({
             progress: giftsCompletedPercent,
             statusBadge: `${giftsCompletedPercent}% Done`,
             statusColor: giftsCompletedPercent === 100 && totalGifts > 0 ? 'green' : 'blue',
-            onClick: () => setStatusFilter(statusFilter === 'Completed' ? 'All' : 'Completed'),
-            isActive: statusFilter === 'Completed',
+            onClick: () => setStatusFilters(arraysMatchExact(statusFilters, ['Sent', 'Delivered']) ? [] : ['Sent', 'Delivered']),
+            isActive: arraysMatchExact(statusFilters, ['Sent', 'Delivered']),
           },
         ] : [
           {
@@ -932,8 +951,8 @@ export default function ThankYouManager({
             subtext: `${attendingGuests.length} total guests`,
             statusBadge: `${attendingParties.length} Households`,
             statusColor: 'blue',
-            onClick: () => setStatusFilter('All'),
-            isActive: statusFilter === 'All',
+            onClick: () => setStatusFilters([]),
+            isActive: statusFilters.length === 0,
           },
           {
             id: 'attendance-not-started',
@@ -942,8 +961,8 @@ export default function ThankYouManager({
             subtext: 'Cards left to begin',
             statusBadge: attendanceStatusCounts['Not Started'] === 0 ? 'All Started' : `${attendanceStatusCounts['Not Started']} Left`,
             statusColor: attendanceStatusCounts['Not Started'] === 0 ? 'green' : 'amber',
-            onClick: () => setStatusFilter(statusFilter === 'Not Started' ? 'All' : 'Not Started'),
-            isActive: statusFilter === 'Not Started',
+            onClick: () => setStatusFilters(arraysMatchExact(statusFilters, ['Not Started']) ? [] : ['Not Started']),
+            isActive: arraysMatchExact(statusFilters, ['Not Started']),
           },
           {
             id: 'attendance-in-progress',
@@ -952,8 +971,8 @@ export default function ThankYouManager({
             subtext: `${attendanceStatusCounts.Drafted} Drafted • ${attendanceStatusCounts.Written} Written`,
             statusBadge: attendanceInProgressCount > 0 ? `${attendanceInProgressCount} Active` : 'None Active',
             statusColor: attendanceInProgressCount > 0 ? 'purple' : 'blue',
-            onClick: () => setStatusFilter(statusFilter === 'In Progress' ? 'All' : 'In Progress'),
-            isActive: statusFilter === 'In Progress',
+            onClick: () => setStatusFilters(arraysMatchExact(statusFilters, ['Drafted', 'Written']) ? [] : ['Drafted', 'Written']),
+            isActive: arraysMatchExact(statusFilters, ['Drafted', 'Written']),
           },
           {
             id: 'attendance-completed',
@@ -963,8 +982,8 @@ export default function ThankYouManager({
             progress: attendanceCompletedPercent,
             statusBadge: `${attendanceCompletedPercent}% Done`,
             statusColor: attendanceCompletedPercent === 100 && attendingParties.length > 0 ? 'green' : 'blue',
-            onClick: () => setStatusFilter(statusFilter === 'Completed' ? 'All' : 'Completed'),
-            isActive: statusFilter === 'Completed',
+            onClick: () => setStatusFilters(arraysMatchExact(statusFilters, ['Sent', 'Delivered']) ? [] : ['Sent', 'Delivered']),
+            isActive: arraysMatchExact(statusFilters, ['Sent', 'Delivered']),
           },
         ]}
       />
@@ -983,52 +1002,41 @@ export default function ThankYouManager({
         <div style={styles.filterGroup} className="thankyou-filter-group">
           {subTab === 'gifts' && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }} className="thankyou-filter-item">
-              <Tag size={16} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />
-              <select 
-                value={categoryFilter} 
-                onChange={(e) => setCategoryFilter(e.target.value)}
-                style={styles.filterSelect}
+              <MultiSelectFilter
+                allLabel={`All Categories (${totalGifts})`}
+                selected={categoryFilters}
+                onChange={setCategoryFilters}
+                icon={<Tag size={14} />}
                 className="thankyou-filter-select"
-              >
-                <option value="All">All Categories ({totalGifts})</option>
-                {allCategories.map(cat => {
-                  const count = gifts.filter(g => (g.category || 'General').toLowerCase() === cat.toLowerCase()).length;
-                  const catVal = gifts
-                    .filter(g => (g.category || 'General').toLowerCase() === cat.toLowerCase())
-                    .reduce((sum, g) => sum + (g.amount || 0), 0);
-                  return (
-                    <option key={cat} value={cat}>
-                      {cat} ({count} • {formatCurrency(catVal, currency)})
-                    </option>
-                  );
-                })}
-              </select>
+                options={allCategories.map(cat => ({
+                  value: cat,
+                  label: cat,
+                  count: gifts.filter(g => (g.category || 'General').toLowerCase() === cat.toLowerCase()).length,
+                }))}
+              />
             </div>
           )}
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }} className="thankyou-filter-item">
-            <Filter size={16} style={{ color: 'var(--color-muted)', flexShrink: 0 }} />
-            <select 
-              value={statusFilter} 
-              onChange={(e) => setStatusFilter(e.target.value as ThankYouFilterOption)}
-              style={styles.filterSelect}
+            <MultiSelectFilter
+              allLabel="All Statuses"
+              selected={statusFilters}
+              onChange={setStatusFilters}
+              icon={<Filter size={14} />}
               className="thankyou-filter-select"
-            >
-              <option value="All">All Statuses</option>
-              <option value="Not Started">Not Started</option>
-              <option value="Drafted">Drafted</option>
-              <option value="Written">Written</option>
-              <option value="In Progress">In Progress (Drafted &amp; Written)</option>
-              <option value="Sent">Sent (Mailed)</option>
-              <option value="Delivered">Delivered (Hand-Delivered)</option>
-              <option value="Completed">Completed (Sent &amp; Delivered)</option>
-              <option value="Pending">Pending (Not Yet Sent / Delivered)</option>
-            </select>
+              options={[
+                { value: 'Not Started', label: 'Not Started', count: subTab === 'gifts' ? giftStatusCounts['Not Started'] : attendanceStatusCounts['Not Started'], dotColor: '#94A3B8' },
+                { value: 'Drafted', label: 'Drafted', count: subTab === 'gifts' ? giftStatusCounts.Drafted : attendanceStatusCounts.Drafted, dotColor: '#D97706' },
+                { value: 'Written', label: 'Written', count: subTab === 'gifts' ? giftStatusCounts.Written : attendanceStatusCounts.Written, dotColor: '#7C3AED' },
+                { value: 'Sent', label: 'Sent (Mailed)', count: subTab === 'gifts' ? giftStatusCounts.Sent : attendanceStatusCounts.Sent, dotColor: '#059669' },
+                { value: 'Delivered', label: 'Delivered (Hand)', count: subTab === 'gifts' ? giftStatusCounts.Delivered : attendanceStatusCounts.Delivered, dotColor: '#0284C7' },
+              ]}
+            />
           </div>
         </div>
       </div>
 
-      {subTab === 'gifts' && (categoryFilter !== 'All' || searchTerm.trim() !== '' || statusFilter !== 'All') && (
+      {subTab === 'gifts' && (categoryFilters.length > 0 || searchTerm.trim() !== '' || statusFilters.length > 0) && (
         <div style={{
           display: 'flex',
           alignItems: 'center',
@@ -1045,7 +1053,8 @@ export default function ThankYouManager({
         }}>
           <span>
             Showing <strong>{filteredGifts.length}</strong> of {totalGifts} gifts
-            {categoryFilter !== 'All' && <span> in category <strong>&quot;{categoryFilter}&quot;</strong></span>}
+            {categoryFilters.length > 0 && <span> in <strong>{categoryFilters.join(', ')}</strong></span>}
+            {statusFilters.length > 0 && <span> · status <strong>{statusFilters.join(', ')}</strong></span>}
             {searchTerm.trim() && <span> matching <strong>&quot;{searchTerm}&quot;</strong></span>}
           </span>
           <span>

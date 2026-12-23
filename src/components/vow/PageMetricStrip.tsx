@@ -210,6 +210,7 @@ export default function PageMetricStrip({
                 }}
               >
                 <div
+                  className="s2v-progress-fill"
                   style={{
                     height: '100%',
                     width: `${Math.min(100, Math.max(0, m.progress))}%`,

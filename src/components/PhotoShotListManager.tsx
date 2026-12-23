@@ -34,6 +34,7 @@ import {
   List
 } from 'lucide-react';
 import MobileFAB from '@/components/MobileFAB';
+import MultiSelectFilter from '@/components/vow/MultiSelectFilter';
 import PageSearchInput from '@/components/PageSearchInput';
 import GoogleDrivePickerModal, { SelectedFolder } from '@/components/GoogleDrivePickerModal';
 import { generateShareToken, ShareLinkRecord } from '@/lib/share/token';
@@ -87,8 +88,8 @@ export default function PhotoShotListManager({
 
   // Search & Filter State
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('All');
-  const [priorityFilter, setPriorityFilter] = useState<string>('All');
+  const [statusFilters, setStatusFilters] = useState<string[]>([]);
+  const [priorityFilters, setPriorityFilters] = useState<string[]>([]);
 
   // Helper to map a Google Sheet GuestbookEntry to GuestUploadRecord format
   const mapGuestbookToUploadRecord = (entry: GuestbookEntry): GuestUploadRecord => {
@@ -149,12 +150,13 @@ export default function PhotoShotListManager({
       (photo.location || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (photo.people || '').toLowerCase().includes(searchTerm.toLowerCase());
     
-    const matchesStatus = statusFilter === 'All' || photo.status === statusFilter;
-    const matchesPriority = priorityFilter === 'All' || 
-      photo.priority === priorityFilter ||
-      (priorityFilter === 'Must Have' && (photo.priority as any) === 'High') ||
-      (priorityFilter === 'Nice To Have' && (photo.priority as any) === 'Medium') ||
-      (priorityFilter === 'Optional' && (photo.priority as any) === 'Low');
+    const matchesStatus = statusFilters.length === 0 || statusFilters.includes(photo.status);
+    const matchesPriority = priorityFilters.length === 0 || priorityFilters.some(pf =>
+      photo.priority === pf ||
+      (pf === 'Must Have' && (photo.priority as any) === 'High') ||
+      (pf === 'Nice To Have' && (photo.priority as any) === 'Medium') ||
+      (pf === 'Optional' && (photo.priority as any) === 'Low')
+    );
 
     return matchesSearch && matchesStatus && matchesPriority;
   });
@@ -922,8 +924,8 @@ export default function PhotoShotListManager({
                 subtext: 'Shot list moments',
                 statusBadge: `${totalShots} Moments`,
                 statusColor: 'blue',
-                onClick: () => { setStatusFilter('All'); setPriorityFilter('All'); },
-                isActive: statusFilter === 'All' && priorityFilter === 'All',
+                onClick: () => { setStatusFilters([]); setPriorityFilters([]); },
+                isActive: statusFilters.length === 0 && priorityFilters.length === 0,
               },
               {
                 id: 'captured',
@@ -932,8 +934,8 @@ export default function PhotoShotListManager({
                 progress: totalShots > 0 ? Math.round((capturedShots / totalShots) * 100) : 0,
                 statusBadge: capturedShots === totalShots && totalShots > 0 ? '100% Captured' : `${totalShots > 0 ? Math.round((capturedShots / totalShots) * 100) : 0}%`,
                 statusColor: capturedShots === totalShots && totalShots > 0 ? 'green' : 'blue',
-                onClick: () => setStatusFilter('Captured'),
-                isActive: statusFilter === 'Captured',
+                onClick: () => setStatusFilters(statusFilters.length === 1 && statusFilters[0] === 'Captured' ? [] : ['Captured']),
+                isActive: statusFilters.length === 1 && statusFilters[0] === 'Captured',
               },
               {
                 id: 'pending',
@@ -941,8 +943,8 @@ export default function PhotoShotListManager({
                 value: pendingShots,
                 subtext: 'Awaiting photographer cue',
                 statusColor: pendingShots > 0 ? 'amber' : 'neutral',
-                onClick: () => setStatusFilter('Pending'),
-                isActive: statusFilter === 'Pending',
+                onClick: () => setStatusFilters(statusFilters.length === 1 && statusFilters[0] === 'Pending' ? [] : ['Pending']),
+                isActive: statusFilters.length === 1 && statusFilters[0] === 'Pending',
               },
               {
                 id: 'must-have',
@@ -951,8 +953,8 @@ export default function PhotoShotListManager({
                 subtext: 'High-priority VIP poses',
                 statusBadge: 'Must Have',
                 statusColor: 'purple',
-                onClick: () => setPriorityFilter('Must Have'),
-                isActive: priorityFilter === 'Must Have',
+                onClick: () => setPriorityFilters(priorityFilters.length === 1 && priorityFilters[0] === 'Must Have' ? [] : ['Must Have']),
+                isActive: priorityFilters.length === 1 && priorityFilters[0] === 'Must Have',
               },
             ]}
           />
@@ -968,26 +970,26 @@ export default function PhotoShotListManager({
             />
 
             <div className="photo-filter-group">
-              <select 
-                value={statusFilter} 
-                onChange={(e) => setStatusFilter(e.target.value)}
-                style={styles.filterSelect}
-              >
-                <option value="All">All Statuses</option>
-                <option value="Pending">Pending</option>
-                <option value="Captured">Captured</option>
-              </select>
+              <MultiSelectFilter
+                allLabel="All Statuses"
+                selected={statusFilters}
+                onChange={setStatusFilters}
+                options={[
+                  { value: 'Pending', label: 'Pending', count: pendingShots, dotColor: '#D97706' },
+                  { value: 'Captured', label: 'Captured', count: capturedShots, dotColor: '#059669' },
+                ]}
+              />
 
-              <select 
-                value={priorityFilter} 
-                onChange={(e) => setPriorityFilter(e.target.value)}
-                style={styles.filterSelect}
-              >
-                <option value="All">All Priorities</option>
-                <option value="Must Have">Must Have</option>
-                <option value="Nice To Have">Nice To Have</option>
-                <option value="Optional">Optional</option>
-              </select>
+              <MultiSelectFilter
+                allLabel="All Priorities"
+                selected={priorityFilters}
+                onChange={setPriorityFilters}
+                options={[
+                  { value: 'Must Have', label: 'Must Have', count: mustHaveShots, dotColor: '#E05A47' },
+                  { value: 'Nice To Have', label: 'Nice To Have', dotColor: '#D97706' },
+                  { value: 'Optional', label: 'Optional', dotColor: '#94A3B8' },
+                ]}
+              />
             </div>
           </div>
 

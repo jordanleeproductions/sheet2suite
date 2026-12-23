@@ -907,6 +907,7 @@ export default function BudgetLedgerManager({
           {/* Monarch Color-Graded Progress Bar */}
           <div style={{ width: '100%', height: '4px', backgroundColor: 'var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', overflow: 'hidden', marginTop: '0.1rem' }}>
             <div
+              className="s2v-progress-fill"
               style={{
                 height: '100%',
                 width: `${Math.min(100, percentUtilized)}%`,
@@ -1261,6 +1262,7 @@ export default function BudgetLedgerManager({
                     {row.projected > 0 && (
                       <div style={{ width: '100%', height: '3px', backgroundColor: 'var(--color-border, #E2E8F0)', borderRadius: 'var(--border-radius-xs, 2px)', overflow: 'hidden' }}>
                         <div
+                          className="s2v-progress-fill"
                           style={{
                             height: '100%',
                             width: `${Math.min(100, Math.round((row.actual / row.projected) * 100))}%`,

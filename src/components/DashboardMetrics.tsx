@@ -726,6 +726,7 @@ export default function DashboardMetrics({
           }}
         >
           <div
+            className="s2v-progress-fill"
             style={{
               height: '100%',
               width: `${actualPercent}%`,
@@ -1285,6 +1286,7 @@ export default function DashboardMetrics({
           title={`Overall Planning Completion: ${overallPlanningPercent}%`}
         >
           <div
+            className="s2v-progress-fill"
             style={{
               height: '100%',
               width: `${Math.min(Math.max(overallPlanningPercent, 0), 100)}%`,
@@ -1510,6 +1512,7 @@ export default function DashboardMetrics({
               }}
             >
               <div
+                className="s2v-progress-fill"
                 style={{
                   height: '100%',
                   width: `${Math.min(actualPercent, 100)}%`,

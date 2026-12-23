@@ -5,6 +5,7 @@ import { Guest, AgeCategory, RSVPStatus, MenuItem, TableConfig } from '@/lib/she
 import { calculateRelationalCateringSummary } from '@/lib/sheets/relationalSync';
 import { User, Mail, Phone, MapPin, Coffee, Tag, Plus, Edit2, Check, X, Utensils, Users, Grid, AlertTriangle, Download, Printer, Heart, ChevronDown, ChevronUp, List, Armchair, CheckCircle2 } from 'lucide-react';
 import MobileFAB from '@/components/MobileFAB';
+import MultiSelectFilter from '@/components/vow/MultiSelectFilter';
 import SlideOverDrawer from '@/components/vow/SlideOverDrawer';
 import { DrawerSection, DrawerField, DrawerRow } from '@/components/vow/MonarchForm';
 import PageSearchInput from '@/components/PageSearchInput';
@@ -44,10 +45,12 @@ export default function GuestListManager({
   const p1 = partner1Name?.trim() || 'Partner 1';
   const p2 = partner2Name?.trim() || 'Partner 2';
 
-  // Search & Filter State
+  // Search & Multi-Select Filter State (empty array === All)
   const [searchTerm, setSearchTerm] = useState('');
-  const [rsvpFilter, setRsvpFilter] = useState<RSVPStatus | 'All'>(initialRsvpFilter || 'All');
-  const [groupFilter, setGroupFilter] = useState<string>('All');
+  const [rsvpFilters, setRsvpFilters] = useState<string[]>(() =>
+    initialRsvpFilter && initialRsvpFilter !== 'All' ? [initialRsvpFilter] : []
+  );
+  const [groupFilters, setGroupFilters] = useState<string[]>([]);
   
   // Inclusive (OR) Quick Filters for Catering Meals & Dietary Restrictions
   const [selectedMealFilters, setSelectedMealFilters] = useState<string[]>(() => {
@@ -62,7 +65,7 @@ export default function GuestListManager({
 
   React.useEffect(() => {
     if (initialRsvpFilter) {
-      setRsvpFilter(initialRsvpFilter);
+      setRsvpFilters(initialRsvpFilter === 'All' ? [] : [initialRsvpFilter]);
     }
   }, [initialRsvpFilter]);
 
@@ -195,11 +198,12 @@ export default function GuestListManager({
       (guest.tableAssignment || '').toLowerCase().includes(searchLower) ||
       (guest.phoneNumber || '').toLowerCase().includes(searchLower);
 
-    const matchesRsvp = rsvpFilter === 'All' || 
-      guest.rsvpStatus === rsvpFilter ||
-      ((rsvpFilter === 'Pending' || rsvpFilter === 'No Response') && 
-       (guest.rsvpStatus === 'Pending' || guest.rsvpStatus === 'No Response' || !guest.rsvpStatus));
-    const matchesGroup = groupFilter === 'All' || guest.partyGroup === groupFilter;
+    const matchesRsvp = rsvpFilters.length === 0 || rsvpFilters.some(rf =>
+      guest.rsvpStatus === rf ||
+      ((rf === 'Pending' || rf === 'No Response') &&
+       (guest.rsvpStatus === 'Pending' || guest.rsvpStatus === 'No Response' || !guest.rsvpStatus))
+    );
+    const matchesGroup = groupFilters.length === 0 || groupFilters.includes(guest.partyGroup);
     
     // Inclusive (OR) meal filtering: matches if ANY selected meal matches guest.mealChoice
     const matchesMeal = selectedMealFilters.length === 0 || 
@@ -1130,11 +1134,11 @@ export default function GuestListManager({
                   label: 'CONFIRMED ATTENDING',
                   value: summary.attendingCount,
                   subtext: `${attendingPct}% of invited guests`,
-                  statusBadge: rsvpFilter === 'Attending' ? 'ACTIVE' : `${attendingPct}%`,
+                  statusBadge: rsvpFilters.length === 1 && rsvpFilters[0] === 'Attending' ? 'ACTIVE' : `${attendingPct}%`,
                   statusColor: 'green',
                   progress: attendingPct,
-                  onClick: () => setRsvpFilter(prev => prev === 'Attending' ? 'All' : 'Attending'),
-                  isActive: rsvpFilter === 'Attending',
+                  onClick: () => setRsvpFilters(prev => prev.length === 1 && prev[0] === 'Attending' ? [] : ['Attending']),
+                  isActive: rsvpFilters.length === 1 && rsvpFilters[0] === 'Attending',
                   tooltip: 'Click to filter list by Confirmed Attending guests',
                 },
                 {
@@ -1142,11 +1146,11 @@ export default function GuestListManager({
                   label: 'PENDING RESPONSES',
                   value: summary.pendingCount,
                   subtext: `${pendingPct}% awaiting reply`,
-                  statusBadge: rsvpFilter === 'No Response' ? 'ACTIVE' : `${pendingPct}%`,
+                  statusBadge: rsvpFilters.length === 1 && rsvpFilters[0] === 'No Response' ? 'ACTIVE' : `${pendingPct}%`,
                   statusColor: 'amber',
                   progress: pendingPct,
-                  onClick: () => setRsvpFilter(prev => prev === 'No Response' ? 'All' : 'No Response'),
-                  isActive: rsvpFilter === 'No Response',
+                  onClick: () => setRsvpFilters(prev => prev.length === 1 && prev[0] === 'No Response' ? [] : ['No Response']),
+                  isActive: rsvpFilters.length === 1 && rsvpFilters[0] === 'No Response',
                   tooltip: 'Click to filter list by Pending RSVP guests',
                 },
                 {
@@ -1154,22 +1158,22 @@ export default function GuestListManager({
                   label: 'DECLINED REGRETS',
                   value: summary.declinedCount,
                   subtext: `${declinedPct}% declined`,
-                  statusBadge: rsvpFilter === 'Declined' ? 'ACTIVE' : undefined,
+                  statusBadge: rsvpFilters.length === 1 && rsvpFilters[0] === 'Declined' ? 'ACTIVE' : undefined,
                   statusColor: 'red',
                   progress: declinedPct,
-                  onClick: () => setRsvpFilter(prev => prev === 'Declined' ? 'All' : 'Declined'),
-                  isActive: rsvpFilter === 'Declined',
+                  onClick: () => setRsvpFilters(prev => prev.length === 1 && prev[0] === 'Declined' ? [] : ['Declined']),
+                  isActive: rsvpFilters.length === 1 && rsvpFilters[0] === 'Declined',
                   tooltip: 'Click to filter list by Declined guests',
                 },
                 {
                   id: 'total',
                   label: 'TOTAL INVITED',
                   value: totalGuests,
-                  subtext: rsvpFilter !== 'All' ? 'Click to show all' : 'Complete guest list',
-                  statusBadge: rsvpFilter === 'All' ? 'SHOWING ALL' : 'ALL GUESTS',
+                  subtext: rsvpFilters.length > 0 ? 'Click to show all' : 'Complete guest list',
+                  statusBadge: rsvpFilters.length === 0 ? 'SHOWING ALL' : 'ALL GUESTS',
                   statusColor: 'blue',
-                  onClick: () => setRsvpFilter('All'),
-                  isActive: rsvpFilter === 'All',
+                  onClick: () => setRsvpFilters([]),
+                  isActive: rsvpFilters.length === 0,
                   tooltip: 'Click to reset filter and show all guests',
                 },
               ]}
@@ -1503,46 +1507,46 @@ export default function GuestListManager({
         />
         
         <div style={styles.filtersGroup}>
-          <select 
-            value={rsvpFilter} 
-            onChange={(e) => setRsvpFilter(e.target.value as any)}
-            style={styles.filterSelect}
-          >
-            <option value="All">ALL RSVPS</option>
-            <option value="No Response">PENDING / NO RESPONSE</option>
-            <option value="Attending">ATTENDING</option>
-            <option value="Declined">DECLINED</option>
-          </select>
+          <MultiSelectFilter
+            allLabel="All RSVPs"
+            selected={rsvpFilters}
+            onChange={setRsvpFilters}
+            options={[
+              { value: 'No Response', label: 'Pending / No Response', count: guests.filter(g => !g.rsvpStatus || g.rsvpStatus === 'Pending' || g.rsvpStatus === 'No Response').length, dotColor: '#D97706' },
+              { value: 'Attending', label: 'Attending', count: guests.filter(g => g.rsvpStatus === 'Attending').length, dotColor: '#059669' },
+              { value: 'Declined', label: 'Declined', count: guests.filter(g => g.rsvpStatus === 'Declined').length, dotColor: '#EF4444' },
+            ]}
+          />
 
-          <select 
-            value={groupFilter} 
-            onChange={(e) => setGroupFilter(e.target.value)}
-            style={styles.filterSelect}
-          >
-            <option value="All">ALL GROUPS</option>
-            {groups.map(grp => (
-              <option key={grp} value={grp}>{grp.toUpperCase()}</option>
-            ))}
-          </select>
+          <MultiSelectFilter
+            allLabel="All Groups"
+            selected={groupFilters}
+            onChange={setGroupFilters}
+            options={groups.map(grp => ({
+              value: grp,
+              label: grp,
+              count: guests.filter(g => g.partyGroup === grp).length,
+            }))}
+          />
         </div>
 
         {/* Dedicated Reset Filters Row on its own row to prevent mobile bleeding */}
-        {(selectedMealFilters.length > 0 || selectedDietFilters.length > 0 || rsvpFilter !== 'All' || groupFilter !== 'All' || searchTerm.trim() !== '') && (
+        {(selectedMealFilters.length > 0 || selectedDietFilters.length > 0 || rsvpFilters.length > 0 || groupFilters.length > 0 || searchTerm.trim() !== '') && (
           <div className="guest-reset-filters-row">
             <div className="guest-active-filters-tags">
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-muted)', fontWeight: 700 }}>
                 ACTIVE FILTERS:
               </span>
-              {rsvpFilter !== 'All' && (
-                <span className="guest-active-filter-badge" onClick={() => setRsvpFilter('All')} title="Click to clear RSVP filter">
-                  RSVP: {rsvpFilter.toUpperCase()} <X size={10} />
+              {rsvpFilters.map((rf) => (
+                <span key={`rsvp-${rf}`} className="guest-active-filter-badge" onClick={() => setRsvpFilters(prev => prev.filter(v => v !== rf))} title={`Click to remove ${rf} filter`}>
+                  RSVP: {rf.toUpperCase()} <X size={10} />
                 </span>
-              )}
-              {groupFilter !== 'All' && (
-                <span className="guest-active-filter-badge" onClick={() => setGroupFilter('All')} title="Click to clear Group filter">
-                  GROUP: {groupFilter} <X size={10} />
+              ))}
+              {groupFilters.map((gf) => (
+                <span key={`grp-${gf}`} className="guest-active-filter-badge" onClick={() => setGroupFilters(prev => prev.filter(v => v !== gf))} title={`Click to remove ${gf} filter`}>
+                  GROUP: {gf} <X size={10} />
                 </span>
-              )}
+              ))}
               {selectedMealFilters.map((meal, idx) => (
                 <span 
                   key={`meal-${idx}`} 
@@ -1585,8 +1589,8 @@ export default function GuestListManager({
               onClick={() => {
                 setSelectedMealFilters([]);
                 setSelectedDietFilters([]);
-                setRsvpFilter('All');
-                setGroupFilter('All');
+                setRsvpFilters([]);
+                setGroupFilters([]);
                 setSearchTerm('');
               }}
               className="guest-reset-filters-btn"

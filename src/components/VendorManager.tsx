@@ -5,6 +5,7 @@ import { Vendor, BudgetItem, ExpenseItem } from '@/lib/sheets/types';
 import { Plus, Edit2, X, Trash2, Grid, List, Mail, Phone, Link2, AlertCircle, Printer, Upload, CheckCircle2, FileText, ChevronDown, Check } from 'lucide-react';
 import VendorShareLinkManager from '@/components/VendorShareLinkManager';
 import MobileFAB from '@/components/MobileFAB';
+import MultiSelectFilter from '@/components/vow/MultiSelectFilter';
 import SlideOverDrawer from '@/components/vow/SlideOverDrawer';
 import PageSearchInput from '@/components/PageSearchInput';
 import PageHeaderCard from '@/components/vow/PageHeaderCard';
@@ -247,8 +248,8 @@ export default function VendorManager({
 
   // Search & Filtering state
   const [searchTerm, setSearchTerm] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('All');
-  const [paymentFilter, setPaymentFilter] = useState<'All' | 'Paid' | 'Balance Due'>('All');
+  const [categoryFilters, setCategoryFilters] = useState<string[]>([]);
+  const [paymentFilters, setPaymentFilters] = useState<string[]>([]);
 
   const currencySymbol = getCurrencySymbol(currency);
 
@@ -314,12 +315,11 @@ export default function VendorManager({
       (v.emailAddress || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (v.phoneNumber || '').toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesCategory = categoryFilter === 'All' || (v.category || '').toLowerCase() === categoryFilter.toLowerCase();
+    const matchesCategory = categoryFilters.length === 0 || categoryFilters.some(c => (v.category || '').toLowerCase() === c.toLowerCase());
 
     const matchesPayment = 
-      paymentFilter === 'All' ? true :
-      paymentFilter === 'Paid' ? v.balanceOwing <= 0 :
-      v.balanceOwing > 0;
+      paymentFilters.length === 0 ? true :
+      paymentFilters.some(pf => pf === 'Paid' ? v.balanceOwing <= 0 : v.balanceOwing > 0);
 
     return matchesSearch && matchesCategory && matchesPayment;
   });
@@ -899,26 +899,26 @@ export default function VendorManager({
         />
         
         <div style={styles.filtersGroup}>
-          <select 
-            value={categoryFilter} 
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            style={styles.filterSelect}
-          >
-            <option value="All">ALL CATEGORIES</option>
-            {categories.map(cat => (
-              <option key={cat} value={cat}>{cat.toUpperCase()}</option>
-            ))}
-          </select>
+          <MultiSelectFilter
+            allLabel="All Categories"
+            selected={categoryFilters}
+            onChange={setCategoryFilters}
+            options={categories.map(cat => ({
+              value: cat,
+              label: cat,
+              count: vendors.filter(v => (v.category || '').toLowerCase() === cat.toLowerCase()).length,
+            }))}
+          />
 
-          <select 
-            value={paymentFilter} 
-            onChange={(e) => setPaymentFilter(e.target.value as any)}
-            style={styles.filterSelect}
-          >
-            <option value="All">ALL STATUSES</option>
-            <option value="Paid">PAID IN FULL</option>
-            <option value="Balance Due">BALANCE OWING</option>
-          </select>
+          <MultiSelectFilter
+            allLabel="All Statuses"
+            selected={paymentFilters}
+            onChange={setPaymentFilters}
+            options={[
+              { value: 'Paid', label: 'Paid in Full', count: vendors.filter(v => v.balanceOwing <= 0).length, dotColor: '#059669' },
+              { value: 'Balance Due', label: 'Balance Owing', count: vendors.filter(v => v.balanceOwing > 0).length, dotColor: '#D97706' },
+            ]}
+          />
         </div>
       </div>
 

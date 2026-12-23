@@ -15,11 +15,27 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.30.0',
+    product: 'suite',
+    title: 'Multi-Select Filters, Animated Progress Bars & Thank You Celebrations',
+    date: 'Dec 23, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'Thank You Celebrations: Marking any gift or guest thank-you card as Sent or Delivered now rewards you with a cheerful burst of confetti (plus an extra-large celebration when you reach 100%).',
+      'Animated Progress Bars: Completion bars across your Dashboard, Budget, Guest List, Seating, Photos, and Thank Yous now sweep smoothly into place whenever a page loads.',
+      'Multi-Select Filter Dropdowns: Combine multiple statuses, priorities, groups, or categories at once in Thank Yous, Guests, Vendors, and Photo Shot Lists instead of being limited to one filter at a time.',
+    ],
+    details: 'Adds gratifying completion feedback, lively progress animations, and flexible multi-select filtering across your wedding planning workspace.',
+  },
+  {
     version: 'v1.29.5',
     product: 'suite',
     title: 'Collapsible Entree & Dietary Accordions on Mobile Menu',
     date: 'Dec 21, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'enhancement',
     audience: 'public',

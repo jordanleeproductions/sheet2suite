@@ -1404,6 +1404,24 @@ input[placeholder*="Spreadsheet ID"] {
   animation: s2vViewFade 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* GPU-accelerated progress bar load sweep (animates 0 -> target on mount/tab switch) */
+@keyframes s2vProgressLoad {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.s2v-progress-fill {
+  transform-origin: left center;
+  animation: s2vProgressLoad 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
 /* Popover menu entrance */
 @keyframes s2vMenuPop {
   0% {
@@ -1435,7 +1453,8 @@ input[placeholder*="Spreadsheet ID"] {
   .anim-spring-check,
   .s2v-skeleton-shimmer,
   .s2v-view-fade,
-  .s2v-menu-pop {
+  .s2v-menu-pop,
+  .s2v-progress-fill {
     animation: none !important;
     filter: none !important;
     clip-path: none !important;

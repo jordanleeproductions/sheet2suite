@@ -27,17 +27,18 @@ interface Particle {
 }
 
 const DEFAULT_WEDDING_COLORS = [
+  '#E05A47', // Warm Terracotta Accent
   '#D4AF37', // Champagne Gold
   '#10B981', // Reconciled Emerald
   '#F43F5E', // Soft Celebration Rose
   '#0284C7', // Royal Sky
   '#8B5CF6', // Lavender Romance
-  '#0F172A', // Deep Editorial Ink
   '#FBBF24', // Warm Amber
 ];
 
 export function triggerConfetti(options: ConfettiOptions = {}) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const particleCount = options.particleCount || 70;
   const originX = (options.origin?.x ?? 0.5) * window.innerWidth;
