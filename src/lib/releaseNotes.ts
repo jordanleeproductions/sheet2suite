@@ -1,4 +1,4 @@
-import { SuiteProductId } from '@/lib/buildInfo';
+import { SuiteProductId, PRODUCT_VERSIONS } from '@/lib/buildInfo';
 
 export interface ReleaseNoteItem {
   version: string;
@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.30.1',
+    product: 'suite',
+    title: 'Always-Current Release Notes & What’s New Sync',
+    date: 'Dec 23, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'fix',
+    audience: 'public',
+    highlights: [
+      'Automatic What’s New Updates: The What’s New modal in Sheet2Vow now automatically stays in sync with every latest release so you always see the newest features and polish right away.',
+      'Complete Recent History: Added all recent Soft Ceramic theme, table alignment, mobile accordion, multi-select filter, and celebration updates to the Sheet2Vow release log.',
+    ],
+    details: 'Ensures user-facing release notes in Sheet2Vow automatically reflect the latest platform updates on every release.',
+  },
+  {
     version: 'v1.30.0',
     product: 'suite',
     title: 'Multi-Select Filters, Animated Progress Bars & Thank You Celebrations',
     date: 'Dec 23, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'feature',
     audience: 'public',
@@ -838,11 +853,75 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.24.1',
+    product: 'vow',
+    title: 'Multi-Select Filters, Animated Progress Bars & Thank You Celebrations',
+    date: 'Dec 23, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'Thank You Celebrations: Marking any gift or guest thank-you card as Sent or Delivered now rewards you with a cheerful burst of confetti (plus an extra-large celebration when you reach 100%).',
+      'Animated Progress Bars: Completion bars across your Dashboard, Budget, Guest List, Seating, Photos, and Thank Yous now sweep smoothly into place whenever a page loads.',
+      'Multi-Select Filter Dropdowns: Combine multiple statuses, priorities, groups, or categories at once in Thank Yous, Guests, Vendors, and Photo Shot Lists instead of being limited to one filter at a time.',
+      'Always-Current What’s New: Release notes now automatically stay in sync with every update so you never miss new features.',
+    ],
+    details: 'Brings gratifying completion feedback, animated progress bars, flexible multi-select filtering, and automatic What’s New synchronization.',
+  },
+  {
+    version: 'v1.23.5',
+    product: 'vow',
+    title: 'Mobile Menu Accordions & Seating Header Polish',
+    date: 'Dec 21, 2026',
+    badge: 'Update',
+    badgeColor: '#E05A47',
+    category: 'enhancement',
+    audience: 'public',
+    highlights: [
+      'Collapsible Mobile Menu Breakdowns: Guest Selection Entree Orders and Dietary Restrictions now collapse smoothly into compact summary headers on mobile so you can reach your menu courses with less scrolling.',
+      'Cleaner Mobile Seating Tabs: View selector buttons on Seating & Tables now stay neatly contained inside the header card on narrow screens.',
+    ],
+    details: 'Improves mobile ergonomics on the Catering & Menu and Seating & Tables pages.',
+  },
+  {
+    version: 'v1.23.0',
+    product: 'vow',
+    title: 'Introducing Soft Ceramic: Tactile Warm Stone Theme',
+    date: 'Dec 21, 2026',
+    badge: 'Update',
+    badgeColor: '#E05A47',
+    category: 'feature',
+    audience: 'public',
+    highlights: [
+      'New Soft Ceramic Theme (Default): A tactile, warm off-white stone look inspired by matte paper and ceramic surfaces, complete with warm terracotta accents and a matching warm matte charcoal Dark mode.',
+      'Logo-Matched Headers & Recessed Search Bars: Crisp geometric sans headings harmonize with the Sheet2Vow logo, paired with recessed pill search bars and extruded ceramic cards across every planning module.',
+      'All Classic Themes Preserved: Editorial, Botanical, and Formal remain available anytime in Appearance settings.',
+    ],
+    details: 'Launches the Soft Ceramic visual experience across the sidebar, dashboard, Kanban board, drawers, and planning modules.',
+  },
+  {
+    version: 'v1.22.3',
+    product: 'vow',
+    title: 'Refined Hairline Tables & Aligned Financials',
+    date: 'Dec 21, 2026',
+    badge: 'Update',
+    badgeColor: '#059669',
+    category: 'enhancement',
+    audience: 'public',
+    highlights: [
+      'Cleaner Hairline Tables: Standardized tables across Budget, Vendors, Guests, Music, and Photos with thin horizontal row dividers and subtle hover highlights.',
+      'Aligned Financial Columns: Budget and vendor table amounts now use a consistent decimal format so every dollar figure lines up cleanly.',
+      'Uncluttered Row Actions: Inline edit and delete buttons gently fade back until hovered or focused on desktop.',
+    ],
+    details: 'Improves financial scannability and everyday visual calm across all planning tables.',
+  },
+  {
     version: 'v1.22.2',
     product: 'vow',
     title: 'Clearer Drawer Headers & Form Readability',
     date: 'Dec 19, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#059669',
     category: 'fix',
     highlights: [
@@ -1336,13 +1415,39 @@ export function getReleaseNotesByProduct(product: SuiteProductId | 'all' = 'vow'
 /**
  * Returns only the single latest customer-facing release note for public users,
  * filtering out internal/technical maintenance patches (which remain visible in Admin Portal).
+ * Automatically falls back to the latest public Suite release note (re-badged with the active
+ * product version) if a product-specific list lags behind its live version in buildInfo.ts.
  */
 export function getPublicLatestReleaseNote(product: SuiteProductId = 'vow'): ReleaseNoteItem | null {
   const allNotes = PRODUCT_RELEASE_NOTES[product] || [];
   const publicNotes = allNotes.filter(
     (item) => item.audience !== 'internal' && (item.audience === 'public' || item.category !== 'fix')
   );
-  return publicNotes[0] || allNotes[0] || null;
+  const topProductNote = publicNotes[0] || allNotes[0] || null;
+  const activeVersion = PRODUCT_VERSIONS[product]?.version;
+
+  // If the product's own release notes already match its live version, return it directly
+  if (topProductNote && (!activeVersion || topProductNote.version === activeVersion)) {
+    return topProductNote;
+  }
+
+  // Otherwise, automatically surface the latest public Suite release note with this product's live version
+  // so users never see stale release notes when suite-wide updates ship.
+  if (product !== 'suite') {
+    const suitePublic = SUITE_RELEASE_NOTES.filter(
+      (item) => item.audience !== 'internal' && (item.audience === 'public' || item.category !== 'fix')
+    );
+    const latestSuite = suitePublic[0] || SUITE_RELEASE_NOTES[0];
+    if (latestSuite) {
+      return {
+        ...latestSuite,
+        version: activeVersion || latestSuite.version,
+        product,
+      };
+    }
+  }
+
+  return topProductNote;
 }
 
 // Default export for backward compatibility in /vow components

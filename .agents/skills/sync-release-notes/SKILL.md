@@ -11,8 +11,8 @@ Use this skill whenever bumping the application version (`bump:patch`, `bump:min
 
 ## 🎯 Core Principles
 
-1. **Always Match the Active Version**:
-   - `src/lib/releaseNotes.ts` MUST always contain an entry matching the active version in `package.json` and `src/lib/buildInfo.ts` (`vX.Y.Z`).
+1. **Always Match the Active Versions (Both Suite & Vow)**:
+   - `src/lib/releaseNotes.ts` MUST always contain matching entries for BOTH `SUITE_RELEASE_NOTES[0]` (`SUITE_VERSION` / `package.json`) AND `VOW_RELEASE_NOTES[0]` (`VOW_VERSION` in `src/lib/buildInfo.ts`) with `audience: 'public'` for user-facing updates so the Sheet2Vow What's New modal updates automatically on every release.
    - The newest release must have `badge: 'Latest'`. Prior releases should use category badges (e.g. `'Feature'`, `'Seating'`, `'Financials'`, `'Update'`).
 
 2. **Strictly Non-Technical, User-Facing Tone**:
