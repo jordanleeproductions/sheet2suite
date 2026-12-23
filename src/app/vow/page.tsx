@@ -739,13 +739,22 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const handleUpdateWeddingDetails = async (name: string, date: string, location?: string, budget?: number) => {
+  const handleUpdateWeddingDetails = async (
+    name: string,
+    date: string,
+    location?: string,
+    budget?: number,
+    p1?: string,
+    p2?: string
+  ) => {
     setWeddingName(name);
     setWeddingDate(date);
     if (location !== undefined) setLocationDetails(location);
     if (budget !== undefined && !isNaN(budget) && budget > 0) {
       setBudgetThreshold(budget);
     }
+    if (p1 !== undefined) setPartner1Name(p1);
+    if (p2 !== undefined) setPartner2Name(p2);
     if (typeof window !== 'undefined') {
       localStorage.setItem('s2v_wedding_name', name);
       localStorage.setItem('s2v_wedding_date', date);
@@ -753,6 +762,8 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
       if (budget !== undefined && !isNaN(budget) && budget > 0) {
         localStorage.setItem('s2v_budget_threshold', String(budget));
       }
+      if (p1 !== undefined) localStorage.setItem('s2v_partner1_name', p1);
+      if (p2 !== undefined) localStorage.setItem('s2v_partner2_name', p2);
     }
     if (weddingData) {
       const newTotalBudget = (budget !== undefined && !isNaN(budget) && budget > 0) ? budget : weddingData.dashboard.totalBudget;
@@ -764,6 +775,8 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
         weddingDate: date,
         location: location !== undefined ? location : locationDetails,
         currency: currency,
+        ...(p1 !== undefined ? { partner1Name: p1 } : {}),
+        ...(p2 !== undefined ? { partner2Name: p2 } : {}),
       };
       setWeddingData(prev => prev ? ({
         ...prev,
@@ -783,6 +796,10 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
     if (weddingData) {
       const updatedDash = {
         ...weddingData.dashboard,
+        weddingName: weddingName || weddingData.dashboard?.weddingName || '',
+        weddingDate: weddingDate || weddingData.dashboard?.weddingDate || '',
+        location: locationDetails || weddingData.dashboard?.location || '',
+        currency: currency || weddingData.dashboard?.currency || 'USD',
         partner1Name: p1,
         partner2Name: p2,
       };
@@ -3316,11 +3333,11 @@ export default function Sheet2VowDashboard({ initialTab }: { initialTab?: string
                     }
                     if (weddingData) {
                       const updatedDash = {
+                        ...weddingData.dashboard,
                         weddingName: weddingName || weddingData.dashboard?.weddingName || '',
                         weddingDate: weddingDate || weddingData.dashboard?.weddingDate || '',
                         location: locationDetails || weddingData.dashboard?.location || '',
                         currency: currency || weddingData.dashboard?.currency || 'USD',
-                        ...weddingData.dashboard,
                         totalBudget: newTarget
                       };
                       setWeddingData(prev => prev ? ({ ...prev, dashboard: updatedDash }) : prev);

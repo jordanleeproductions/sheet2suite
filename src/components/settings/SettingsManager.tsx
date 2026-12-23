@@ -58,7 +58,7 @@ export interface SettingsManagerProps {
   showTopNav?: boolean;
   initialSection?: string;
   isMobile?: boolean;
-  onUpdateWeddingDetails: (name: string, date: string, location?: string, budget?: number) => Promise<void>;
+  onUpdateWeddingDetails: (name: string, date: string, location?: string, budget?: number, partner1?: string, partner2?: string) => Promise<void>;
   onToggleModule: (moduleKey: keyof ModuleConfig) => void;
   onUpdateStyleTheme: (style: 'soft-ceramic' | 'editorial' | 'botanical-romance' | 'midnight-tuxedo') => void;
   onUpdateTheme: (theme: 'light' | 'dark') => void;
@@ -351,10 +351,14 @@ export default function SettingsManager({
     setIsSavingDetails(true);
     try {
       const budgetNum = totalBudget !== '' && !isNaN(Number(totalBudget)) ? Number(totalBudget) : undefined;
-      await onUpdateWeddingDetails(weddingName, weddingDate, locationDetails, budgetNum);
-      if (onUpdatePartnerNames) {
-        onUpdatePartnerNames(partner1Name.trim(), partner2Name.trim());
-      }
+      await onUpdateWeddingDetails(
+        weddingName.trim() || 'Our Wedding',
+        weddingDate,
+        locationDetails,
+        budgetNum,
+        partner1Name.trim(),
+        partner2Name.trim()
+      );
       initialRef.current = {
         name: weddingName,
         date: weddingDate,

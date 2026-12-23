@@ -15,11 +15,26 @@ export interface ReleaseNoteItem {
 
 export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.30.2',
+    product: 'suite',
+    title: 'Reliable Wedding Title Persistence in Google Sheets',
+    date: 'Dec 23, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'fix',
+    audience: 'public',
+    highlights: [
+      'Fixed Wedding Title Reset on Refresh: Saving your wedding title in Settings now persists cleanly to your Google Sheet in a single atomic update instead of being overwritten back to "Our Wedding" on page refresh.',
+      'Protected Partial Settings Sync: Updating partner names or your budget target now preserves your custom wedding title reliably.',
+    ],
+    details: 'Resolves a sync race condition that caused custom wedding titles to revert to "Our Wedding" after refreshing the page.',
+  },
+  {
     version: 'v1.30.1',
     product: 'suite',
     title: 'Always-Current Release Notes & What’s New Sync',
     date: 'Dec 23, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'fix',
     audience: 'public',
@@ -853,11 +868,26 @@ export const SUITE_RELEASE_NOTES: ReleaseNoteItem[] = [
 
 export const VOW_RELEASE_NOTES: ReleaseNoteItem[] = [
   {
+    version: 'v1.24.2',
+    product: 'vow',
+    title: 'Reliable Wedding Title Persistence in Google Sheets',
+    date: 'Dec 23, 2026',
+    badge: 'Latest',
+    badgeColor: '#E05A47',
+    category: 'fix',
+    audience: 'public',
+    highlights: [
+      'Fixed Wedding Title Reset on Refresh: Changing your wedding title from "Our Wedding" in Settings now stays saved to your Google Sheet across refreshes.',
+      'Protected Partial Updates: Adjusting your budget target or partner names no longer risks overwriting your saved wedding title.',
+    ],
+    details: 'Fixes an issue where a custom wedding title reverted to "Our Wedding" after reloading the page.',
+  },
+  {
     version: 'v1.24.1',
     product: 'vow',
     title: 'Multi-Select Filters, Animated Progress Bars & Thank You Celebrations',
     date: 'Dec 23, 2026',
-    badge: 'Latest',
+    badge: 'Update',
     badgeColor: '#E05A47',
     category: 'feature',
     audience: 'public',

@@ -237,7 +237,7 @@ export async function GET(req: NextRequest) {
     };
 
     const settingsTableRows = getRows('settingsTable');
-    let weddingName = 'Our Wedding';
+    let weddingName = '';
     let totalBudget = 30000;
     let weddingDate = '';
     let location = '';
@@ -278,7 +278,7 @@ export async function GET(req: NextRequest) {
         try {
           if (z1Val.startsWith('{')) {
             const parsed = JSON.parse(z1Val);
-            if (parsed.weddingName) weddingName = parsed.weddingName;
+            if (parsed.weddingName && !weddingName) weddingName = parsed.weddingName;
             if (parsed.budget) totalBudget = Number(parsed.budget) || 30000;
             if (parsed.weddingDate) weddingDate = parsed.weddingDate;
             if (parsed.location) location = parsed.location;
@@ -286,6 +286,17 @@ export async function GET(req: NextRequest) {
           }
         } catch (_) {}
       }
+    }
+
+    // Fallback to DASHBOARD!B2 if SETTINGS tab did not contain a wedding name
+    if (!weddingName) {
+      const dashRows = getRows('dash');
+      const dashTitleCell = String(dashRows[0]?.[0] || '').trim();
+      if (dashTitleCell) weddingName = dashTitleCell;
+    }
+
+    if (!weddingName) {
+      weddingName = 'Our Wedding';
     }
 
     // Helper to check if a sheet row contains real content
@@ -656,8 +667,32 @@ export async function POST(req: NextRequest) {
         }
       }
       const dashTitle = findTitle(['DASHBOARD', 'Dashboard']);
-      
-      const safeWeddingName = CellGuard.sanitizeCellValue(data.weddingName || 'Our Wedding');
+
+      // Preserve existing Wedding Name from the sheet if this partial dashboard sync omitted it
+      let resolvedWeddingName = typeof data.weddingName === 'string' ? data.weddingName.trim() : '';
+      if (!resolvedWeddingName) {
+        try {
+          const existingRes = await runWithAuthRetry(() =>
+            sheetsClient.spreadsheets.values.get({
+              spreadsheetId,
+              range: `'${settingsTitle}'!A1:B10`,
+            })
+          );
+          const existingRows = existingRes.data.values || [];
+          for (const row of existingRows) {
+            const k = String(row?.[0] || '').trim().toLowerCase();
+            const v = String(row?.[1] || '').trim();
+            if ((k.includes('wedding name') || k.includes('couple') || k.includes('title')) && v) {
+              resolvedWeddingName = v;
+              break;
+            }
+          }
+        } catch (_) {
+          // Ignore read fallback errors
+        }
+      }
+
+      const safeWeddingName = CellGuard.sanitizeCellValue(resolvedWeddingName || 'Our Wedding');
       const settingsValues: any[][] = [
         ['Name', 'Value'],
         ['Wedding Name', safeWeddingName],
@@ -688,14 +723,16 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      // Update configuration storage without failing if DASHBOARD tab was deleted
-      await sheetsClient.spreadsheets.values.batchUpdate({
-        spreadsheetId,
-        requestBody: {
-          valueInputOption: 'USER_ENTERED',
-          data: updateRanges
-        }
-      });
+      // Update configuration storage with auth retry without failing if DASHBOARD tab was deleted
+      await runWithAuthRetry(() =>
+        sheetsClient.spreadsheets.values.batchUpdate({
+          spreadsheetId,
+          requestBody: {
+            valueInputOption: 'USER_ENTERED',
+            data: updateRanges
+          }
+        })
+      );
     } else {
       // Overwrite the sheet rows
       // Fetch spreadsheet metadata to get exact available sheet titles
